@@ -191,6 +191,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: CONTENT_UNDERSTANDING / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-002
   set: S1
   format: MCQ
@@ -255,6 +261,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: EXCEPT_INCORRECT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-003
   set: S1
   format: MCQ
@@ -316,6 +328,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: KEY_WORD_FUNCTION / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-004
   set: S1
   format: MCQ
@@ -394,6 +412,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: MULTI_JUDGMENT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-005
   set: S1
   format: MCQ
@@ -469,6 +493,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: MULTI_JUDGMENT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-006
   set: S1
   format: MCQ
@@ -547,6 +577,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: COMPARISON_MATRIX / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-007
   set: S1
   format: MCQ
@@ -621,6 +657,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: COMPARISON_MATRIX / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-008
   set: S1
   format: MCQ
@@ -700,6 +742,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: MULTI_JUDGMENT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-009
   set: S1
   format: MCQ
@@ -773,6 +821,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: EVIDENCE_SUPPORT / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-010
   set: S1
   format: MCQ
@@ -784,11 +838,11 @@ items:
   stem_polarity: POSITIVE
   stem: 윗글의 흐름을 바르게 짚은 것은?
   options:
-  - 16행에서는 소년들의 말이 임금의 하교로 이어지고, 25행에서는 화자의 대답이 등용에 대한 상상으로 이어진다
-  - 11행에서는 풍류가 공명을 향한 길로 이어지고, 35행에서는 등용에 대한 상상이 다시 화자의 대답으로 이어진다
-  - 11행에서는 풍류가 공명을 향한 길로 이어지고, 25행에서는 화자의 대답이 등용에 대한 상상으로 이어진다
-  - 16행에서는 소년들의 말이 임금의 하교로 이어지고, 35행에서는 등용에 대한 상상이 다시 화자의 대답으로 이어진다
-  - 43행에서는 벗들과의 술자리가 다시 공명을 향한 길로 이어지고, 46행에서 서울로 떠날 뜻을 밝힌다
+  - 16행에서는 소년들의 말이 임금의 하교로 이어지고, 25행에서는 화자의 대답이 등용에 대한 상상으로 이어진다.
+  - 11행에서는 풍류가 공명을 향한 길로 이어지고, 35행에서는 등용에 대한 상상이 다시 화자의 대답으로 이어진다.
+  - 11행에서는 풍류가 공명을 향한 길로 이어지고, 25행에서는 화자의 대답이 등용에 대한 상상으로 이어진다.
+  - 16행에서는 소년들의 말이 임금의 하교로 이어지고, 35행에서는 등용에 대한 상상이 다시 화자의 대답으로 이어진다.
+  - 43행에서는 벗들과의 술자리가 다시 공명을 향한 길로 이어지고, 46행에서 서울로 떠날 뜻을 밝힌다.
   answer: 3
   second_best: 2
   judgments:
@@ -836,12 +890,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: STRUCTURE_RELATION / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-011
   set: S1
   format: MCQ
   family: EVIDENCE_SUPPORT
   coverage: SPEAKER_ATTITUDE_OR_EMOTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -890,15 +950,21 @@ items:
     ev:
     - L41
     why: 벗들이 많이 모인 모습이지만 재물에 대한 내용은 없다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: EVIDENCE_SUPPORT / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-012
   set: S1
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -951,15 +1017,21 @@ items:
     - L45
     - L46
     why: 광명한 세상에서 무병하게 살기를 바란다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: EXCEPT_INCORRECT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-013
   set: S1
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: GENRE_FEATURE
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -1028,15 +1100,21 @@ items:
     - L25
     - L28
     why: ㄷ이 틀리다. 갈래 특성은 맞지만 벼슬 장면은 상상이다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: MULTI_JUDGMENT / GENRE_FEATURE
 - item_id: KOR-NF4-014
   set: S1
   format: MCQ
   family: STUDENT_RESPONSE_EVALUATION
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -1093,15 +1171,21 @@ items:
     - L21
     - L25
     why: 21행은 바람이며, 화자는 출세가 늦은 처지이고 등용은 '들으시면'으로 열린 상상이다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: STUDENT_RESPONSE_EVALUATION / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-015
   set: S1
   format: MCQ
   family: SINGLE_BEST_STATEMENT
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -1157,15 +1241,21 @@ items:
     - L16
     - L25
     why: 출세가 늦은 것을 '기쁘게' 대답하고 등용을 상상하므로 처지를 달래는 노래가 아니다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: SINGLE_BEST_STATEMENT / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-016
   set: S1
   format: MCQ
   family: VIEW_APPLICATION
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -1227,15 +1317,21 @@ items:
     - L35
     - L43
     why: 공명을 '크게 닦고' 물러났으므로 좌절의 흔적이 없다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: true
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: VIEW_APPLICATION / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-017
   set: S1
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -1302,15 +1398,21 @@ items:
     - L33
     - L13
     why: ㄴ, ㄹ이 틀리다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: MULTI_JUDGMENT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-018
   set: S1
   format: MCQ
   family: COMPARISON_MATRIX
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D4
+  difficulty: D2
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -1367,9 +1469,15 @@ items:
     ev:
     - L19
     why: '''그 아니랴''는 ''나도 그와 같지 않으랴''는 설의로 견줌을 긍정한다.'
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: COMPARISON_MATRIX / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-019
   set: S1
   format: MCQ
@@ -1381,11 +1489,11 @@ items:
   stem_polarity: POSITIVE
   stem: 화자와 임금의 관계에 주목하여 윗글을 이해한 내용으로 적절한 것은?
   options:
-  - 화자는 21행에서 성군을 바라고, 상상 속 임금은 32행에서 화자를 반긴다
-  - 화자는 21행에서 성군을 바라고, 상상 속 임금은 33행에서 태평성대가 이미 이루어졌다고 말한다
-  - 화자는 24행에서 성군이 아직 나지 않았다고 여기고, 상상 속 임금은 32행에서 화자를 반긴다
-  - 화자는 24행에서 성군이 아직 나지 않았다고 여기고, 상상 속 임금은 33행에서 태평성대가 이미 이루어졌다고 말한다
-  - 화자는 25행에서 임금이 노래를 이미 들었다고 단정하고, 상상 속 임금은 29행에서 화자를 시험한다
+  - 화자는 21행에서 성군을 바라고, 상상 속 임금은 32행에서 화자를 반긴다.
+  - 화자는 21행에서 성군을 바라고, 상상 속 임금은 33행에서 태평성대가 이미 이루어졌다고 말한다.
+  - 화자는 24행에서 성군이 아직 나지 않았다고 여기고, 상상 속 임금은 32행에서 화자를 반긴다.
+  - 화자는 24행에서 성군이 아직 나지 않았다고 여기고, 상상 속 임금은 33행에서 태평성대가 이미 이루어졌다고 말한다.
+  - 화자는 25행에서 임금이 노래를 이미 들었다고 단정하고, 상상 속 임금은 29행에서 화자를 시험한다.
   answer: 1
   second_best: 2
   judgments:
@@ -1431,12 +1539,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: INFERENCE / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-020
   set: S1
   format: MCQ
   family: COMPARISON_MATRIX
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -1494,9 +1608,15 @@ items:
     - L35
     - L44
     why: 11행에서 공명을 '기약'하기 전의 풍류와, 35행에서 '공명을 크게 닦고' 물러난 뒤의 풍류이다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 1쪽 남석하 「원유가」
+    design_purpose: COMPARISON_MATRIX / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-021
   set: S2
   format: MCQ
@@ -1560,6 +1680,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EXPRESSION_EFFECT / NARRATION
 - item_id: KOR-NF4-022
   set: S2
   format: MCQ
@@ -1619,6 +1745,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EXCEPT_INCORRECT / CHARACTER
 - item_id: KOR-NF4-023
   set: S2
   format: MCQ
@@ -1681,6 +1813,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EXCEPT_INCORRECT / CHARACTER_PSYCHOLOGY
 - item_id: KOR-NF4-024
   set: S2
   format: MCQ
@@ -1760,6 +1898,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EVIDENCE_SUPPORT / CHARACTER_PSYCHOLOGY
 - item_id: KOR-NF4-025
   set: S2
   format: MCQ
@@ -1771,11 +1915,11 @@ items:
   stem_polarity: POSITIVE
   stem: ㉠을 둘러싼 두 인물의 인식을 바르게 이해한 것은?
   options:
-  - 송 노인은 자손 된 관계를 들어 증조부를 가깝게 여기고, 명준은 본 적이 없다는 점에서 증조부를 멀고 서먹하게 여긴다
-  - 송 노인은 자손 된 관계를 들어 증조부를 가깝게 여기고, 명준은 할아버지까지도 본 적이 없으면 멀다고 여긴다
-  - 송 노인은 증조부의 높은 학식을 들어 증조부를 가깝게 여기고, 명준은 본 적이 없다는 점에서 증조부를 멀고 서먹하게 여긴다
-  - 송 노인은 증조부의 높은 학식을 들어 증조부를 가깝게 여기고, 명준은 할아버지까지도 본 적이 없으면 멀다고 여긴다
-  - 송 노인과 명준은 모두 증조부를 멀게 느끼지만, 송 노인은 아들을 설득하려고 일부러 가깝다고 말한다
+  - 송 노인은 자손 된 관계를 들어 증조부를 가깝게 여기고, 명준은 본 적이 없다는 점에서 증조부를 멀고 서먹하게 여긴다.
+  - 송 노인은 자손 된 관계를 들어 증조부를 가깝게 여기고, 명준은 할아버지까지도 본 적이 없으면 멀다고 여긴다.
+  - 송 노인은 증조부의 높은 학식을 들어 증조부를 가깝게 여기고, 명준은 본 적이 없다는 점에서 증조부를 멀고 서먹하게 여긴다.
+  - 송 노인은 증조부의 높은 학식을 들어 증조부를 가깝게 여기고, 명준은 할아버지까지도 본 적이 없으면 멀다고 여긴다.
+  - 송 노인과 명준은 모두 증조부를 멀게 느끼지만, 송 노인은 아들을 설득하려고 일부러 가깝다고 말한다.
   answer: 1
   second_best: 2
   judgments:
@@ -1822,12 +1966,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: SPEAKER_ATTITUDE / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-026
   set: S2
   format: MCQ
   family: EVIDENCE_SUPPORT
   coverage: CENTRAL_CONFLICT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -1879,9 +2029,15 @@ items:
     - P23S4
     - P32S1
     why: 송 노인은 '몇 사람만이라도' 읽으면 족하다 하고 '이삼백 권'만 만들겠다고 하므로, 많이 찍어 독자를 늘린다는 근거를 들지 않는다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EVIDENCE_SUPPORT / CENTRAL_CONFLICT
 - item_id: KOR-NF4-027
   set: S2
   format: MCQ
@@ -1953,6 +2109,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: MULTI_JUDGMENT / CENTRAL_CONFLICT
 - item_id: KOR-NF4-028
   set: S2
   format: MCQ
@@ -2025,12 +2187,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: MULTI_JUDGMENT / NARRATION
 - item_id: KOR-NF4-029
   set: S2
   format: MCQ
   family: VIEW_APPLICATION
   coverage: CENTRAL_CONFLICT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2095,15 +2263,21 @@ items:
     - P39S4
     - P40S1
     why: 조부에 관한 근거는 맞지만 명준은 받아들이지 않아 아들의 협조를 얻지 못한다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: true
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: VIEW_APPLICATION / CENTRAL_CONFLICT
 - item_id: KOR-NF4-030
   set: S2
   format: MCQ
   family: KEY_WORD_FUNCTION
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -2156,15 +2330,21 @@ items:
     - P47S2
     - P58S2
     why: '''책으로 만들어가지고 왔지'', ''아주 가치가 있는 책이다''라 하므로 뉘우침이 없다.'
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: KEY_WORD_FUNCTION / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-031
   set: S2
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2227,15 +2407,21 @@ items:
     - P12S1
     - P34S1
     why: ㄱ이 빠졌고 ㄷ, ㄹ은 아이러니가 아니다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: MULTI_JUDGMENT / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-032
   set: S2
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -2290,15 +2476,21 @@ items:
     - P52S1
     - P57S1
     why: '''후졌다'', ''틀렸지''라 한다.'
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EXCEPT_INCORRECT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-033
   set: S2
   format: MCQ
   family: SEQUENCE_ORDER
   coverage: CHARACTER_PSYCHOLOGY
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -2363,15 +2555,21 @@ items:
     - P24S1
     - P38S1
     why: ㉰(9문단) → ㉮(11문단) → ㉯(24문단) → ㉱(38문단).
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: SEQUENCE_ORDER / CHARACTER_PSYCHOLOGY
 - item_id: KOR-NF4-034
   set: S2
   format: MCQ
   family: STUDENT_RESPONSE_EVALUATION
   coverage: CHARACTER_PSYCHOLOGY
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -2428,15 +2626,21 @@ items:
     - P20S1
     - P21S1
     why: 고개를 내저으며 '한문을 아는 사람이 세상에는 아직 많다'고 반박한다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: STUDENT_RESPONSE_EVALUATION / CHARACTER_PSYCHOLOGY
 - item_id: KOR-NF4-035
   set: S2
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: CHARACTER
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2503,15 +2707,21 @@ items:
     - VIEW
     - P37S1
     why: ㄷ이 틀리다. 명준은 끝까지 맞선다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: MULTI_JUDGMENT / CHARACTER
 - item_id: KOR-NF4-036
   set: S2
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: NEGATIVE
@@ -2573,15 +2783,21 @@ items:
     - P52S1
     - P57S2
     why: 손자 세대도 외면하므로 적절하다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: EXCEPT_INCORRECT / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-037
   set: S2
   format: MCQ
   family: COMPARISON_MATRIX
   coverage: CENTRAL_CONFLICT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2645,9 +2861,15 @@ items:
     - P25S1
     - P33S2
     why: 처음엔 '읽지도 못하잖아요', '한문투성인 책'을, 아버지의 반박 뒤에는 '돈이 얼마나 드는지'를 든다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: COMPARISON_MATRIX / CENTRAL_CONFLICT
 - item_id: KOR-NF4-038
   set: S2
   format: MCQ
@@ -2659,11 +2881,11 @@ items:
   stem_polarity: POSITIVE
   stem: 명준의 속마음과 실제로 한 말의 관계를 바르게 이해한 것은?
   options:
-  - 증조부가 멀다는 속마음을 아버지에게 그대로 털어놓고, 비용이 많이 든다는 이유를 먼저 들어 반대한다
-  - 증조부가 멀다는 속마음은 감추고, 비용이 많이 든다는 이유를 먼저 들어 반대한다
-  - 증조부가 멀다는 속마음을 아버지에게 그대로 털어놓고, 펴낼 가치가 없다는 이유를 들어 반대한다
-  - 증조부가 멀다는 속마음은 감추고, 펴낼 가치가 없다는 이유를 들어 반대한다
-  - 문집의 가치를 속으로는 인정하면서, 겉으로만 가치가 없다고 말한다
+  - 증조부가 멀다는 속마음을 아버지에게 그대로 털어놓고, 비용이 많이 든다는 이유를 먼저 들어 반대한다.
+  - 증조부가 멀다는 속마음은 감추고, 비용이 많이 든다는 이유를 먼저 들어 반대한다.
+  - 증조부가 멀다는 속마음을 아버지에게 그대로 털어놓고, 펴낼 가치가 없다는 이유를 들어 반대한다.
+  - 증조부가 멀다는 속마음은 감추고, 펴낼 가치가 없다는 이유를 들어 반대한다.
+  - 문집의 가치를 속으로는 인정하면서, 겉으로만 가치가 없다고 말한다.
   answer: 4
   second_best: 2
   judgments:
@@ -2710,12 +2932,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: INFERENCE / CHARACTER_PSYCHOLOGY
 - item_id: KOR-NF4-039
   set: S2
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: CENTRAL_CONFLICT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2782,15 +3010,21 @@ items:
     - VIEW
     - P36S1
     why: ㄷ이 틀리다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: MULTI_JUDGMENT / CENTRAL_CONFLICT
 - item_id: KOR-NF4-040
   set: S2
   format: MCQ
   family: INFERENCE
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -2847,9 +3081,15 @@ items:
     - P57S1
     - P58S1
     why: 윤국도 '너거 애비하고 같'다고 하며 한문을 배우려는 뜻은 없다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 2~3쪽 하근찬 「조상의 문집」
+    design_purpose: INFERENCE / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-041
   set: S3
   format: MCQ
@@ -2911,6 +3151,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: EXCEPT_INCORRECT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-042
   set: S3
   format: MCQ
@@ -2976,6 +3222,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: KEY_WORD_FUNCTION / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-043
   set: S3
   format: MCQ
@@ -3053,6 +3305,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: EVIDENCE_SUPPORT / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-044
   set: S3
   format: MCQ
@@ -3117,6 +3375,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: STRUCTURE_RELATION / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-045
   set: S3
   format: MCQ
@@ -3192,12 +3456,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-046
   set: S3
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -3261,9 +3531,15 @@ items:
     - L10
     - L11
     why: ㄷ이 틀리다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-047
   set: S3
   format: MCQ
@@ -3275,11 +3551,11 @@ items:
   stem_polarity: POSITIVE
   stem: 4~6행에 대한 이해로 가장 적절한 것은?
   options:
-  - '''눈물도''의 ''도''는 앞 연의 새처럼 자신의 것도 남기를 바라는 마음을 드러내고, ''어느 하늘 아래''는 화자가 그곳을 분명히 알고 있음을 드러낸다'
-  - '''눈물도''의 ''도''는 앞 연의 새처럼 자신의 것도 남기를 바라는 마음을 드러내고, ''어느 하늘 아래''는 눈물이 보석으로 남을 곳이 아득하고 막연함을 드러낸다'
-  - '''눈물도''의 ''도''는 새와 달리 자신은 남을 수 없다는 체념을 드러내고, ''어느 하늘 아래''는 눈물이 보석으로 남을 곳이 아득하고 막연함을 드러낸다'
-  - '''눈물도''의 ''도''는 새와 달리 자신은 남을 수 없다는 체념을 드러내고, ''어느 하늘 아래''는 화자가 그곳을 분명히 알고 있음을 드러낸다'
-  - '''쥐라기 지층''은 화자가 눈물을 흘리던 지난날을 가리켜, 그때의 슬픔을 되새기게 한다'
+  - '''눈물도''의 ''도''는 앞 연의 새처럼 자신의 것도 남기를 바라는 마음을 드러내고, ''어느 하늘 아래''는 화자가 그곳을 분명히 알고 있음을 드러낸다.'
+  - '''눈물도''의 ''도''는 앞 연의 새처럼 자신의 것도 남기를 바라는 마음을 드러내고, ''어느 하늘 아래''는 눈물이 보석으로 남을 곳이 아득하고 막연함을 드러낸다.'
+  - '''눈물도''의 ''도''는 새와 달리 자신은 남을 수 없다는 체념을 드러내고, ''어느 하늘 아래''는 눈물이 보석으로 남을 곳이 아득하고 막연함을 드러낸다.'
+  - '''눈물도''의 ''도''는 새와 달리 자신은 남을 수 없다는 체념을 드러내고, ''어느 하늘 아래''는 화자가 그곳을 분명히 알고 있음을 드러낸다.'
+  - '''쥐라기 지층''은 화자가 눈물을 흘리던 지난날을 가리켜, 그때의 슬픔을 되새기게 한다.'
   answer: 2
   second_best: 1
   judgments:
@@ -3326,12 +3602,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: INFERENCE / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-048
   set: S3
   format: MCQ
   family: STRUCTURE_RELATION
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -3386,9 +3668,15 @@ items:
     - L9
     - L10
     why: 별들은 3연에서 처음 나온다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: STRUCTURE_RELATION / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-049
   set: S3
   format: MCQ
@@ -3400,11 +3688,11 @@ items:
   stem_polarity: POSITIVE
   stem: '''영원히 죽는 것은 이미 / 죽음이 아니다.''에 대한 설명으로 알맞은 것은?'
   options:
-  - '''이미''를 앞 행 끝에 두어 죽음이 벌써 일어난 일임을 강조한다'
-  - 겉보기에 모순되는 역설로, 죽음을 두려워하는 마음을 달래려는 태도를 드러낸다
-  - 말과 속뜻이 반대되는 반어로, 소멸이 영원으로 이어질 수 있다는 인식을 드러낸다
-  - 말과 속뜻이 반대되는 반어로, 죽음을 두려워하는 마음을 달래려는 태도를 드러낸다
-  - 겉보기에 모순되는 역설로, 소멸이 영원으로 이어질 수 있다는 인식을 드러낸다
+  - '''이미''를 앞 행 끝에 두어 죽음이 벌써 일어난 일임을 강조한다.'
+  - 겉보기에 모순되는 역설로, 죽음을 두려워하는 마음을 달래려는 태도를 드러낸다.
+  - 말과 속뜻이 반대되는 반어로, 소멸이 영원으로 이어질 수 있다는 인식을 드러낸다.
+  - 말과 속뜻이 반대되는 반어로, 죽음을 두려워하는 마음을 달래려는 태도를 드러낸다.
+  - 겉보기에 모순되는 역설로, 소멸이 영원으로 이어질 수 있다는 인식을 드러낸다.
   answer: 5
   second_best: 2
   judgments:
@@ -3451,12 +3739,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: EXPRESSION_EFFECT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-050
   set: S3
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: SPEAKER_ATTITUDE_OR_EMOTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -3511,15 +3805,21 @@ items:
     - L12
     - L13
     why: 화석에 묻혀 영원히 남기를 바란다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: EXCEPT_INCORRECT / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-051
   set: S3
   format: MCQ
   family: VIEW_APPLICATION
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -3580,15 +3880,21 @@ items:
     - L12
     - L13
     why: 영원과 죽음의 대비로 새 의미가 부여되지만 죽음을 피하려는 태도는 아니다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: true
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: VIEW_APPLICATION / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-052
   set: S3
   format: MCQ
   family: STUDENT_RESPONSE_EVALUATION
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -3641,15 +3947,21 @@ items:
     - L11
     - L13
     why: 2연의 물음과 달리 3연은 '묻혀라', '아니다'로 단호하다. 적절하다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: STUDENT_RESPONSE_EVALUATION / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-053
   set: S3
   format: MCQ
   family: EVIDENCE_SUPPORT
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -3702,15 +4014,21 @@ items:
     - L12
     - L13
     why: 소멸이 영원으로 이어진다는 인식을 역설로 압축하여 '소멸을 넘어 영원히 남고자 하는' 주제를 드러낸다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: EVIDENCE_SUPPORT / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-054
   set: S3
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -3779,15 +4097,21 @@ items:
     - L3
     - L10
     why: ㄹ이 틀리고 ㄱ이 빠졌다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-055
   set: S3
   format: MCQ
   family: COMPARISON_MATRIX
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -3840,15 +4164,21 @@ items:
     - L9
     - L11
     why: 바르게 풀이하였다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: COMPARISON_MATRIX / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-056
   set: S3
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D4
+  difficulty: D2
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -3917,15 +4247,21 @@ items:
     - L11
     - L13
     why: ㄹ이 틀리다. 물음은 6행에만 있다.
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-057
   set: S3
   format: MCQ
   family: INFERENCE
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D4
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -3980,15 +4316,21 @@ items:
     - L12
     - L13
     why: 화자는 영원히 죽는 것은 '죽음이 아니다'라 하므로 별들이 영원을 잃지 않는다.
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: INFERENCE / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-058
   set: S3
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D4
+  difficulty: D2
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -4052,15 +4394,21 @@ items:
     - L12
     - L13
     why: ㄱ이 빠졌고 ㄹ이 틀리다.
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-059
   set: S3
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -4129,25 +4477,31 @@ items:
     - L9
     - L10
     why: ㄷ이 틀리다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: MULTI_JUDGMENT / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-060
   set: S3
   format: MCQ
   family: INFERENCE
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
   stem: 윗글에 나타난 '죽음'의 의미를 이해한 내용으로 가장 적절한 것은?
   options:
-  - 7~8행의 '죽음'은 화자가 피하고 싶은 것으로 놓이고, 12~13행에서는 죽음이 결국 끝이라는 사실이 확인된다
-  - 7~8행의 '죽음'은 눈물과 나란히 남기를 바라는 것의 예로 놓이고, 12~13행에서는 죽음이 결국 끝이라는 사실이 확인된다
-  - 7~8행의 '죽음'은 화자가 피하고 싶은 것으로 놓이고, 12~13행에서는 죽는 것이 죽음이 아니라고 하여 통념이 뒤집힌다
-  - 7~8행의 '죽음'은 눈물과 나란히 남기를 바라는 것의 예로 놓이고, 12~13행에서는 죽는 것이 죽음이 아니라고 하여 통념이 뒤집힌다
-  - 7~8행의 '죽음'은 1연의 새가 맞은 죽음이고, 12~13행의 '죽음'은 3연의 별들이 피한 죽음이다
+  - 7~8행의 '죽음'은 화자가 피하고 싶은 것으로 놓이고, 12~13행에서는 죽음이 결국 끝이라는 사실이 확인된다.
+  - 7~8행의 '죽음'은 눈물과 나란히 남기를 바라는 것의 예로 놓이고, 12~13행에서는 죽음이 결국 끝이라는 사실이 확인된다.
+  - 7~8행의 '죽음'은 화자가 피하고 싶은 것으로 놓이고, 12~13행에서는 죽는 것이 죽음이 아니라고 하여 통념이 뒤집힌다.
+  - 7~8행의 '죽음'은 눈물과 나란히 남기를 바라는 것의 예로 놓이고, 12~13행에서는 죽는 것이 죽음이 아니라고 하여 통념이 뒤집힌다.
+  - 7~8행의 '죽음'은 1연의 새가 맞은 죽음이고, 12~13행의 '죽음'은 3연의 별들이 피한 죽음이다.
   answer: 4
   second_best: 2
   judgments:
@@ -4194,9 +4548,15 @@ items:
     - L7
     - L9
     why: 7행의 죽음은 새와 관계없고, 별들은 소멸을 피하지 않고 택한다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3쪽 오세영 「보석 1」
+    design_purpose: INFERENCE / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-061
   set: S4
   format: MCQ
@@ -4255,6 +4615,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: EXPRESSION_EFFECT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-062
   set: S4
   format: MCQ
@@ -4328,6 +4694,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: MULTI_JUDGMENT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-063
   set: S4
   format: MCQ
@@ -4392,6 +4764,12 @@ items:
   reasoning_steps: 1
   immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: COMPARISON_MATRIX / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-064
   set: S4
   format: MCQ
@@ -4458,6 +4836,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: COMPARISON_MATRIX / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-065
   set: S4
   format: MCQ
@@ -4469,7 +4853,7 @@ items:
   stem_polarity: POSITIVE
   stem: <보기>에서 ㉠~㉤에 대한 설명으로 적절한 것만을 고른 것은?
   view:
-  - ㄱ. ㉠과 ㉤은 모두 감각이나 대상이 다른 것으로 옮겨 가거나 바뀌는 표현이다.
+  - ㄱ. ㉠은 시각을 촉각으로 옮겨 표현하고, ㉤은 햇빛이 살로 바뀌는 비현실적 변화를 그린다.
   - ㄴ. ㉡은 '튼튼한'과 '폐허'를 함께 붙여 모순된 말로 해골의 속성을 드러낸다.
   - ㄷ. ㉣과 ㉤은 모두 화자가 눈앞에서 본 장면을 있는 그대로 묘사한 것이다.
   - ㄹ. ㉢은 얼굴을 마음에 빗대는 직유이다.
@@ -4531,6 +4915,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: MULTI_JUDGMENT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-066
   set: S4
   format: MCQ
@@ -4542,11 +4932,11 @@ items:
   stem_polarity: POSITIVE
   stem: (가)의 화자가 '별들'을 대하는 태도와 (나)의 화자가 '해골'을 대하는 태도를 비교한 것으로 가장 적절한 것은?
   options:
-  - (가)는 소멸을 택한 대상에게 화석에 묻히라고 당부하고, (나)는 대상을 무관심한 물체로 여겨 거리를 둔다
-  - (가)는 소멸을 택한 대상에게 화석에 묻히라고 당부하고, (나)는 낯선 대상을 아까워하며 천천히 살핀다
-  - (가)는 대상의 소멸을 막으려 하고, (나)는 낯선 대상을 아까워하며 천천히 살핀다
-  - (가)는 대상의 소멸을 막으려 하고, (나)는 대상을 무관심한 물체로 여겨 거리를 둔다
-  - (가)는 대상에게 말을 건네 대답을 듣고, (나)는 대상이 자신을 바라보는 시선을 피한다
+  - (가)는 소멸을 택한 대상에게 화석에 묻히라고 당부하고, (나)는 대상을 무관심한 물체로 여겨 거리를 둔다.
+  - (가)는 소멸을 택한 대상에게 화석에 묻히라고 당부하고, (나)는 낯선 대상을 아까워하며 천천히 살핀다.
+  - (가)는 대상의 소멸을 막으려 하고, (나)는 낯선 대상을 아까워하며 천천히 살핀다.
+  - (가)는 대상의 소멸을 막으려 하고, (나)는 대상을 무관심한 물체로 여겨 거리를 둔다.
+  - (가)는 대상에게 말을 건네 대답을 듣고, (나)는 대상이 자신을 바라보는 시선을 피한다.
   answer: 2
   second_best: 1
   judgments:
@@ -4595,6 +4985,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: COMPARISON_MATRIX / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-067
   set: S4
   format: MCQ
@@ -4606,11 +5002,11 @@ items:
   stem_polarity: POSITIVE
   stem: (가)의 1연과 (나)의 2연을 비교한 내용으로 가장 적절한 것은?
   options:
-  - (가)의 1연은 대상을 불러 말을 건네고, (나)의 2연은 지상으로 내려오지 않는 존재를 그린다
-  - (가)의 1연은 화석 속에서 영원을 얻은 존재를 그리고, (나)의 2연은 지상으로 내려오지 않는 존재를 그린다
-  - (가)의 1연은 대상을 불러 말을 건네고, (나)의 2연은 얼굴이 사라진 뒤에도 긴 시간을 보는 해골을 그린다
-  - (가)의 1연은 화석 속에서 영원을 얻은 존재를 그리고, (나)의 2연은 얼굴이 사라진 뒤에도 긴 시간을 보는 해골을 그린다
-  - (가)의 1연과 (나)의 2연은 모두 화자 자신이 겪은 일을 시간 순서에 따라 서술한다
+  - (가)의 1연은 대상을 불러 말을 건네고, (나)의 2연은 지상으로 내려오지 않는 존재를 그린다.
+  - (가)의 1연은 화석 속에서 영원을 얻은 존재를 그리고, (나)의 2연은 지상으로 내려오지 않는 존재를 그린다.
+  - (가)의 1연은 대상을 불러 말을 건네고, (나)의 2연은 얼굴이 사라진 뒤에도 긴 시간을 보는 해골을 그린다.
+  - (가)의 1연은 화석 속에서 영원을 얻은 존재를 그리고, (나)의 2연은 얼굴이 사라진 뒤에도 긴 시간을 보는 해골을 그린다.
+  - (가)의 1연과 (나)의 2연은 모두 화자 자신이 겪은 일을 시간 순서에 따라 서술한다.
   answer: 4
   second_best: 2
   judgments:
@@ -4659,6 +5055,12 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: COMPARISON_MATRIX / COMPARE
 - item_id: KOR-NF4-068
   set: S4
   format: MCQ
@@ -4670,11 +5072,11 @@ items:
   stem_polarity: POSITIVE
   stem: (나)의 14~16행에 대한 설명으로 적절한 것은?
   options:
-  - '''뻗어 있는''을 되풀이하여 얼굴에 대한 기억을 오래 간직하려는 화자의 의지를 드러낸다'
-  - '''피다 지는''은 얼굴을 꽃에 빗대어 그 짧음을 드러내고, ''긴 시간''은 얼굴이 생기기 전의 시간만을 가리킨다'
-  - '''피다 지는''은 얼굴이 해마다 다시 피어나는 순환을 드러내고, ''긴 시간''은 얼굴의 기억이 지워진 뒤까지 이어지는 시간이다'
-  - '''피다 지는''은 얼굴이 해마다 다시 피어나는 순환을 드러내고, ''긴 시간''은 얼굴이 생기기 전의 시간만을 가리킨다'
-  - '''피다 지는''은 얼굴을 꽃에 빗대어 그 짧음을 드러내고, ''긴 시간''은 얼굴의 기억이 지워진 뒤까지 이어지는 시간이다'
+  - '''뻗어 있는''을 되풀이하여 얼굴에 대한 기억을 오래 간직하려는 화자의 의지를 드러낸다.'
+  - '''피다 지는''은 얼굴을 꽃에 빗대어 그 짧음을 드러내고, ''긴 시간''은 얼굴이 생기기 전의 시간만을 가리킨다.'
+  - '''피다 지는''은 얼굴이 해마다 다시 피어나는 순환을 드러내고, ''긴 시간''은 얼굴의 기억이 지워진 뒤까지 이어지는 시간이다.'
+  - '''피다 지는''은 얼굴이 해마다 다시 피어나는 순환을 드러내고, ''긴 시간''은 얼굴이 생기기 전의 시간만을 가리킨다.'
+  - '''피다 지는''은 얼굴을 꽃에 빗대어 그 짧음을 드러내고, ''긴 시간''은 얼굴의 기억이 지워진 뒤까지 이어지는 시간이다.'
   answer: 5
   second_best: 2
   judgments:
@@ -4718,12 +5120,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: EXPRESSION_EFFECT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-069
   set: S4
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -4773,15 +5181,21 @@ items:
     ev:
     - W2.L19
     why: 햇빛이 살로 변하는 비현실적 변화이다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: EXCEPT_INCORRECT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-070
   set: S4
   format: MCQ
   family: SINGLE_BEST_STATEMENT
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -4837,15 +5251,21 @@ items:
     - W2.L16
     - W2.L23
     why: 해골은 긴 시간을 볼 뿐이고 일상은 서둘러 돌아가는 곳으로 그려진다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: SINGLE_BEST_STATEMENT / THEME_OR_CENTRAL_MEANING
 - item_id: KOR-NF4-071
   set: S4
   format: MCQ
   family: SEQUENCE_ORDER
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -4901,15 +5321,21 @@ items:
     ev:
     - W2.L13
     why: 2연에서 해골이 얼굴을 '보고 있네'라 할 뿐 해골이 말을 건네지 않는다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: SEQUENCE_ORDER / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-072
   set: S4
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: STRUCTURE_OR_DEVELOPMENT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -4975,15 +5401,21 @@ items:
     - W2.L13
     - W2.L18
     why: ㄷ이 틀리다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: MULTI_JUDGMENT / STRUCTURE_OR_DEVELOPMENT
 - item_id: KOR-NF4-073
   set: S4
   format: MCQ
   family: STUDENT_RESPONSE_EVALUATION
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -5037,9 +5469,15 @@ items:
     - W2.L18
     - W2.L21
     why: 손으로 가리고 있던 '한참'의 체험을 과장한 표현이지 실제 세월이 아니다.
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: STUDENT_RESPONSE_EVALUATION / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-074
   set: S4
   format: MCQ
@@ -5115,12 +5553,18 @@ items:
   reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: MULTI_JUDGMENT / COMPARE
 - item_id: KOR-NF4-075
   set: S4
   format: MCQ
   family: EXCEPT_INCORRECT
   coverage: COMPARE
-  difficulty: D3
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: NEGATIVE
@@ -5179,15 +5623,21 @@ items:
     - W2.L18
     - W2.L22
     why: '''내 손은'', ''나는'' 등으로 화자의 행동을 여러 번 서술한다. 적절하다.'
-  reasoning_steps: 2
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: EXCEPT_INCORRECT / COMPARE
 - item_id: KOR-NF4-076
   set: S4
   format: MCQ
   family: VIEW_APPLICATION
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -5248,15 +5698,21 @@ items:
     - W1.L12
     - W2.L8
     why: '''영원히''와 ''죽는'', ''튼튼한''과 ''폐허''가 연결되어 소멸이 영원이 되고 폐허가 지속성을 얻는 새 의미가 생긴다.'
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: true
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: VIEW_APPLICATION / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-077
   set: S4
   format: MCQ
   family: COMPARISON_MATRIX
   coverage: KEY_WORD_IMAGE_OBJECT_FUNCTION
-  difficulty: D4
+  difficulty: D2
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -5313,15 +5769,21 @@ items:
     - W2.L4
     - W1.L11
     why: (나)의 화자는 해골을 신기해하며, (가)의 화석은 슬픔의 공간이 아니다.
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: COMPARISON_MATRIX / KEY_WORD_IMAGE_OBJECT_FUNCTION
 - item_id: KOR-NF4-078
   set: S4
   format: MCQ
   family: MULTI_JUDGMENT
   coverage: EXPRESSION_METHOD_AND_EFFECT
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
@@ -5389,25 +5851,31 @@ items:
     - W1.L1
     - W2.L10
     why: ㄴ, ㄷ이 틀리다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: MULTI_JUDGMENT / EXPRESSION_METHOD_AND_EFFECT
 - item_id: KOR-NF4-079
   set: S4
   format: MCQ
   family: INFERENCE
   coverage: SPEAKER_ATTITUDE_OR_EMOTION
-  difficulty: D4
+  difficulty: D3
   balance: ADVANCED_DISCRIMINATION
   core_exam_point: false
   stem_polarity: POSITIVE
   stem: (가)의 '스스로'와 (나)의 '서둘러'에 주목하여 두 작품을 이해한 내용으로 가장 적절한 것은?
   options:
-  - (가)의 '스스로'는 화자 자신이 소멸을 택함을 나타내고, (나)의 '서둘러'는 낯선 체험을 더 이어 가려는 화자의 조바심을 나타낸다
-  - (가)의 '스스로'는 대상이 소멸을 주체적으로 택함을 나타내고, (나)의 '서둘러'는 낯선 체험을 더 이어 가려는 화자의 조바심을 나타낸다
-  - (가)의 '스스로'는 화자 자신이 소멸을 택함을 나타내고, (나)의 '서둘러'는 낯선 체험 뒤 일상에 다시 맞추려는 화자의 모습을 나타낸다
-  - (가)의 '스스로'는 대상이 소멸을 주체적으로 택함을 나타내고, (나)의 '서둘러'는 낯선 체험 뒤 일상에 다시 맞추려는 화자의 모습을 나타낸다
-  - (가)의 '스스로'와 (나)의 '서둘러'는 모두 화자가 대상에게 바라는 행동을 나타내어 두 작품 모두 당부의 어조를 띤다
+  - (가)의 '스스로'는 화자 자신이 소멸을 택함을 나타내고, (나)의 '서둘러'는 낯선 체험을 더 이어 가려는 화자의 조바심을 나타낸다.
+  - (가)의 '스스로'는 대상이 소멸을 주체적으로 택함을 나타내고, (나)의 '서둘러'는 낯선 체험을 더 이어 가려는 화자의 조바심을 나타낸다.
+  - (가)의 '스스로'는 화자 자신이 소멸을 택함을 나타내고, (나)의 '서둘러'는 낯선 체험 뒤 일상에 다시 맞추려는 화자의 모습을 나타낸다.
+  - (가)의 '스스로'는 대상이 소멸을 주체적으로 택함을 나타내고, (나)의 '서둘러'는 낯선 체험 뒤 일상에 다시 맞추려는 화자의 모습을 나타낸다.
+  - (가)의 '스스로'와 (나)의 '서둘러'는 모두 화자가 대상에게 바라는 행동을 나타내어 두 작품 모두 당부의 어조를 띤다.
   answer: 4
   second_best: 2
   judgments:
@@ -5452,15 +5920,21 @@ items:
     ev:
     - W2.L23
     why: (나)의 '서둘러'는 화자 자신의 행동이며 당부가 아니다.
-  reasoning_steps: 3
+  reasoning_steps: 2
   immediate_elimination: 1
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: INFERENCE / SPEAKER_ATTITUDE_OR_EMOTION
 - item_id: KOR-NF4-080
   set: S4
   format: MCQ
   family: INFERENCE
   coverage: THEME_OR_CENTRAL_MEANING
-  difficulty: D4
+  difficulty: D2
   balance: CORE_EXAM_POINT
   core_exam_point: true
   stem_polarity: POSITIVE
@@ -5513,6 +5987,16 @@ items:
     - W2.L21
     - W2.L22
     why: 피곤한 눈을 가리던 익숙한 얼굴이 손을 푼 뒤 '뒤집어쓴' 것처럼 '어색하여' 눈을 깜박인다.
-  reasoning_steps: 3
-  immediate_elimination: 1
+  reasoning_steps: 1
+  immediate_elimination: 2
   transfer: false
+  provenance:
+    mode: AI_ORIGINAL
+    school_scope_refs:
+    - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#KOR 보충 프린트 전범위
+    - 보충자료 Ⅰ. 문학 보충 3~4쪽 「보석 1」·김기택 「얼굴」
+    design_purpose: INFERENCE / THEME_OR_CENTRAL_MEANING
+item_count: 80
+source_composition:
+  policy_version: ARC-SOURCE-MIX-V1.0
+  note: All 80 items are AI_ORIGINAL written on the school supplement text. 2026.10 고1 학평 [34~45] axes were used only as design reference via the Drive master DB summary; the official EBSi PDFs were not opened in this session, so no item is recorded as a past-exam variant. The 70/30 target is therefore NOT met and production stays BLOCKED (draft only).

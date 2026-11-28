@@ -8,7 +8,7 @@
 
 def ab(A, B, C, D, E):
     """A/B true halves, C/D false halves, E an unrelated full wrong option -> key first."""
-    return [f"{A}, {B}", f"{A}, {D}", f"{C}, {B}", f"{C}, {D}", E]
+    return [f"{A}, {B}.", f"{A}, {D}.", f"{C}, {B}.", f"{C}, {D}.", E if E.endswith(".") else E + "."]
 
 
 REV6 = {
@@ -185,7 +185,7 @@ REV6 = {
     ("MEDIUM",["L1","L7","L9"],"7행의 죽음은 새와 관계없고, 별들은 소멸을 피하지 않고 택한다.")]),
 
 65: dict(d="D3", fam="MULTI_JUDGMENT", key=3, sb=5, fixed=True, stem="<보기>에서 ㉠~㉤에 대한 설명으로 적절한 것만을 고른 것은?",
- view=["ㄱ. ㉠과 ㉤은 모두 감각이나 대상이 다른 것으로 옮겨 가거나 바뀌는 표현이다.",
+ view=["ㄱ. ㉠은 시각을 촉각으로 옮겨 표현하고, ㉤은 햇빛이 살로 바뀌는 비현실적 변화를 그린다.",
        "ㄴ. ㉡은 '튼튼한'과 '폐허'를 함께 붙여 모순된 말로 해골의 속성을 드러낸다.",
        "ㄷ. ㉣과 ㉤은 모두 화자가 눈앞에서 본 장면을 있는 그대로 묘사한 것이다.",
        "ㄹ. ㉢은 얼굴을 마음에 빗대는 직유이다."],

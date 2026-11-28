@@ -1,0 +1,840 @@
+review_id: KOR-N-FINAL-LIT4-BLIND-R5
+reviewer: two independent blind reviewer agents (fresh context each, items 1-40 / 41-80), student_manuscript.md only. Same model family as the author; not a different provider.
+rounds: 5
+rounds_history: R1 70/10/0 (D2/D3/D4), R2 69/11/0, R3 47/31/2, R4 49/30/1, R5 38/42/0; every round 80/80 keys matched. Each round reviewed a new manuscript revision; earlier matches were not inherited.
+user_direction: 2026-11-28 user chose to stop at R5 ('하 이대로 마무리해'); D4 share below the 15% ARC_N band is accepted as a draft-only limitation.
+manuscript_sha256: 06a0b6987e098998d8ef2479f72cbe618e7f9d6c54f147af7ef2a96992e304c2
+excluded_inputs:
+- ANSWER_KEY
+- PASS_A
+- AUTHOR_INTENT
+- TARGET_DIFFICULTY
+- items.yaml
+- authoring/*
+difficulty_rule: item difficulty = blind R5 rating
+post_blind_edits:
+- '10, 19, 25, 38, 47, 49, 60, 66, 67, 68, 79: final period added to two-part options (no wording or order change)'
+- '65 ㄱ: ''㉠과 ㉤은 모두 감각이나 대상이 다른 것으로 옮겨 가거나 바뀌는 표현이다'' -> ''㉠은 시각을 촉각으로 옮겨 표현하고, ㉤은 햇빛이 살로 바뀌는 비현실적 변화를 그린다'' (truth value unchanged: TRUE; blind flag e addressed)'
+known_unfixed_notes:
+- '38/60/79: parts of the key are restated in other items'' options (cross-item leak, flag c)'
+- 「보석 1」 carries 40 items over 13 lines; several points recur across items
+items:
+- item_id: KOR-NF4-001
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-002
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 3
+  - 5
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-003
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-004
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 5
+  - 2
+  second_best: 5
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-005
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 5
+  - 1
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-006
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 5
+  - 1
+  second_best: 5
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-007
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 3
+  - 4
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-008
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 4
+  - 1
+  second_best: 4
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-009
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 3
+  - 4
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-010
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags:
+  - e
+  flag_reasons:
+    e: Options 1-4 end without terminal punctuation (also items 19, 25, 38), and option 5 ('46행에서 서울로 떠날 뜻을 밝힌다') is a throwaway distractor nobody would pick.
+  flag_adjudication:
+    e: missing final periods fixed post-blind
+- item_id: KOR-NF4-011
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 4
+  - 1
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-012
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 5
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-013
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-014
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 4
+  - 2
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-015
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-016
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 4
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-017
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 4
+  second_best: 1
+  difficulty: D3
+  confidence: MEDIUM
+  flags: []
+- item_id: KOR-NF4-018
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 1
+  - 2
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-019
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-020
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 3
+  - 2
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-021
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-022
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-023
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-024
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-025
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 3
+  - 2
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-026
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 1
+  - 3
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-027
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 1
+  - 3
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-028
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 4
+  - 1
+  second_best: 4
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-029
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 3
+  - 2
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-030
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-031
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 3
+  second_best: 4
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-032
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 4
+  - 2
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-033
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 1
+  - 2
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-034
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 3
+  - 2
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-035
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-036
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 3
+  - 5
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-037
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-038
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 2
+  - 5
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags:
+  - c
+  flag_reasons:
+    c: Both parts are already given away by items 25/37 (Myeongjun's hidden 'distant great-grandfather' thought, and 'no value/all Hanja' as the first stated reason before cost); a student who solved 37 reads 38 off it.
+- item_id: KOR-NF4-039
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-040
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-041
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 5
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-042
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-043
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-044
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-045
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-046
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 5
+  - 1
+  second_best: 5
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-047
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 3
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-048
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 2
+  second_best: 4
+  difficulty: D2
+  confidence: MEDIUM
+  flags: []
+- item_id: KOR-NF4-049
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-050
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 4
+  - 1
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-051
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 4
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-052
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 5
+  - 4
+  second_best: 5
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-053
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 4
+  - 1
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-054
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 4
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-055
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 5
+  - 3
+  second_best: 5
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-056
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-057
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 3
+  - 5
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-058
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 5
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-059
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-060
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 3
+  - 2
+  second_best: 2
+  difficulty: D3
+  confidence: MEDIUM
+  flags:
+  - c
+  flag_reasons:
+    c: The first half of the key ('눈물과 나란히 남기를 바라는 것의 예') is a near-paraphrase of item 48's key option, and the second half restates items 49/53, so it can be read off sibling items.
+- item_id: KOR-NF4-061
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-062
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 5
+  second_best: 4
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-063
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 4
+  - 3
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-064
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 3
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-065
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 1
+  - 5
+  second_best: 1
+  difficulty: D3
+  confidence: MEDIUM
+  flags:
+  - e
+  flag_reasons:
+    e: Statement ㄱ uses the catch-all wording '감각이나 대상이 다른 것으로 옮겨 가거나 바뀌는 표현' to cover two different devices (sensory transfer in ㉠, transformation in ㉤); it reads as engineered to be true rather than as a natural exam statement.
+  flag_adjudication:
+    e: statement ㄱ reworded post-blind; truth unchanged
+- item_id: KOR-NF4-066
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 3
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-067
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-068
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-069
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 5
+  - 1
+  second_best: 5
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-070
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-071
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 2
+  - 1
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-072
+  answer: 3
+  first_pass_top3:
+  - 3
+  - 5
+  - 2
+  second_best: 5
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-073
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 3
+  - 1
+  second_best: 3
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-074
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 5
+  - 4
+  second_best: 5
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-075
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 5
+  - 2
+  second_best: 5
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-076
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 1
+  - 2
+  second_best: 1
+  difficulty: D3
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-077
+  answer: 1
+  first_pass_top3:
+  - 1
+  - 4
+  - 3
+  second_best: 4
+  difficulty: D2
+  confidence: HIGH
+  flags: []
+- item_id: KOR-NF4-078
+  answer: 2
+  first_pass_top3:
+  - 2
+  - 1
+  - 4
+  second_best: 1
+  difficulty: D3
+  confidence: MEDIUM
+  flags: []
+- item_id: KOR-NF4-079
+  answer: 4
+  first_pass_top3:
+  - 4
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D3
+  confidence: HIGH
+  flags:
+  - c
+  flag_reasons:
+    c: '''스스로 = 대상이 소멸을 주체적으로 택함'' repeats item 50 option 1 and item 43 statement ㄴ word for word, and ''서둘러 = 일상으로 돌아감'' repeats item 72 statement ㄹ and item 64 option 5, so the key can be put together from sibling items.'
+- item_id: KOR-NF4-080
+  answer: 5
+  first_pass_top3:
+  - 5
+  - 2
+  - 3
+  second_best: 2
+  difficulty: D2
+  confidence: HIGH
+  flags: []
