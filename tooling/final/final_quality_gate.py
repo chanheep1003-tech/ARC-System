@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Deterministic ARC FINAL difficulty / item-quality profile gate V1.1."""
+"""Deterministic ARC FINAL difficulty / item-quality / exam-blueprint gate V1.2."""
 from __future__ import annotations
 
 import argparse
 import json
 import math
 import statistics
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,17 @@ import yaml
 
 DIFFICULTIES = {"D1", "D2", "D3", "D4", "D5"}
 TIME_CLASSES = {"SHORT", "STANDARD", "LONG"}
+# ARC internal structural estimate (minutes), not measured: ARC_FINAL_QUALITY_GATE_V1.2 §15.
+TIME_MINUTES = {"MCQ": {"SHORT": 1.0, "STANDARD": 2.0, "LONG": 3.5}, "CR": {"SHORT": 2.0, "STANDARD": 3.5, "LONG": 5.0}}
+CRQ_REQUIRED = ("points", "conditions", "model_answer", "scoring_elements", "partial_credit", "deductions", "accepted_variants")
+UNOBSERVABLE_WORDS = ("이해했는가", "이해하는가", "적절히", "잘 썼", "충분히")
+V12_CODES = {
+    "BLUEPRINT_FIDELITY": {"BLUEPRINT_SELECTED_COUNT_MISMATCH", "BLUEPRINT_ESSAY_COUNT_MISMATCH", "BLUEPRINT_PART_MISMATCH"},
+    "POINTS_DESIGN": {"POINTS_SUM_MISMATCH", "POINTS_STEP_INVALID", "POINTS_DIFFICULTY_INVERSION", "POINTS_MISSING"},
+    "TIME_BUDGET": {"TIME_BUDGET_OVER", "TIME_BUDGET_UNDER"},
+    "CONSTRUCTED_RESPONSE": {"CRQ_FIELD_MISSING", "CRQ_ELEMENT_POINTS_MISMATCH", "CRQ_SCORING_ELEMENTS_SHORT", "CRQ_ELEMENT_UNOBSERVABLE"},
+    "JUDGMENT_AXIS": {"JUDGMENT_AXIS_REPEAT", "JUDGMENT_AXIS_MISSING", "ANSWER_POSITION_ZERO_SLOT", "ANSWER_POSITION_RUN"},
+}
 
 
 def load_payload(path: Path) -> dict[str, Any]:
@@ -28,6 +40,173 @@ def fail(code: str, message: str, item_id: str | None = None) -> dict[str, Any]:
     if item_id:
         out["item_id"] = item_id
     return out
+
+
+def warn(code: str, message: str) -> dict[str, Any]:
+    return {"severity": "WARN", "code": code, "message": message}
+
+
+def _points_ok(value: Any) -> bool:
+    try:
+        return abs(round(float(value) * 10) - float(value) * 10) < 1e-6 and float(value) > 0
+    except (TypeError, ValueError):
+        return False
+
+
+def check_v12(data: dict[str, Any], items: list[Any], findings: list[dict[str, Any]], warnings: list[dict[str, Any]]) -> dict[str, str]:
+    """§13-§17: blueprint, points, time budget, constructed response, judgment axis, answer position."""
+    rows = [it for it in items if isinstance(it, dict)]
+    blueprint = data.get("exam_blueprint")
+    constructed = [c for c in (data.get("constructed") or []) if isinstance(c, dict)]
+    status: dict[str, str] = {}
+    before = len(findings)
+
+    if not isinstance(blueprint, dict):
+        warnings.append(warn("V12_PROFILE_INCOMPLETE", "exam_blueprint missing: blueprint/points/constructed-response not checked"))
+        for key in ("BLUEPRINT_FIDELITY", "POINTS_DESIGN", "CONSTRUCTED_RESPONSE", "TIME_BUDGET"):
+            status[key] = "NOT_CHECKED"
+    else:
+        sel = blueprint.get("selected") or {}
+        ess = blueprint.get("essay") or {}
+        if int(sel.get("items", -1)) != len(rows):
+            findings.append(fail("BLUEPRINT_SELECTED_COUNT_MISMATCH", f"selected items {len(rows)} != notice {sel.get('items')}"))
+        if int(ess.get("items", 0) or 0) != len(constructed):
+            findings.append(fail("BLUEPRINT_ESSAY_COUNT_MISMATCH", f"essay items {len(constructed)} != notice {ess.get('items')}"))
+        for part, want in (blueprint.get("parts") or {}).items():
+            got_sel = sum(1 for it in rows if str(it.get("part", "")) == str(part))
+            got_ess = sum(1 for it in constructed if str(it.get("part", "")) == str(part))
+            if got_sel != int(want.get("selected", 0) or 0) or got_ess != int(want.get("essay", 0) or 0):
+                findings.append(fail("BLUEPRINT_PART_MISMATCH", f"part {part}: {got_sel}+{got_ess} != {want.get('selected', 0)}+{want.get('essay', 0)}"))
+
+        # §14 points
+        pts = [it.get("points") for it in rows]
+        if any(p is None for p in pts):
+            findings.append(fail("POINTS_MISSING", "every selected item needs points"))
+        else:
+            if any(not _points_ok(p) for p in pts) or any(not _points_ok(c.get("points")) for c in constructed):
+                findings.append(fail("POINTS_STEP_INVALID", "points must be positive multiples of 0.1"))
+            total = round(sum(float(p) for p in pts), 2)
+            if "points" in sel and abs(total - float(sel["points"])) > 0.01:
+                findings.append(fail("POINTS_SUM_MISMATCH", f"selected points {total} != notice {sel['points']}"))
+            low = [float(it["points"]) for it in rows if str(it.get("actual_difficulty", "")).upper() in {"D1", "D2"}]
+            high = [float(it["points"]) for it in rows if str(it.get("actual_difficulty", "")).upper() in {"D4", "D5"}]
+            if low and high and max(low) > min(high):
+                findings.append(fail("POINTS_DIFFICULTY_INVERSION", f"max D1-D2 points {max(low)} > min D4-D5 points {min(high)}"))
+            if len(set(float(p) for p in pts)) == 1 and not blueprint.get("points_fixed_by_type_library"):
+                warnings.append(warn("POINTS_FLAT", "all selected items carry the same points"))
+        if constructed and "points" in ess:
+            c_total = round(sum(float(c.get("points", 0) or 0) for c in constructed), 2)
+            if abs(c_total - float(ess["points"])) > 0.01:
+                findings.append(fail("POINTS_SUM_MISMATCH", f"essay points {c_total} != notice {ess['points']}"))
+
+        # §16 constructed response
+        for c in constructed:
+            cid = str(c.get("item_id", "CRQ"))
+            missing = [f for f in CRQ_REQUIRED if c.get(f) in (None, "")]
+            if missing:
+                findings.append(fail("CRQ_FIELD_MISSING", f"missing: {', '.join(missing)}", cid))
+                continue
+            elements = c.get("scoring_elements")
+            if not isinstance(elements, list) or not elements or not all(isinstance(e, dict) for e in elements):
+                findings.append(fail("CRQ_FIELD_MISSING", "scoring_elements must be a non-empty list of mappings", cid))
+                continue
+            e_total = round(sum(float(e.get("points", 0) or 0) for e in elements), 2)
+            if abs(e_total - float(c["points"])) > 0.01:
+                findings.append(fail("CRQ_ELEMENT_POINTS_MISMATCH", f"elements {e_total} != points {c['points']}", cid))
+            if float(c["points"]) >= 4 and len(elements) < 2:
+                findings.append(fail("CRQ_SCORING_ELEMENTS_SHORT", "points>=4 requires >=2 scoring elements", cid))
+            for e in elements:
+                text = str(e.get("element", "")).strip()
+                if not text or any(w in text for w in UNOBSERVABLE_WORDS):
+                    findings.append(fail("CRQ_ELEMENT_UNOBSERVABLE", f"element not observable in an answer: {text!r}", cid))
+
+        # §15 time budget
+        minutes = blueprint.get("exam_minutes")
+        if not minutes:
+            warnings.append(warn("TIME_BUDGET_UNCHECKED", "exam_minutes not provided; time budget not checked"))
+            status["TIME_BUDGET"] = "UNCHECKED"
+        else:
+            est = sum(TIME_MINUTES["MCQ"].get(str(it.get("expected_time_class", "")).upper(), 2.0) for it in rows)
+            est += sum(TIME_MINUTES["CR"].get(str(c.get("expected_time_class", "STANDARD")).upper(), 3.5) for c in constructed)
+            if est > float(minutes) * 0.90:
+                findings.append(fail("TIME_BUDGET_OVER", f"estimated {est:.1f} min > 90% of {minutes} min"))
+            elif est < float(minutes) * 0.60:
+                findings.append(fail("TIME_BUDGET_UNDER", f"estimated {est:.1f} min < 60% of {minutes} min"))
+            status["TIME_BUDGET_ESTIMATE_MIN"] = f"{est:.1f}"
+
+        # §17 answer position
+        keys = [int(it.get("correct_option", 0) or 0) for it in rows]
+        if len(keys) >= 10:
+            empty = [k for k in range(1, 6) if k not in keys]
+            if empty:
+                findings.append(fail("ANSWER_POSITION_ZERO_SLOT", f"answer positions never used: {empty}"))
+            run = 1
+            for a, b in zip(keys, keys[1:]):
+                run = run + 1 if a == b else 1
+                if run >= 3:
+                    findings.append(fail("ANSWER_POSITION_RUN", "same answer position three times in a row"))
+                    break
+
+    # §17 judgment axis (checked whenever present; required with a blueprint)
+    axes = [str(it.get("judgment_axis", "")).strip() for it in rows]
+    if any(axes) or isinstance(blueprint, dict):
+        if not all(axes):
+            findings.append(fail("JUDGMENT_AXIS_MISSING", "every selected item needs judgment_axis"))
+        for axis, count in Counter(a for a in axes if a).items():
+            if count >= 3:
+                findings.append(fail("JUDGMENT_AXIS_REPEAT", f"judgment axis {axis!r} used {count}x"))
+    else:
+        status["JUDGMENT_AXIS"] = "NOT_CHECKED"
+
+    new = findings[before:]
+    for key, codes in V12_CODES.items():
+        if key in status and status[key] in {"NOT_CHECKED", "UNCHECKED"}:
+            continue
+        status[key] = "FAIL" if any(f["code"] in codes for f in new) else "PASS"
+    return status
+
+
+def analyze_rounds(payloads: list[dict[str, Any]]) -> dict[str, Any]:
+    """§18: parity between FINAL rounds (1회, 2회, ...). Each round must also pass analyze() on its own."""
+    findings: list[dict[str, Any]] = []
+    per_round = [analyze(p) for p in payloads]
+    stats = []
+    for p in payloads:
+        rows = [it for it in p.get("items", []) if isinstance(it, dict)]
+        n = max(1, len(rows))
+        levels = [int(str(it.get("actual_difficulty", "D0"))[1]) for it in rows if str(it.get("actual_difficulty", "")).upper() in DIFFICULTIES]
+        stats.append({
+            "mean": sum(levels) / n,
+            "d45": sum(1 for v in levels if v >= 4) / n,
+            "axes": {str(it.get("judgment_axis", "")).strip() for it in rows if str(it.get("judgment_axis", "")).strip()},
+            "pairs": {(str(it.get("passage_id", "")), str(it.get("question_task_form", ""))) for it in rows if it.get("passage_id")},
+        })
+    ascending = any(str(p.get("round_progression", "")).upper() == "ASCENDING" for p in payloads)
+    for i in range(len(stats)):
+        for j in range(i + 1, len(stats)):
+            a, b = stats[i], stats[j]
+            tag = f"round{i + 1}-round{j + 1}"
+            if not ascending and abs(a["mean"] - b["mean"]) > 0.15:
+                findings.append(fail("ROUND_MEAN_LEVEL_GAP", f"{tag}: mean {a['mean']:.2f} vs {b['mean']:.2f}"))
+            if not ascending and abs(a["d45"] - b["d45"]) > 0.10:
+                findings.append(fail("ROUND_D45_GAP", f"{tag}: D4+D5 {a['d45']:.2f} vs {b['d45']:.2f}"))
+            base = min(len(a["axes"]), len(b["axes"]))
+            if base and len(a["axes"] & b["axes"]) / base > 0.30:
+                findings.append(fail("ROUND_AXIS_OVERLAP", f"{tag}: {len(a['axes'] & b['axes'])}/{base} judgment axes shared"))
+            reused = a["pairs"] & b["pairs"]
+            if reused:
+                findings.append(fail("ROUND_ITEM_REUSE", f"{tag}: passage+task reused {sorted(reused)[:3]}"))
+    blocked = [i + 1 for i, r in enumerate(per_round) if r["status"] != "PASS"]
+    if blocked:
+        findings.append(fail("ROUND_INDIVIDUAL_FAIL", f"rounds failing the single-round gate: {blocked}"))
+    return {
+        "tool": "ARC_FINAL_ROUND_PARITY_V1.2_EXEC",
+        "status": "FAIL" if findings else "PASS",
+        "round_count": len(payloads),
+        "ROUND_PARITY": "FAIL" if findings else "PASS",
+        "rounds": [{"status": r["status"], "FINAL_RELEASE": r["FINAL_RELEASE"]} for r in per_round],
+        "findings": findings,
+    }
 
 
 def analyze(data: dict[str, Any]) -> dict[str, Any]:
@@ -204,9 +383,12 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
     if max_long_run >= 3:
         findings.append(fail("TIME_PRESSURE_LONG_RUN", "three or more LONG items are consecutive"))
 
+    warnings: list[dict[str, Any]] = []
+    v12_status = check_v12(data, items, findings, warnings)
+
     status = "FAIL" if findings else "PASS"
     return {
-        "tool": "ARC_FINAL_QUALITY_GATE_V1.1_EXEC",
+        "tool": "ARC_FINAL_QUALITY_GATE_V1.2_EXEC",
         "status": status,
         "item_count": item_count,
         "fail_count": len(findings),
@@ -224,17 +406,23 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
         },
         "FINAL_DIFFICULTY": "PASS" if not any(f["code"] in {"FINAL_SCHOOL_ANCHOR_EASIER", "FINAL_SCHOOL_ANCHOR_HARDER", "FINAL_SCHOOL_ANCHOR_SHARE_OFF", "FINAL_SCHOOL_ANCHOR_MISSING", "FINAL_ANCHOR_PROVENANCE_INVALID", "FINAL_TOO_EASY_DISTRIBUTION", "FINAL_HIGH_DIFFICULTY_FLOOR_MISSED", "LATE_SECTION_DISCRIMINATION_SHORT", "FAKE_D4", "FAKE_D5", "D5_EVIDENCE_SHORT"} for f in findings) else "FAIL",
         "FINAL_ITEM_QUALITY": "PASS" if not any(f["code"] in {"WEAK_DISTRACTOR_HARD_FAIL", "OBVIOUS_KEY_HARD_FAIL", "EFFECTIVE_CHOICE_COUNT_LOW", "CORRECT_OPTION_LENGTH_BIAS", "CORRECT_DETAIL_OUTLIER", "LONGEST_OPTION_IS_KEY_RATE", "SECOND_BEST_INVALID", "SECOND_BEST_REFUTATION_MISSING"} for f in findings) else "FAIL",
+        **v12_status,
         "FINAL_RELEASE": "PASS" if status == "PASS" else "BLOCKED",
         "findings": findings,
+        "warnings": warnings,
     }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("profile", type=Path)
+    ap.add_argument("--rounds", type=Path, nargs="*", default=[], help="other FINAL rounds for §18 parity")
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    result = analyze(load_payload(args.profile))
+    if args.rounds:
+        result = analyze_rounds([load_payload(p) for p in [args.profile, *args.rounds]])
+    else:
+        result = analyze(load_payload(args.profile))
     payload = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:
         args.output.write_text(payload + "\n", encoding="utf-8")

@@ -1,8 +1,8 @@
 # ARC System Manifest
 system:
   name: ARC-System
-  version: 1.9.5
-  status: release
+  version: 1.9.6-dev
+  status: dev
   initialized: 2026-09-18
   repository_visibility: private
   release_branch: main
@@ -383,7 +383,7 @@ active:
     qa_bench: quality/ARC_QA_BENCH_V1.6.md
     error_database: quality/ARC_ERROR_DATABASE_V1.0.md
     difficulty_engine: quality/ARC_DIFFICULTY_ENGINE_V1.5.md
-    n_balance_gate: quality/ARC_N_BALANCE_GATE_V1.0.md
+    n_balance_gate: quality/ARC_N_BALANCE_GATE_V1.1.md
     difficulty_anchors: quality/ARC_DIFFICULTY_ANCHORS_V1.0.md
     school_reference_profile: quality/ARC_SCHOOL_REFERENCE_PROFILE_V1.0.md
     school_difficulty_bench:
@@ -392,7 +392,7 @@ active:
     item_quality: quality/ARC_ITEM_QUALITY_RUBRIC_V1.5.md
     false_difficulty_gate: quality/ARC_FALSE_DIFFICULTY_GATE_V1.0.md
     school_archetype_gate: quality/ARC_SCHOOL_ARCHETYPE_GATE_V1.0.md
-    final_quality_gate: quality/ARC_FINAL_QUALITY_GATE_V1.1.md
+    final_quality_gate: quality/ARC_FINAL_QUALITY_GATE_V1.2.md
     dongbuk_actual_exam_difficulty_corpus: quality/anchors/DONGBUK_ACTUAL_EXAM_DIFFICULTY_CORPUS_V1.0.yaml
     final_difficulty_anchor_kor: quality/anchors/KOR_DONGBUK_MULTI_EXAM_DIFFICULTY_ANCHOR_V1.0.yaml
     final_difficulty_anchor_soc: quality/anchors/SOC_DONGBUK_MULTI_EXAM_DIFFICULTY_ANCHOR_V1.0.yaml
@@ -546,6 +546,8 @@ tooling:
   content_qa_gate: tooling/content_qa/content_qa_gate.py
   final_quality_gate_exec: tooling/final/final_quality_gate.py
   final_quality_gate_smoke_test: tooling/final/test_final_quality_gate.py
+  n_balance_gate_exec: tooling/n/n_balance_gate.py
+  n_balance_gate_smoke_test: tooling/n/test_n_balance_gate.py
   content_qa_gate_smoke_test: tooling/content_qa/test_content_qa_gate.py
   korean_exam_realism_gate_exec: tooling/korean/korean_exam_realism_gate.py
   korean_exam_realism_gate_smoke_test: tooling/korean/test_korean_exam_realism_gate.py

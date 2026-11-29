@@ -78,4 +78,60 @@ easy={"product_mode":"ARC_FINAL","item_count":10,"items":[item(i+1,"D2") for i i
 codes={x["code"] for x in mod.analyze(easy)["findings"]}
 assert "FINAL_TOO_EASY_DISTRIBUTION" in codes
 assert "FINAL_HIGH_DIFFICULTY_FLOOR_MISSED" in codes
+
+# ---- V1.2: blueprint / points / time / constructed response / judgment axis / rounds
+import copy
+assert "V12_PROFILE_INCOMPLETE" in {w["code"] for w in mod.analyze(good)["warnings"]}
+POINTS = {"D2": 2.5, "D3": 3.0, "D4": 3.5, "D5": 4.0}
+KEYS = [1, 2, 3, 4, 5, 2, 3, 1, 5, 4]
+v12 = {"product_mode": "ARC_FINAL", "item_count": 10, "items": [],
+       "exam_blueprint": {"selected": {"items": 10, "points": 32.0}, "essay": {"items": 1, "points": 5},
+                          "parts": {"A": {"selected": 5, "essay": 1}, "B": {"selected": 5, "essay": 0}},
+                          "exam_minutes": 30},
+       "constructed": [{"item_id": "S-1", "part": "A", "points": 5, "conditions": "1) 40자 이내 2) '전자' 포함",
+                        "model_answer": "...", "partial_credit": "요소별", "deductions": "조건 위반 1점",
+                        "accepted_variants": ["..."], "expected_time_class": "STANDARD",
+                        "scoring_elements": [{"element": "'전자'를 쓴다", "points": 2},
+                                             {"element": "이동 방향을 쓴다", "points": 3}]}]}
+for i, d in enumerate(diffs):
+    row = item(i + 1, d, correct=KEYS[i])
+    row.update(points=POINTS[d], judgment_axis=f"axis-{i}", part="A" if i < 5 else "B",
+               passage_id=f"P{i}", question_task_form="CASE_APPLICATION")
+    v12["items"].append(row)
+r = mod.analyze(v12)
+assert r["status"] == "PASS", r["findings"]
+for key in ("BLUEPRINT_FIDELITY", "POINTS_DESIGN", "TIME_BUDGET", "CONSTRUCTED_RESPONSE", "JUDGMENT_AXIS"):
+    assert r[key] == "PASS", (key, r[key])
+
+def v12_codes(mutate):
+    x = copy.deepcopy(v12); mutate(x)
+    return {f["code"] for f in mod.analyze(x)["findings"]}
+
+assert "BLUEPRINT_SELECTED_COUNT_MISMATCH" in v12_codes(lambda x: x["exam_blueprint"]["selected"].update(items=12))
+assert "BLUEPRINT_PART_MISMATCH" in v12_codes(lambda x: x["items"][0].update(part="B"))
+assert "POINTS_SUM_MISMATCH" in v12_codes(lambda x: x["items"][0].update(points=3.0))
+assert "POINTS_DIFFICULTY_INVERSION" in v12_codes(lambda x: x["items"][0].update(points=3.6))
+assert "POINTS_STEP_INVALID" in v12_codes(lambda x: x["items"][0].update(points=2.55))
+assert "TIME_BUDGET_OVER" in v12_codes(lambda x: x["exam_blueprint"].update(exam_minutes=20))
+assert "TIME_BUDGET_UNDER" in v12_codes(lambda x: x["exam_blueprint"].update(exam_minutes=60))
+assert "CRQ_ELEMENT_POINTS_MISMATCH" in v12_codes(lambda x: x["constructed"][0]["scoring_elements"].pop())
+assert "CRQ_FIELD_MISSING" in v12_codes(lambda x: x["constructed"][0].pop("deductions"))
+assert "CRQ_ELEMENT_UNOBSERVABLE" in v12_codes(lambda x: x["constructed"][0]["scoring_elements"][0].update(element="적절히 서술했는가"))
+assert "JUDGMENT_AXIS_REPEAT" in v12_codes(lambda x: [x["items"][k].update(judgment_axis="same") for k in (1, 3, 5)])
+assert "ANSWER_POSITION_RUN" in v12_codes(lambda x: [x["items"][k].update(correct_option=2, second_best_option=3) for k in (0, 1, 2)])
+assert "ANSWER_POSITION_ZERO_SLOT" in v12_codes(lambda x: [x["items"][k].update(correct_option=1) for k in (4, 8)])
+no_time = copy.deepcopy(v12); no_time["exam_blueprint"].pop("exam_minutes")
+assert mod.analyze(no_time)["TIME_BUDGET"] == "UNCHECKED"
+
+# rounds
+r2 = copy.deepcopy(v12)
+for k, row in enumerate(r2["items"]):
+    row.update(judgment_axis=f"axis-r2-{k}", passage_id=f"Q{k}")
+assert mod.analyze_rounds([v12, r2])["status"] == "PASS"
+same = copy.deepcopy(v12)
+assert {"ROUND_AXIS_OVERLAP", "ROUND_ITEM_REUSE"} <= {f["code"] for f in mod.analyze_rounds([v12, same])["findings"]}
+harder = copy.deepcopy(r2)
+for k in (1, 2, 3):
+    harder["items"][k].update(actual_difficulty="D4", points=3.5, reasoning_steps=2, effective_choice_count=5)
+assert "ROUND_D45_GAP" in {f["code"] for f in mod.analyze_rounds([v12, harder])["findings"]}
 print("ARC FINAL QUALITY GATE SMOKE: PASS")

@@ -51,6 +51,8 @@ python tooling/arc.py plan --subject KOR --scope "탄궁가" --version V3 --coun
 - 기본 문항 수: 국어 50, 영어 50, 사회 20, 과학 20. 국어는 선택형 11 + 서답형 1짜리 단원 세트로 나눈다.
 - 영어 ARC N° 1세트 = 어휘 15 + 어법 10 + 독해 15 + 서답형 10. 영어 ARC FINAL = 실제 시험과 같은 38문항(선택형 34 + 서답형 4).
 - 모든 ARC N°: 핵심 70~80% / 심화 20~30%.
+- 영어·사회·과학 ARC N°의 수준: BASIC(기본) / STANDARD(표준, 기본값) / TOP(최상위). 한 난도가 60%를 넘는 세트는 막힌다. 규칙: `quality/ARC_N_BALANCE_GATE_V1.1.md`, 검사: `python tooling/n/n_balance_gate.py <프로필>`
+- ARC FINAL은 학교 공지의 문항 수·배점·파트, 서술형 채점 요소, 시험 시간 예산, 회차 간 균형까지 검사한다. 규칙: `quality/ARC_FINAL_QUALITY_GATE_V1.2.md`, 여러 회차: `python tooling/final/final_quality_gate.py 1회.yaml --rounds 2회.yaml`
 
 ## 3-1. 현재 시험 범위 (2026학년도 2학기 기말, 학교 공지 2026-11-13)
 

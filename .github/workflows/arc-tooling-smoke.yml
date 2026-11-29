@@ -79,6 +79,8 @@ jobs:
           python -m py_compile tooling/content_qa/test_content_qa_gate.py
           python -m py_compile tooling/final/final_quality_gate.py
           python -m py_compile tooling/final/test_final_quality_gate.py
+          python -m py_compile tooling/n/n_balance_gate.py
+          python -m py_compile tooling/n/test_n_balance_gate.py
           python -m py_compile tooling/korean/korean_exam_realism_gate.py
           python -m py_compile tooling/korean/test_korean_exam_realism_gate.py
           python -m py_compile tooling/korean/test_unseen_source_registry.py
@@ -188,6 +190,9 @@ jobs:
 
       - name: Run FINAL quality gate smoke
         run: python tooling/final/test_final_quality_gate.py
+
+      - name: Run ARC N balance gate smoke
+        run: python tooling/n/test_n_balance_gate.py
 
       - name: Verify Korean-only V1-V5 routing and licensed external-source candidates
         run: python tooling/korean/test_unseen_source_registry.py

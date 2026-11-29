@@ -443,6 +443,8 @@ def main() -> int:
         "korean_exam_realism_gate_smoke_test",
         "final_quality_gate_exec",
         "final_quality_gate_smoke_test",
+        "n_balance_gate_exec",
+        "n_balance_gate_smoke_test",
         "handoff_serializer",
         "handoff_serializer_smoke_test",
         "nightly_canary",
@@ -553,7 +555,16 @@ def main() -> int:
             "SOC TARGET",
             "SCI-REDOX TARGET",
             "FINAL_RELEASE=BLOCKED",
+            "DIFFICULTY AUTHORITY",
+            "EXAM BLUEPRINT FIDELITY",
+            "CONSTRUCTED RESPONSE",
+            "MULTI-ROUND PARITY",
         ],
+    )
+    require_markers(
+        errors,
+        tooling["n_balance_gate_exec"],
+        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "ARC_N_RELEASE"],
     )
     require_markers(
         errors,
@@ -631,6 +642,9 @@ def main() -> int:
             "ADVANCED_DISCRIMINATION = 20~30%",
             "ARC_N_BALANCE_GATE=PASS",
             "ARC_FINAL에는 본 게이트의 70/30 비율을 강제하지 않는다.",
+            "N° LEVEL LADDER",
+            "DIFFICULTY MONOCULTURE",
+            "CORE AXIS ANGLE VARIATION",
         ],
     )
 

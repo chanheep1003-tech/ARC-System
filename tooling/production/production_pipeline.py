@@ -680,8 +680,17 @@ def final_profile(bundle, blind) -> dict[str, Any]:
             "correct_detail_outlier": False, "length_justified": bool(it.get("length_justified")),
             "school_relative": it.get("school_relative", "SCHOOL_UPPER" if d in {"D4", "D5"} else "SCHOOL_STANDARD"),
             "expected_time_class": it.get("expected_time_class", "LONG" if steps >= 3 else ("SHORT" if d in {"D1", "D2"} else "STANDARD")),
+            # FINAL gate V1.2 §13-§18 inputs (optional per bundle)
+            **{k: it[k] for k in ("points", "judgment_axis", "part", "passage_id", "question_task_form") if it.get(k) is not None},
         })
-    return {"product_mode": "ARC_FINAL", "item_count": len(rows), "items": rows}
+    profile = {"product_mode": "ARC_FINAL", "item_count": len(rows), "items": rows}
+    if bundle.get("exam_blueprint"):
+        profile["exam_blueprint"] = bundle["exam_blueprint"]
+        profile["constructed"] = [
+            {k: it.get(k) for k in ("item_id", "part", "points", "conditions", "model_answer", "scoring_elements",
+                                    "partial_credit", "deductions", "accepted_variants", "expected_time_class")}
+            for it in cr_items(bundle)]
+    return profile
 
 
 def run(bundle_dir: Path, out_dir: Path, logo: dict[str, Any] | None = None, *, archived_replay: bool = False,
@@ -829,6 +838,10 @@ def run(bundle_dir: Path, out_dir: Path, logo: dict[str, Any] | None = None, *, 
     if final_result:
         gates["FINAL_DIFFICULTY"] = final_result["FINAL_DIFFICULTY"]
         gates["FINAL_ITEM_QUALITY"] = final_result["FINAL_ITEM_QUALITY"]
+        # V1.2 sections are gates only when the bundle supplied their inputs; otherwise the gate reports a warning.
+        for key in ("BLUEPRINT_FIDELITY", "POINTS_DESIGN", "TIME_BUDGET", "CONSTRUCTED_RESPONSE", "JUDGMENT_AXIS"):
+            if final_result.get(key) in {"PASS", "FAIL"}:
+                gates[f"FINAL_{key}"] = final_result[key]
     blocking = [k for k, v in gates.items() if k != "BRAND" and v not in {"PASS", "WARN", "NOT_APPLICABLE"}]
     report = {
         "tool": "ARC_PRODUCTION_PIPELINE_V1.1", "batch_id": bundle["batch_id"], "product": product,
