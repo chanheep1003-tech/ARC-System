@@ -240,3 +240,18 @@ rules:
       - final_release_without_subject_multi_exam_anchor
       - final_use_generic_cross_subject_difficulty_curve_when_subject_anchor_exists
       - science_redox_final_ignore_direct_2025_2_mid_redox_items
+
+  - id: N-FINAL-ITEM-RULES-UPGRADE-20261129
+    deprecated:
+      - quality/ARC_N_BALANCE_GATE_V1.0.md
+      - quality/ARC_FINAL_QUALITY_GATE_V1.1.md
+    replacement:
+      - quality/ARC_N_BALANCE_GATE_V1.1.md
+      - quality/ARC_FINAL_QUALITY_GATE_V1.2.md
+      - tooling/n/n_balance_gate.py
+    reason: "2026-11-29 user directive: upgrade ARC N / ARC FINAL item rules. N gains a level ladder for ENG/SOC/SCI, a difficulty-monoculture ban (ENG N 2026-11-13 feedback: D3 78%, too easy), set flow, axis-angle variation and CR scoring elements. FINAL resolves the D4+D5>=30% vs school-anchor conflict in favor of the anchor and adds blueprint fidelity, points design, time budget, CR rubrics, judgment-axis repetition and multi-round parity."
+    forbidden_runtime_behavior:
+      - final_use_difficulty_engine_fixed_profile_when_subject_anchor_exists
+      - arc_n_single_difficulty_level_over_60_percent
+      - final_constructed_response_without_scoring_elements
+      - final_rounds_with_shared_passage_and_task
