@@ -1,8 +1,8 @@
 # ARC System Manifest
 system:
   name: ARC-System
-  version: 1.9.5
-  status: release
+  version: 1.9.6-dev
+  status: dev
   initialized: 2026-09-18
   repository_visibility: private
   release_branch: main
@@ -337,8 +337,8 @@ active:
     drive_mirror_status: pending_sync
 
   core_content_engine:
-    path: engine/core/ARC_CORE_CONTENT_ENGINE_V1.3.md
-    version: 1.3
+    path: engine/core/ARC_CORE_CONTENT_ENGINE_V1.4.md
+    version: 1.4
     drive_id: null
     drive_mirror_status: pending_sync
 
@@ -479,7 +479,8 @@ active:
     pdf_master: templates/ARC_PDF_LAYOUT_MASTER_V2.4.md
     core_patch: templates/core/ARC_TEMPLATE_SYSTEM_v0.8_CORE_PATCH.md
     core_html_master: templates/core/ARC_CORE_master_v0.4.html
-    core_layout_override: templates/core/ARC_CORE_BW_OPEN_EDITORIAL_V1.0.md
+    core_layout_override: templates/core/ARC_CORE_BW_RAIL_EDITORIAL_V2.0.md
+    core_reference_sample: templates/core/samples/ARC_CORE_CONCEPT_PAGE_V6_REFERENCE.html
     arc_n_html_master: templates/n/ARC_N_master_v0.2.html
     arc_final_html_master: templates/final/ARC_FINAL_master_v0.2.html
     arc_n_typeset_reference: templates/gold/ARC_N_TYPESET_REFERENCE_V1.1.md
