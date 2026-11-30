@@ -1,0 +1,60 @@
+version: "1.0"
+
+paths:
+  repo_root: "C:\\Users\\user\\Desktop\\CHAT GPT\\ARC-System"
+  drive_root: "G:\\내 드라이브\\N제 시스템"
+  golden_samples_dir: "00_GOLDEN_SAMPLES"
+  sources_dir: "01_SOURCES"
+  outputs_dir: "02_OUTPUTS"
+  runs_dir: "runs"
+  legacy_subject_map:
+    KOR: "01_국어"
+    SCI: "02_통합과학"
+    SOC: "03_통합사회"
+    ENG: "07_공통영어"
+    HIS: "05_한국사"
+    AI: "06_인공지능기초"
+
+subjects:
+  KOR:
+    course: "공통국어2"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+  ENG:
+    course: "공통영어2"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+  SOC:
+    course: "통합사회2"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+  SCI:
+    course: "통합과학2"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+  HIS:
+    course: "한국사2"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+  AI:
+    course: "인공지능 기초"
+    default_school: "동북고등학교"
+    curriculum: "2022 개정 교육과정"
+
+gemini:
+  model: "gemini-4-neon"
+  api_mode: "interactions"
+  caching_mode: "implicit_prefix"
+  thinking:
+    stage1_blueprint: "high"
+    stage2_generate: "high"
+    stage3_blind_solver: "xhigh"
+    stage3_adversarial_auditor: "xhigh"
+  max_output_tokens: 65536
+  use_temperature: false
+  store_isolated_audit: false
+
+limits:
+  max_repair_loops: 2
+  core_extracted_coverage_min: 1.0
+  golden_samples_per_module: 2

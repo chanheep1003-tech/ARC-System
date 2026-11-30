@@ -1,6 +1,12 @@
 tooling/.cache/
 tooling/**/__pycache__/
 tooling/**/*.pyc
+__pycache__/
+*.pyc
 tooling/results/
 *.promptfoo.db
 runs/
+.env
+.env.local
+.pytest_cache/
+tooling/pipeline/__pycache__/
