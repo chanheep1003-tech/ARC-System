@@ -1,0 +1,82 @@
+# ARC CORE V3.0 과목별 적용 프로필
+# 공통 규칙: templates/core/ARC_CORE_MASTER_V3.0.md (디자인·조판 수치는 여기서 바꿀 수 없다)
+# 이 파일은 과목마다 달라지는 것만 정한다: 머리말 과목명, 원문 박스(.statute)에 담을 것,
+# 날개단 카드 이름, 반드시 둘 정밀 분석 단원, 제외 키워드, 출제 범위 출처 연결.
+# 출제 범위 자체는 scope_source 파일이 정한다. 이 파일에서 범위를 다시 적지 않는다.
+version: ARC-CORE-SUBJECT-PROFILES-V3.0
+date: 2026-12-01
+master: templates/core/ARC_CORE_MASTER_V3.0.md
+school_line: 동북고등학교 1학년
+wing_card_types_common:
+  - 1초 판별 공식
+  - 동북고 킬러 1순위
+  - 기출 함정 주의
+  - 용어 확인
+  - 서술형 포인트
+subjects:
+  KOR:
+    course: 공통국어2
+    header_right: 동북고등학교 1학년 공통국어2
+    reference_sample: ARC_CORE_한글맞춤법의_모든것_V12_20261201.pdf  # 승인 완성본 (드라이브)
+    statute_box: 어문 규정 조항 원문, 교과서 핵심 정의, 작품 핵심 구절
+    unit_head_ref: 조항 번호 · 교과서 쪽수 (예 "제1항 ~ 제4항 · 교과서 p.117~119")
+    wing_cards: [1초 판별 공식, 동북고 킬러 1순위, 기출 함정 주의, 용어 확인, 서술형 포인트]
+    precision_analysis_units:
+      - 범위 안 작품·지문 전문 + 현대어 대역 + 어절별 정밀 분석 (중세국어 자료는 원문 정확성 규칙 subjects/KOREAN_MIDDLE_KOREAN_QUALITY_RULES_V1.0.md 유지)
+      - 기출 통문장 해부 (띄어쓰기·표기)
+    full_width_units: [어절별 정밀 분석표, O/X 집중 점검 20~60선, 서답형 모범답안 공식 + 참고 원전]
+    old_hangul: required_standard_jamo  # PUA 금지, U+1100~11FF·확장 자모만
+    excluded_keywords: []  # 요청서 "절대 제외 항목"으로 채운다
+    scope_source: ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#subjects.KOR
+    production_status: ready
+  SOC:
+    course: 통합사회2
+    header_right: 동북고등학교 1학년 통합사회2
+    statute_box: 교과서 개념 정의, 사상가·원전 핵심 구절(롤스·노직 등 범위 안 인물만), 헌법·법 조문
+    unit_head_ref: 학습지 A·B·C 구분 · 교과서 쪽수
+    wing_cards: [1초 판별 공식, 동북고 킬러 1순위, 기출 함정 주의, 용어 확인, 서술형 포인트]
+    precision_analysis_units:
+      - 학습지 제시문·사상가 원전 구절 해석 + 구절별 정밀 분석 (누구의 주장인지, 함정 표현)
+      - 자료(그래프·표) 해석 단원 — 축·단위·증감 판별
+    full_width_units: [제시문 구절별 분석표, O/X 집중 점검 20~60선, 서술형 모범답안 공식 + 참고 원전]
+    excluded_keywords: [벤담]  # 기존 core_social_bentham_default: excluded. 요청서로 추가
+    exclusion_index: quality/source/SOC_C_XMARK_EXCLUSION_INDEX_2026_V1.0.yaml  # 학습지 X표시 영역 = 0건
+    scope_source: ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#subjects.SOC
+    scope_source_pending: "PR #36 (학습지 A·B·C 범위 갱신, SOCIAL_MASTER_V4.2, SOC_FINAL_SCHOOL_WORKSHEETS_2026_V1.0.yaml) 병합 후 그 파일을 우선 범위 출처로 쓴다. 이 프로필은 내용을 옮겨 적지 않는다."
+    production_status: ready
+  HIS:
+    course: 한국사2
+    header_right: 동북고등학교 1학년 한국사2
+    statute_box: 사료 원문(현대어 번역문) + 교과서 핵심 정의
+    unit_head_ref: 시기·사건 · 교과서 쪽수
+    wing_cards: [1초 판별 공식, 동북고 킬러 1순위, 기출 함정 주의, 용어 확인, 서술형 포인트]
+    wing_card_alias:
+      1초 판별 공식: 1초 시기 판별
+    precision_analysis_units:
+      - 범위 안 핵심 사료 전문 + 해석 대역 + 구절별 정밀 분석 (사료 속 단서어 → 사건·시기)
+      - 연표 대조 단원 — 사건 선후 최소 대립쌍
+    full_width_units: [사료 구절별 분석표, O/X 집중 점검 20~60선, 서술형 모범답안 공식 + 참고 원전]
+    excluded_keywords: []
+    scope_source: ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#subjects.HIS
+    production_status: deferred_by_user  # 범위 공지의 arc_status: DEFERRED_BY_USER. 사용자가 풀어 줄 때만 제작
+  SCI:
+    course: 통합과학2
+    header_right: 동북고등학교 1학년 통합과학2
+    statute_box: 법칙·정의·식(단위 포함), 실험 조건과 결과 요약
+    unit_head_ref: 범위 A·B·C·D 구분 · 교과서 쪽수
+    wing_cards: [1초 판별 공식, 동북고 킬러 1순위, 기출 함정 주의, 용어 확인, 서술형 포인트]
+    wing_card_alias:
+      1초 판별 공식: 1초 계산·판별
+    precision_analysis_units:
+      - 교과서 탐구·실험 자료 정밀 분석 (변인, 그래프 축, 결론 문장)
+      - 추가 읽기자료가 범위에 들어 있으면 전문 + 구절별 출제 포인트 분석 (예 『러브 머신』 서장)
+    full_width_units: [자료·실험 정밀 분석표, O/X 집중 점검 20~60선, 서술형 모범답안 공식 + 참고 원전]
+    formula_rule: 식은 텍스트(유니코드 위·아래 첨자)로 쓰고 이미지 수식 금지. 단위 표기 필수
+    excluded_keywords: []
+    scope_source: ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml#subjects.SCI
+    scope_source_pending: "PR #37 (러브 머신 서장 추가 읽기자료, SCI_SOURCE_TEXT_REGISTRY_2026_V1.0.yaml) 병합 후 그 파일을 추가 범위 출처로 쓴다. 이 프로필은 내용을 옮겨 적지 않는다."
+    production_status: ready
+not_profiled:
+  ENG: 영어는 지문 전문 수록 규칙(ENGLISH_MASTER)이 달라 V3.0 프로필을 아직 정하지 않음. 요청이 오면 추가
+  MATH: ARC 대상 과목 아님
+  AI: ARC 대상 과목 아님

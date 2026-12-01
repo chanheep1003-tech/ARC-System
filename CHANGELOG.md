@@ -1,3 +1,9 @@
+## Unreleased (dev) — 2026-12-01 ARC CORE V3.0
+- ARC CORE rules replaced by the user's finalized prompt (2026-12-01): `templates/core/ARC_CORE_MASTER_V3.0.md` — pure mono palette, Noto Sans CJK KR only, fixed A4 margins and running heads, minimal logo cover, 2-column TOC, one unit = one page on a 68%/32% body + wing grid, full-width exceptions, SCHOOL_PRINT FIRST, high-density discrimination content, sources block, and build gates (PUA 0, excluded keywords 0, two-pass TOC sync, ink < 5% spill pages 0, contact-sheet review). Wins over earlier CORE layout/content rules where they conflict (table in §12).
+- Same system for all subjects: `templates/core/ARC_CORE_SUBJECT_PROFILES_V3.0.yaml` (KOR, SOC, HIS [user-deferred], SCI) sets only per-subject parts and links scope to the exam notice; SOC/SCI scope updates stay in PR #36 / PR #37.
+- Request form `templates/core/ARC_CORE_REQUEST_TEMPLATE_V3.0.md`. Reference sample: 「한글 맞춤법의 모든 것」 V12 (Drive only).
+- `validate_system.py` checks the V3.0 markers and subject profiles. Renderer (`core_renderer.py`, HTML master v0.4, typesetter profile 9.9pt) is not migrated yet.
+
 ## 1.9.5 — 2026-11-13
 - Typesetting rule (user directive): English passage workbooks print the passage in full and tune page use with body size/line height. The renderer now reads a per-bundle `layout: {body_pt, line_height_ratio}` (default for ENG passage workbooks 9.4pt / 1.38) and no longer depends on environment variables; KOR/SOC/SCI keep 9.8pt / 1.62.
 - Passage source label (user directive): every question in a passage workbook shows its source passage beside the number, e.g. `05 [3-4-1] …` (item field `source_label`). `exam_type_gate.py` fails PASSAGE_LAYOUT_MISSING / PASSAGE_SOURCE_LABEL_MISSING.

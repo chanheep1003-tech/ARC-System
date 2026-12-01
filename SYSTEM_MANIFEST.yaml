@@ -220,7 +220,18 @@ runtime:
   core_font_weight_audit: required
   core_page_occupancy_audit: required
   core_sparse_page_reflow: required
-  core_layout_mode: ONE_COLUMN
+  core_layout_mode: ONE_COLUMN  # V3.0: 68% 본문단 1흐름 + 32% 날개단(방주). 본문 2단 흐름은 계속 금지
+  core_ruleset: ARC_CORE_MASTER_V3.0  # 2026-12-01 사용자 확정. 충돌 시 이전 CORE 규칙보다 우선
+  core_page_grid: WING_GRID_68_32
+  core_unit_one_page: required
+  core_color_mode: PURE_MONO
+  core_font_family: NOTO_SANS_CJK_KR
+  core_cover_mode: LOGO_SINGLE_TITLE
+  core_pua_zero_gate: required
+  core_excluded_keyword_zero_gate: required
+  core_toc_two_pass_sync: required
+  core_ink_spill_gate: required
+  core_contact_sheet_review: required
   core_two_column_flow: forbidden
   core_semantic_pagination_gate: required
   core_major_boundary_page_break: required
@@ -479,7 +490,10 @@ active:
     pdf_master: templates/ARC_PDF_LAYOUT_MASTER_V2.4.md
     core_patch: templates/core/ARC_TEMPLATE_SYSTEM_v0.8_CORE_PATCH.md
     core_html_master: templates/core/ARC_CORE_master_v0.4.html
-    core_layout_override: templates/core/ARC_CORE_BW_OPEN_EDITORIAL_V1.0.md
+    core_layout_override: templates/core/ARC_CORE_MASTER_V3.0.md
+    core_master_ruleset: templates/core/ARC_CORE_MASTER_V3.0.md
+    core_subject_profiles: templates/core/ARC_CORE_SUBJECT_PROFILES_V3.0.yaml
+    core_request_template: templates/core/ARC_CORE_REQUEST_TEMPLATE_V3.0.md
     arc_n_html_master: templates/n/ARC_N_master_v0.2.html
     arc_final_html_master: templates/final/ARC_FINAL_master_v0.2.html
     arc_n_typeset_reference: templates/gold/ARC_N_TYPESET_REFERENCE_V1.1.md
