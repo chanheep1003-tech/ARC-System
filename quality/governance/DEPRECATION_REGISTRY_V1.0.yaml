@@ -240,3 +240,12 @@ rules:
       - final_release_without_subject_multi_exam_anchor
       - final_use_generic_cross_subject_difficulty_curve_when_subject_anchor_exists
       - science_redox_final_ignore_direct_2025_2_mid_redox_items
+  - id: CORE-OPEN-EDITORIAL-V1
+    deprecated: templates/core/ARC_CORE_BW_OPEN_EDITORIAL_V1.0.md
+    replacement: templates/core/ARC_CORE_MASTER_V3.0.md
+    reason: "2026-12-01 사용자 확정 ARC CORE V3.0 (68/32 날개단 그리드, 1단원=1쪽, Noto Sans CJK KR, PUA·제외어·차례 2패스·ink 검증)이 디자인·조판 충돌 항목에서 우선"
+    forbidden_runtime_behavior:
+      - core_serif_body_font
+      - core_unit_spill_to_next_page
+      - core_cover_subtitle_or_description
+      - core_color_or_shadow

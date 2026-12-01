@@ -187,6 +187,11 @@ def main() -> int:
         "arc_brand_asset_hash_gate": "required",
         "core_student_metadata_exposure": "forbidden",
         "core_layout_mode": "ONE_COLUMN",
+        "core_unit_one_page": "required",
+        "core_pua_zero_gate": "required",
+        "core_excluded_keyword_zero_gate": "required",
+        "core_toc_two_pass_sync": "required",
+        "core_ink_spill_gate": "required",
         "core_two_column_flow": "forbidden",
         "core_semantic_pagination_gate": "required",
         "core_major_boundary_page_break": "required",
@@ -392,6 +397,32 @@ def main() -> int:
             'overflow:visible',
         ],
     )
+    core_master = active["layout"].get("core_master_ruleset")
+    if not core_master:
+        errors.append("layout.core_master_ruleset (ARC CORE V3.0) must be registered")
+    else:
+        require_markers(
+            errors,
+            core_master,
+            [
+                "ARC CORE V3 PRECEDENCE", "PURE_MONO", "Noto Sans CJK KR", "margin: 14mm 15mm 13.5mm 15.5mm;",
+                "WING_GRID_68_32", "ONE UNIT = ONE PAGE", "SCHOOL_PRINT FIRST", "PUA_ZERO_GATE",
+                "EXCLUDED_KEYWORD_ZERO_GATE", "TOC_TWO_PASS_SYNC", "INK_SPILL_GATE",
+            ],
+        )
+        profiles_rel = active["layout"].get("core_subject_profiles")
+        if not profiles_rel or not (ROOT / profiles_rel).exists():
+            errors.append("layout.core_subject_profiles must point to an existing file")
+        else:
+            profiles = yaml.safe_load((ROOT / profiles_rel).read_text(encoding="utf-8"))
+            for code in ("KOR", "SOC", "HIS", "SCI"):
+                prof = profiles.get("subjects", {}).get(code)
+                if not prof:
+                    errors.append(f"CORE V3 subject profile missing: {code}")
+                    continue
+                for key in ("course", "header_right", "statute_box", "wing_cards", "precision_analysis_units", "scope_source", "production_status"):
+                    if key not in prof:
+                        errors.append(f"CORE V3 subject profile {code} missing {key}")
     core_html_text = (ROOT / core_html_master).read_text(encoding="utf-8")
     if '.page{width:210mm;height:297mm;position:relative;page-break-after:always;overflow:hidden' in core_html_text:
         errors.append("active CORE HTML master must not hide page overflow")
