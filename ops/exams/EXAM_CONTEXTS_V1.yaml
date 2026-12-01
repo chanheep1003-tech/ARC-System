@@ -102,6 +102,12 @@ exams:
         scope_status: CONFIRMED
         scope_evidence_refs:
         - ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml
+        - quality/source/SOC_FINAL_SCHOOL_WORKSHEETS_2026_V1.0.yaml
+        subject_master: subjects/SOCIAL_MASTER_V4.2.md
+        worksheet_status:
+          A: REGISTERED   # 학습지 3호~7호
+          B: REGISTERED   # 5-2·5-3 빈칸학습지 + 보충 학습지
+          C: REGISTERED   # 학습지 사진 11장 (2026-12-01). 금융 83쪽 경계 HUMAN_CHECK
         unit_ids:
         - SOC-A
         - SOC-B

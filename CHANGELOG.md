@@ -1,3 +1,10 @@
+## 1.9.7-dev — 2026-12-01
+- 통합사회2 기말 범위 반영 (사용자 지시: 2026-12-01 Drive에 올린 기말 A·B·C 학습지 기준). `subjects/SOCIAL_MASTER_V4.2.md`가 V4.1(중간고사 범위)을 대체한다: A p44~61·p108~123 + 학습지 3~7호, B p134~151 + 5-2·5-3·보충 학습지, C p25~26·p64~83 + C 학습지.
+- 기말 학습지 등록부 `quality/source/SOC_FINAL_SCHOOL_WORKSHEETS_2026_V1.0.yaml` (Drive ID·파일 크기·파트별 직접 범위·허용 인물). sha256·쪽수는 PENDING.
+- 범위 장부에 기말 표(5-3-F) 추가, 중간고사 자료는 `OLD_SCOPE_LEAK`로 차단. V4.1의 에너지·지속가능발전 차단 규칙 폐지, 인구는 기말 범위 밖.
+- 기말 C 학습지 사진 11장 등록: 자본주의 전개·경제 체제(p64~71), 합리적 선택·시장 실패·경제 주체(p72~79), 금융(p80~83). 허용 인물에 애덤 스미스·케인스·하이에크 추가. 금융 단원은 학습지 표기 80~87쪽이라 83쪽 경계를 HUMAN_CHECK로 둠.
+- 버전 번호: 열려 있는 PR #35가 1.9.6-dev를 쓰고 있어 1.9.7-dev로 올림.
+
 ## 1.9.5 — 2026-11-13
 - Typesetting rule (user directive): English passage workbooks print the passage in full and tune page use with body size/line height. The renderer now reads a per-bundle `layout: {body_pt, line_height_ratio}` (default for ENG passage workbooks 9.4pt / 1.38) and no longer depends on environment variables; KOR/SOC/SCI keep 9.8pt / 1.62.
 - Passage source label (user directive): every question in a passage workbook shows its source passage beside the number, e.g. `05 [3-4-1] …` (item field `source_label`). `exam_type_gate.py` fails PASSAGE_LAYOUT_MISSING / PASSAGE_SOURCE_LABEL_MISSING.

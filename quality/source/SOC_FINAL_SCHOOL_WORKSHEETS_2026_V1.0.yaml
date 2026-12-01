@@ -1,0 +1,219 @@
+# 2026-2 기말 통합사회2 학교 학습지 등록부 (A·B·C).
+# 사용자가 2026-12-01 Drive 폴더 '시험범위및 사회 학습지'에 올린 파일을 Claude가 읽고 정리했다.
+# 학습지 원문은 저장소에 올리지 않는다(BRANCH_POLICY). 아래는 파일 식별자와 직접 범위 요약이다.
+version: SOC-FINAL-SCHOOL-WORKSHEETS-2026-V1.0
+status: ACTIVE
+subject: SOC
+course: 통합사회2
+school: 동북고등학교
+exam_id: DONGBUK_2026_2_FINAL
+textbook: 천재 통합사회2 (학습지 쪽수 표기와 일치)
+registered_at: "2026-12-01T19:00:00+09:00"
+registered_by: CLAUDE
+authorized_by: USER_DIRECTIVE:2026-12-01 ("바뀐 시험 범위 사회 학습지 abc파트 다 올렸어 … 규칙 및 출제범위 스코프 변경")
+authority: CURRENT_SCHOOL_WORKSHEET
+source_priority: 2
+scope_notice: ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml
+supersedes_for_final:
+  - quality/source/SOC_A_SCHOOL_WORKSHEETS_2026_V1.0.yaml  # 중간고사 A 1호·2호 (p36~43): 기말 범위 밖
+  - quality/source/SOC_SCHOOL_SOURCE_INVENTORY_2026_V1.0.yaml  # 중간고사 A/B/C 인벤토리
+drive_folder:
+  name: 시험범위및 사회 학습지
+  folder_id: 1w-q0C69jmuGNF0eOY9LJ3mpWznW1bQV6
+read_method: Google Drive 커넥터 텍스트 추출(OCR 포함). 시각 확인은 아직 안 함.
+integrity_policy:
+  required_match_fields: [drive_id, file_name, byte_size]
+  pending_fields: [page_count, sha256]   # 원본 바이트를 받아 계산해야 함. 계산 전에는 WORKSHEET_READ=PASS_PENDING_HASH
+  on_mismatch: SOURCE_CHANGED_OR_UNREADABLE
+  bank_pass_on_mismatch: forbidden
+  blank_student_response_cells: NO_INFERRED_CONTENT
+  visual_review_required: true
+
+parts:
+  A:
+    notice_scope: "교과서 44~61쪽, 108~123쪽, 학습지 (객관식 7, 서술형 1)"
+    sources:
+      - source_id: SOC-FINAL-A-2026-03-07
+        file_name: 통합사회2-A(3호~7호).pdf
+        drive_id: 1D4S7popO6PPTvXcK3qSEW6H2YkX8hwh3
+        mime_type: application/pdf
+        byte_size: 4017946
+        page_count: PENDING
+        sha256: PENDING
+        teachers: [강방식, 노건우]
+        sheets:
+          - sheet: 3호
+            unit: Ⅱ-2 자유주의와 공동체주의 정의관
+            textbook_pages: "44-49"
+            curriculum_standard: 10통사2-02-02
+            direct_scope:
+              - 자유주의(개인선 > 공동선, 국가는 수단, 자신이 선택한 것에만 책임) vs 공동체주의(개인선 < 공동선, 역사적 유산·책무 계승)
+              - 사례 — 조상의 잘못에 대한 후손 책임(미국 노예제 피해 보상·적극적 우대조치·역차별 논란, 일본군 위안부 문제에 대한 일본 현세대 책임)
+              - 롤스 — 사회 제도의 제1 덕목은 정의, 공리주의 비판, 원초적 상태·무지의 베일, 정의의 1원칙(평등한 자유) 우선, 2원칙(차등의 원칙·공정한 기회균등의 원칙)
+              - 노직 — 취득·이전(양도)·교정(시정)의 원칙, 소유 권리 최대 보장, 재분배는 강제 노동, 최소 국가
+              - 롤스·노직 공통점 — 개인의 자유·권리 보호가 정의, 사유재산권 인정
+              - 매킨타이어 — 공동체와 분리되지 않은 자아, 가족·도시·민족·국가로부터 빚·유산·기대·의무를 물려받음
+              - 상속세 논쟁 — 자유주의(이중과세라 부당) vs 공동체주의(불평등 심화 시 연대 의식 약화라 정당)
+              - 예시 문항 형식 — 갑(노직)·을(롤스) 제시문 + 질문 흐름도(A~C) + <보기>
+            named_thinkers: [J.S. 밀, 매킨타이어, 아리스토텔레스(매킨타이어의 사상적 배경으로만), 롤스, 노직]
+          - sheet: 4호
+            unit: Ⅱ-2 사회 및 공간 불평등 현상과 해결 방안
+            textbook_pages: "51-57"
+            curriculum_standard: 10통사2-02-03
+            direct_scope:
+              - 사회 계층 양극화(중간 계층 감소)와 원인·영향
+              - 공간 불평등(선진국/개도국, 수도권/비수도권, 도시/촌락, 도시 내부) 원인(자연환경·생산요소, 성장 거점 개발)과 문제점
+              - 사회적 약자와 사회적 소수자의 구분
+              - 사회 복지 제도 비교표 — 사회 보험·공공 부조·사회 서비스의 의미·목적·대상·비용·종류·특징
+              - 적극적 우대 조치 — 여성 할당제, 장애인 의무 고용 제도 (교육·기타 분야 칸은 빈칸)
+              - 지역 격차 완화 정책 — 공공 기관 지방 이전, 지방 이전 기업 혜택, 지역 브랜드, 장소 마케팅
+              - 시민 실천 — 편견에서 벗어나기, 공감·배려, 해비타트·NGO, 피터 싱어(공리주의적 시각의 원조 의무)
+              - 탐구 — 불평등의 긍정적 측면(성취동기)과 부정적 측면
+            named_thinkers: [피터 싱어]
+          - sheet: 5호
+            unit: Ⅳ-2 평화의 중요성과 국제 사회의 노력
+            textbook_pages: "109"
+            curriculum_standard: 10통사2-04-02
+            direct_scope:
+              - 갈퉁 — 폭력의 삼각형(직접적 폭력=보이는, 구조적·문화적 폭력=보이지 않는), 적극적 평화, 세 폭력의 유기적 연결
+              - 나머지는 학생 활동(기사 스크랩·일반화·성찰) — 빈칸은 출제 근거 아님
+            named_thinkers: [갈퉁]
+          - sheet: 6호
+            unit: Ⅳ-2 평화의 중요성과 국제 사회의 노력
+            textbook_pages: "110-115"
+            curriculum_standard: 10통사2-04-02
+            direct_scope:
+              - 국제 사회 행위 주체 — 국가(가장 기본, 자국 이익 우선, 구호 협력), 국제기구(국제 연합·유니세프), 비정부 기구(국경 없는 의사회·국제 앰네스티), 기타(영향력 있는 개인·다국적 기업·지방 정부)
+              - 국제 갈등을 직접·구조적·문화적 폭력으로 분석하는 활동(빈칸)
+          - sheet: 7호
+            unit: Ⅳ-3 남북 분단 및 동아시아의 역사 갈등과 세계 평화
+            textbook_pages: "116-123"
+            curriculum_standard: 10통사2-04-03
+            direct_scope:
+              - 남북 분단 배경 — 국제(미·소 냉전), 국내(1945.12 모스크바 3국 외상 회의 신탁 통치 찬반·이념 갈등)
+              - 분단 과정 순서 — 38도선 분할 점령 → 신탁 통치 논쟁 → 1947 유엔 총선거안 소련·북한 거부 → 1948 5·10 총선거 → 7.17 헌법 제정, 8.15 대한민국 정부 수립, 9.9 북한 정부 수립 → 1950 6·25 전쟁
+              - 동아시아 역사 갈등 — 영토 분쟁(쿠릴 열도, 센카쿠 열도(댜오위다오), 시사 군도, 난사 군도), 동북공정(고조선·부여·고구려·발해를 중국 지방사로, 소수 민족 분리 독립 차단), 일본 역사 교과서 왜곡(독도, 위안부·징용 표현)
+              - 해결 방안 — 한·중·일 공동 역사 교재, 청소년 역사 체험 캠프, 문화·예술 교류
+    textbook_only_pages: ["50", "58-61", "108"]   # 학습지가 다루지 않는 범위 쪽. 교과서 본문만 근거로 쓴다.
+
+  B:
+    notice_scope: "교과서 134~151쪽, 학습지 (객관식 7, 서술형 1)"
+    sources:
+      - source_id: SOC-FINAL-B-2026-01
+        file_name: 1. (천재)통사2_5-2단원_빈칸학습지.pdf
+        drive_id: 1aZlMwi2KbHKCesHKxHwrQ_WNwy5CSxFV
+        mime_type: application/pdf
+        byte_size: 437375
+        page_count: PENDING
+        sha256: PENDING
+        unit: Ⅴ-2 에너지 자원과 지속가능한 발전
+        textbook_pages: "134-141"
+        answer_key_included: true   # 빈칸 정답이 각 쪽 하단에 있음
+        direct_scope:
+          - 자원·에너지 자원의 의미, 화석 에너지와 신·재생 에너지
+          - 석탄(가장 오래 사용, 산업 혁명, 제철·화력) / 석유(소비량 1위, 운송·석유 화학) / 천연가스(오염 적음, 냉동 액화·파이프라인으로 국제 이동 증가)
+          - 화석 에너지의 편재, 석유 매장량 절반이 서남아시아, 석탄은 고르게 분포해 국제 이동 적음
+          - 소비 현황 — 유한한 화석 에너지 비중 큼, 1인당 소비량 국가 격차 (국가별 1인당 소비량 그래프, 세계 에너지 소비 구조 변화 그래프)
+          - 문제 — 자원 고갈, 자원 민족주의·수송로 갈등, 기후변화
+          - 기후변화 문제와 대응 — 적응력 강화, 기후정의, 국제 연합 기후변화 협약(1992)·교토 의정서(1997, 선진국 감축)·파리 협정(2015, 1.5℃, 모든 국가 감축 의무), 탄소중립, 2050 탄소중립 선언
+          - 지속가능한 발전 — 의미·필요성, 제도(지속가능발전 기본법, 신·재생 에너지 공급 의무화, 온실가스 배출권 거래제, 취약 계층 지원, 국제 협약), 개인(친환경적 생활, 윤리적 소비)
+      - source_id: SOC-FINAL-B-2026-02
+        file_name: 2. (천재)통사2_5-3단원_빈칸학습지.pdf
+        drive_id: 1UdYvi0xNKp8VlxjKEGvaaEAm2Gr4djCW
+        mime_type: application/pdf
+        byte_size: 129518
+        page_count: PENDING
+        sha256: PENDING
+        unit: Ⅴ-3 미래 사회의 모습과 나의 삶
+        textbook_pages: "142-149"
+        answer_key_included: true
+        direct_scope:
+          - 미래 사회 — 영토·자원·종교 분쟁과 정치적 협력, 자유 무역 확대에 따른 상호 의존·갈등
+          - 과학기술 발전 — 교통·항공 우주(무인 운송, 생활공간 확대 / 오작동 안전 문제), 지능 정보 기술(초연결 사회 / 개인 정보·사생활·일자리), 생명·유전 공학(식량·수명 / 윤리 문제)
+          - 생태환경 변화와 지속가능한 생태환경 조성
+          - 세계시민 의식과 세계시민으로서의 삶의 방향
+      - source_id: SOC-FINAL-B-2026-03
+        file_name: 3. 통사B 2026-2-기말 보충 학습지.pdf
+        drive_id: 1fkyiAcYhzDqu12WLh3btfNVrlb6wnSiI
+        mime_type: application/pdf
+        byte_size: 348599
+        page_count: PENDING
+        sha256: PENDING
+        unit: Ⅴ-02 에너지 자원과 지속가능한 발전 + Ⅴ-03 미래 사회의 모습과 삶의 방향 (학교 보충)
+        textbook_pages: "134-149"
+        direct_scope:
+          - 석탄(고생대 지층, 산업용) / 석유·천연가스(신생대 제3기층 배사 구조), 배사 구조 설명
+          - 신에너지(수소, 연료 전지) vs 재생 에너지(수력·태양광·태양열·풍력·지열·바이오·해양) 구분, 효율 낮고 자연 제약 큼
+          - 재생 에너지 입지 — 수력(노르웨이·브라질), 태양광(열)(미국 서부·에스파냐), 풍력(영국·덴마크), 지열(아이슬란드·뉴질랜드·필리핀), 바이오(브라질·미국 중서부)
+          - 소비 실태 문제 — 유한성, 환경 문제, 자원 민족주의
+          - RE100 (2050년까지 사용 전력 100% 재생 에너지, 자발적 캠페인)
+          - 지속가능한 발전 노력의 경제·환경·사회·개인 측면 (ESG 경영, 배출권 거래제, 로컬 푸드)
+          - 미래 사회 예측 필요성(4차 산업 혁명), VR·AR, 세계시민의 의미·역할·삶의 방향 3가지
+    textbook_only_pages: ["150-151"]
+    excluded_from_final:
+      - "5-1 인구 문제(교과서 126~133쪽): 5-2 학습지 머리말에만 나옴. 기말 범위 아님."
+
+  C:
+    notice_scope: "교과서 25~26쪽, 64~83쪽, 학습지 (객관식 8, 서술형 0)"
+    status: REGISTERED   # 2026-12-01 사용자 확인 "사회 c파트 학습지 다 있어" 후 사진 11장 읽음
+    photo_batch: KakaoTalk_20261201_183157937 (_ 없음, _01 ~ _10), 같은 폴더
+    sources:
+      - {source_id: SOC-FINAL-C-P01, file_name: KakaoTalk_20261201_183157937.jpg, drive_id: 1vGWAEDIiywcNgooO0SB7SW7UxQzKcbq1, byte_size: 2010808, worksheet_page: 1}
+      - {source_id: SOC-FINAL-C-P02, file_name: KakaoTalk_20261201_183157937_01.jpg, drive_id: 1GmVTGzDj29WK9C-or2IbvyWHGJXSe2XI, byte_size: 2061890, worksheet_page: 2}
+      - {source_id: SOC-FINAL-C-P03, file_name: KakaoTalk_20261201_183157937_02.jpg, drive_id: 1Nrc67pJMq8DxaVtwa8CXWVLvF0-lWlVY, byte_size: 2169706, worksheet_page: 3}
+      - {source_id: SOC-FINAL-C-P04, file_name: KakaoTalk_20261201_183157937_03.jpg, drive_id: 1OJCr0vNnSItSUCGPglL8CxuabD8QbWRV, byte_size: 1849629, worksheet_page: "4 (쪽 번호 없음, 평가하기)"}
+      - {source_id: SOC-FINAL-C-P07, file_name: KakaoTalk_20261201_183157937_04.jpg, drive_id: 197n1_123BMTUj6EQi5Q8C7ER37LO-vUR, byte_size: 2024702, worksheet_page: 7}
+      - {source_id: SOC-FINAL-C-P08, file_name: KakaoTalk_20261201_183157937_05.jpg, drive_id: 1w5nAX3zFmpIAoGJ1LyKot6rC0YU9NnAn, byte_size: 2082123, worksheet_page: 8}
+      - {source_id: SOC-FINAL-C-P09, file_name: KakaoTalk_20261201_183157937_06.jpg, drive_id: 1Lz8XwwZlCbsw8eK5-khM6GhPuD6MbkZQ, byte_size: 2223802, worksheet_page: 9}
+      - {source_id: SOC-FINAL-C-P14, file_name: KakaoTalk_20261201_183157937_07.jpg, drive_id: 1H6hWWd8ST-jV2T3ZDON_Ywqz_qwnsoJY, byte_size: 1929455, worksheet_page: 14}
+      - {source_id: SOC-FINAL-C-P15, file_name: KakaoTalk_20261201_183157937_08.jpg, drive_id: 1R-0n6hVNls7ag5IcBk4RF6D4MWieBaHF, byte_size: 2054544, worksheet_page: 15}
+      - {source_id: SOC-FINAL-C-OC1, file_name: KakaoTalk_20261201_183157937_09.jpg, drive_id: 1e3AUtH37hdjPoG1TKyo8NfVrHpsHuQQ4, byte_size: 1448402, worksheet_page: "기회비용 보충 1"}
+      - {source_id: SOC-FINAL-C-OC2, file_name: KakaoTalk_20261201_183157937_10.jpg, drive_id: 1CHC8izePt1ri2wj5DH6xY30AoMElDEQP, byte_size: 1105399, worksheet_page: "기회비용 보충 2"}
+    sha256: PENDING (11장 모두)
+    sections:
+      - unit: Ⅲ-1 자본주의의 역사적 전개와 시장과 정부의 관계
+        textbook_pages: "64-71"
+        worksheet_pages: [1, 2, 3, 4]
+        direct_scope:
+          - 자본주의 의미·특징(사유 재산 제도, 경제 활동의 자유, 시장 가격)
+          - 상업 자본주의(16~18세기, 신항로, 중상주의) → 산업 자본주의(18~19세기, 산업 혁명, 애덤 스미스 자유방임주의·보이지 않는 손, 작은 정부) → 수정 자본주의(20세기, 독점·과잉 공급 시장 실패, 1929 대공황, 케인스, 뉴딜, 큰 정부) → 신자유주의(20세기 말, 석유 파동·스태그플레이션, 정부 실패, 하이에크, 민영화·규제 완화·자유 무역·복지 축소·감세, 빈부 격차 비판)
+          - 자료 — 『국부론』 정육점·양조장·빵집, 케인스가 루스벨트에게 보낸 편지(테네시강 댐), 하이에크 『노예의 길』(자생적 질서)
+          - 경제 문제·경제 체제 — 시장경제(효율·창의성 / 빈부 격차·환경·경기 변동) vs 계획경제(정책 목표·형평성 / 선택 제한·의욕 저하·효율 감소) vs 혼합 경제
+          - 자료 — 1952 런던 스모그(시장경제 한계), 소련 계획경제, 헌법 제119조 ①② (우리나라 혼합 경제)
+          - 시장과 정부의 상호 보완(규칙·공공재·조세·사회 보장, 상호 균형)
+          - 평가하기 — 사회주의 등장, 베버(프로테스탄트 윤리)는 O/X 문항에만 등장
+      - unit: Ⅲ-2 경제 주체의 합리적 선택과 역할
+        textbook_pages: "72-79"
+        worksheet_pages: [7, 8, 9, 보충 1, 보충 2]
+        direct_scope:
+          - 희소성, 합리적 선택, 편익(비금전 포함), 기회비용 = 명시적 비용 + 암묵적 비용(포기한 대안 중 가장 큰 가치), 매몰 비용은 고려하지 않음, 순편익 = 편익 − 기회비용
+          - 계산 자료 — 공연 관람(20만 + 10만 = 30만), 볼펜·샤프 표, 도자기·밴드, 뮤지컬·연극 문항과 해설
+          - 시장 실패 — 독과점(독점·과점, 담합), 공공재(비경합성·비배제성, 무임승차자, 사적재·비순수 공공재 분류표), 외부 효과(긍정적=과소, 부정적=과잉; 예방 접종·흡연·옥외등·공장 소음)
+          - 지속가능발전 의미·필요성, 1992 UN 환경 개발 회의, 2012 UN 지속가능발전 회의, 2015 17개 SDGs, K-SDGs
+          - 경제 주체 역할(9쪽) — 정부(공정 거래 위원회, 공공재, 외부 효과 교정, 소득 재분배), 기업(기업가 정신, 사회적 책임, ESG), 노동자(노동 3권, 근로 계약, 상생), 소비자(소비자 주권, 합리적·윤리적 소비)
+      - unit: Ⅲ-3 금융 생활과 의사 결정
+        textbook_pages: "80-87 (학습지 표기). 시험 범위는 83쪽까지"
+        worksheet_pages: [14, 15]
+        direct_scope:
+          - 실물 자산 vs 금융 자산, 예금(요구불·정기 예금·정기 적금), 채권, 주식(배당금·시세 차익·주주), 펀드(간접 투자), 보험, 연금(국민·퇴직·개인)
+          - 금융 자산 특징 비교표(이자·배당·시세 차익)
+          - 자산 관리 의미·필요성, 수익성·유동성(환금성)·안전성, 수익성과 안전성의 상충, 예금·채권·주식 비교, 포트폴리오, "달걀을 한 바구니에", 100-나이 법칙
+          - 금융 생활 설계 의미(15쪽 끝)
+        boundary_check: HUMAN_CHECK   # 학습지 단원은 80~87쪽인데 공지 범위는 83쪽까지. 84쪽 이후 내용이 어디부터인지 교과서로 확인 전에는 15쪽 '금융 생활의 설계' 이후는 출제하지 않는다.
+    not_in_photos:
+      - "학습지 5~6쪽, 10~13쪽 (사진에 없음. 사용자는 C 학습지가 다 있다고 함 — 학교 배포본 쪽 번호가 건너뛴 것일 수 있음)"
+      - "교과서 25~26쪽 대응 학습지 (없음. 교과서 본문만 근거)"
+    x_mark_filter: "중간고사 C 학습지용 X 표시 색인(SOC_C_XMARK_EXCLUSION_INDEX_2026_V1.0)은 기말 C에 적용하지 않는다. 텍스트 추출에서 X 표시는 보이지 않았으나 사진 시각 확인 전까지 C_X_MARK_FILTER=PENDING_VISUAL."
+
+allowed_named_thinkers_final:
+  rule: 학습지·범위 교과서에 이름이 나온 인물만 이름을 쓴다. 그 밖의 인물·이론·사례는 정답 근거·선지 핵심 조건에 쓰지 않는다.
+  A: [롤스, 노직, J.S. 밀, 매킨타이어, 갈퉁, 피터 싱어]
+  C: [애덤 스미스, 케인스, 하이에크]
+  C_mention_only: [루스벨트(뉴딜 시행자), 베버(평가하기 O/X 한 줄)]
+  A_background_only: [아리스토텔레스]
+  note: 샌델·왈처 등은 학습지에 없으므로 이름 없이도 그들 고유의 주장(예 왈처의 복합 평등)을 쓰지 않는다.
+
+release_gate:
+  full_scope_core_source_fidelity: HOLD
+  full_scope_n_source_fidelity: HOLD
+  reason: 모든 파일의 sha256·쪽수와 시각 확인(X 표시 포함)이 남아 있고, C 금융 단원의 83쪽 경계 확인이 필요하다. A·B·C 모두 학습지 기준 초안 출제는 가능.
