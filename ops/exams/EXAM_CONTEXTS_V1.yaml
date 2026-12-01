@@ -152,6 +152,7 @@ exams:
         - SCI-TEXTBOOK-P130-133
         - SCI-TEXTBOOK-P98-101
         - SCI-TEXTBOOK-P150-154
+        - SCI-EXT-2026-READING-LOVEMACHINE-PROLOGUE
         excluded_unit_ids: []
         excluded_source_ids: []
         products: *id001
