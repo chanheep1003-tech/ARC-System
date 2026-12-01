@@ -1,9 +1,9 @@
 # 『러브 머신』 서장 출제 포인트 맵 V1.0
 
-- source_text_id: KOR-EXT-2026-NF-LOVEMACHINE-PROLOGUE
-- 원문: quality/source/text/KOR_EXT_2026_NF_LOVEMACHINE_PROLOGUE_V1.0.txt (pp. 13-59)
+- source_text_id: SCI-EXT-2026-READING-LOVEMACHINE-PROLOGUE
+- 원문: quality/source/text/SCI_EXT_2026_READING_LOVEMACHINE_PROLOGUE_V1.0.txt (pp. 13-59)
 - 상태: PENDING_USER_CONFIRMATION. 사진 대조를 하지 않은 제미나이 전사본입니다. 지문을 그대로 인용하는 문항은 그 쪽을 사진과 대조한 뒤에만 출고합니다.
-- 과목 가정: 국어 독서(비문학). 통합사회 자료로 확정되면 옮깁니다.
+- 과목: 통합과학2 (동북고 2026-2 기말, 바뀐 출제 범위에 추가된 읽기자료). 어느 파트(A~D)에 붙는지는 미확인.
 
 ## 1. 소단원별 흐름
 

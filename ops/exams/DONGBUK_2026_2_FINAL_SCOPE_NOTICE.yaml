@@ -82,6 +82,12 @@ subjects:
     - 'B: 교과서 46~62쪽'
     - 'C: 교과서 70~95쪽, 130~133쪽'
     - 'D: 교과서 98~101쪽, 150~154쪽'
+    scope_changes:
+    - date: '2026-12-02'
+      added: '읽기자료 『러브 머신』 서장 pp.13-59'
+      source_text_id: SCI-EXT-2026-READING-LOVEMACHINE-PROLOGUE
+      evidence: 사용자 지시(스레드 메시지 2026-12-02 00:08 KST). 학교 공지 원문 캡처는 아직 없음.
+      part: UNKNOWN
     selected:
       items: 24
       points: 80

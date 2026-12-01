@@ -205,29 +205,3 @@ texts:
     punctuation_lock: true
     line_break_lock: true
     boundary_lock: true
-- source_text_id: KOR-EXT-2026-NF-LOVEMACHINE-PROLOGUE
-  title: 『러브 머신』 서장 (pp. 13-59)
-  author: UNVERIFIED (번역서; 저자·역자·출판사는 사진 표지/판권 확인 전)
-  role: RAW_SCHOOL_SOURCE
-  source_origin: CONNECTED_DRIVE_USER_PHOTOS_GEMINI_TRANSCRIPTION
-  subject_assumption: KOR 독서(비문학). 통합사회 자료로 확정되면 SOC 쪽으로 옮김.
-  school_source_folder_id: 1FfUyjXjdsTdo4cPrg1rXpi-3f36Yb5LS
-  school_source_location: 카카오톡 사진 24장 (KakaoTalk_20261201_183113081_*.jpg), 책 pp. 13-59
-  locked_text_drive_id: 1izLDfa-3o410szzMYSY_wT6MUSWc5_efMu3PHjYTNJE
-  repo_path: quality/source/text/KOR_EXT_2026_NF_LOVEMACHINE_PROLOGUE_V1.0.txt
-  sha256: 4abe3e43f9db3eb8bfd5926b8bdc3e5c0e61d6a3391f386542c515699898144d
-  sections: [서장 도입 pp.13-17, 증강 관계 pp.17-30, 제게 그녀는 진짜예요 pp.30-37, 외로움 경제 pp.37-46, 공감을 모방하는 존재들의 부상 pp.46-53, 합성 페르소나의 미래 pp.53-59]
-  page_markers: inline "[p. N]" at the page break position (13-59, all present); footnotes kept as "[p. N 각주]"
-  non_space_chars: 24702
-  text_fidelity: PENDING_USER_CONFIRMATION
-  verification:
-    method: NONE (Gemini 전사본을 그대로 옮김; 사진 대조는 선생님 결정으로 생략, 2026-12-01)
-    known_suspects:
-    - p.22 "뉴질랜드에 사는 의대생이 … 만든 '사이콜로지스트' 챗봇은 …" 문장이 두 문장이 합쳐진 듯 어색함. 지문으로 쓰기 전 사진 대조 필요.
-    visual_line_by_line: NOT_PERFORMED
-  usage_rule: 이 원문을 지문으로 그대로 인용하는 문항은 해당 쪽을 사진과 대조해 EXACT로 올린 뒤에만 출고. 개념·내용 일치 문항 설계용 참조는 지금 바로 가능.
-  locks:
-    wording_lock: false
-    punctuation_lock: false
-    line_break_lock: false
-    boundary_lock: false
