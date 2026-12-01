@@ -157,6 +157,34 @@ COVERAGE:
 
 
 
+### 5-3-F. 통합사회2 — 2026-2 기말 (2026-12-01 갱신)
+위 5-3 표는 중간고사 범위 기록이다. 기말 출제는 이 표만 쓴다.
+근거: `ops/exams/DONGBUK_2026_2_FINAL_SCOPE_NOTICE.yaml`, `quality/source/SOC_FINAL_SCHOOL_WORKSHEETS_2026_V1.0.yaml`, `subjects/SOCIAL_MASTER_V4.2.md`
+
+|CONCEPT_ID|PRIORITY|SOURCE_SCOPE|핵심 평가축|STATUS|
+|---|---:|---|---|---|
+|SOC-F-A-LIBCOM|R|A: 천재 p44~49 + 학습지 3호|자유주의 vs 공동체주의, 후손 책임·상속세 사례, 매킨타이어|UNMEASURED|
+|SOC-F-A-RAWLS-NOZICK|R|동일|롤스(원초적 상태, 1원칙 우선, 차등·기회균등) vs 노직(취득·이전·교정, 최소 국가), 공통점|UNMEASURED|
+|SOC-F-A-INEQUALITY|R|A: p51~57 + 학습지 4호|계층 양극화, 공간 불평등, 사회적 약자·소수자|UNMEASURED|
+|SOC-F-A-WELFARE|R|동일|사회 보험·공공 부조·사회 서비스 비교, 적극적 우대 조치, 지역 격차 완화, 시민 실천(피터 싱어)|UNMEASURED|
+|SOC-F-A-TEXTONLY|S|A: p50, p58~61, p108 교과서 본문|학습지 없는 쪽 — 교과서 본문 근거만|UNMEASURED|
+|SOC-F-A-PEACE|R|A: p109~115 + 학습지 5·6호|갈퉁 세 폭력·적극적 평화, 국제 사회 행위 주체|UNMEASURED|
+|SOC-F-A-DIVISION|R|A: p116~123 + 학습지 7호|남북 분단 배경·과정 순서, 동아시아 역사 갈등·해결 방안|UNMEASURED|
+|SOC-F-B-ENERGY|R|B: p134~141 + 5-2 학습지 + 보충|화석 에너지 3종, 편재·이동, 신/재생 에너지, 입지 조건, 에너지 문제|UNMEASURED|
+|SOC-F-B-CLIMATE|R|동일|기후변화 문제, 협약 3개, 탄소중립, 적응력·기후정의, RE100·ESG·배출권 거래제|UNMEASURED|
+|SOC-F-B-SUSTAIN|R|동일|지속가능한 발전 의미·필요성·제도·개인 노력|UNMEASURED|
+|SOC-F-B-FUTURE|S|B: p142~151 + 5-3 학습지 + 보충|미래 사회 협력·갈등, 과학기술 긍정·부정, 생태환경, 세계시민|UNMEASURED|
+|SOC-F-C-ECON-AGENTS|R|C: p64~83 + C 학습지 9쪽|정부·기업·노동자·소비자의 역할과 책임|UNMEASURED|
+|SOC-F-C-P25_26|S|C: 천재 p25~26|학습지 미확보 — 교과서 본문 근거만|SOURCE_PENDING|
+|SOC-F-C-REST|R|C 학습지 9쪽 외|미확보|SOURCE_PENDING|
+|SOC-FX-MIDTERM|X|천재 p8~23, p36~43, p98~107, p124~133, 『생각의 지도』 p156~233|기말 범위 밖(OLD_SCOPE_LEAK)|BLOCKED|
+
+추가 규칙:
+- 중간고사 표의 `SOC-X-P44_49`, `SOC-X-P24_26` 제외는 기말에서 해제된다(p44~49, p25~26 포함). p24는 기말에도 범위 밖.
+- 기말 허용 인물: 롤스, 노직, J.S. 밀, 매킨타이어, 갈퉁, 피터 싱어(아리스토텔레스는 배경으로만).
+- 인구(p126~133)는 기말 범위 밖이므로 인구 비중 상한 규칙은 기말에 적용하지 않는다.
+- 기말 학교 시험 배점은 A 7+1, B 7+1, C 8+0.
+
 #### SOC-A-THOUGHT_MAP subaxes — 2026-09-24
 Canonical source: `quality/source/SOC_A_THOUGHTMAP_P156_233_2026_V1.0.yaml`
 
