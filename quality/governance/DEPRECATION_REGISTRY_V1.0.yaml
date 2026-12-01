@@ -240,3 +240,19 @@ rules:
       - final_release_without_subject_multi_exam_anchor
       - final_use_generic_cross_subject_difficulty_curve_when_subject_anchor_exists
       - science_redox_final_ignore_direct_2025_2_mid_redox_items
+
+  - id: CORE-BW-OPEN-EDITORIAL-V10
+    deprecated: templates/core/ARC_CORE_BW_OPEN_EDITORIAL_V1.0.md
+    replacement: templates/core/ARC_CORE_BW_RAIL_EDITORIAL_V2.0.md
+    reason: "2026-11-29 user-approved CORE concept page v6: one-column body + per-concept annotation rail, no closed boxes, concept CHECK replaced by 심화 block"
+    forbidden_runtime_behavior:
+      - core_concept_check_block
+      - closed_four_sided_box_module
+      - core_rail_note_overflow_into_next_concept
+  - id: CORE-CONTENT-ENGINE-V13
+    deprecated: engine/core/ARC_CORE_CONTENT_ENGINE_V1.3.md
+    replacement: engine/core/ARC_CORE_CONTENT_ENGINE_V1.4.md
+    reason: "2026-11-29 user directive: writing rules aligned to the v6 concept page (concept unit elements, 심화 types, rail notes, evidence-only 기출 badges)"
+    forbidden_runtime_behavior:
+      - ox_or_blank_check_items_in_core_body
+      - exam_point_or_star_badge_without_school_exam_evidence

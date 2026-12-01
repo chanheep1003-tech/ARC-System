@@ -1,3 +1,8 @@
+## 1.9.6-dev — 2026-11-29
+- CORE layout (user-approved concept page v6): `templates/core/ARC_CORE_BW_RAIL_EDITORIAL_V2.0.md` replaces `ARC_CORE_BW_OPEN_EDITORIAL_V1.0.md` as `core_layout_override`. One-column body plus a per-concept annotation rail (용어 / 암기 TIP / 더 알기 / 기출 포인트), defined as an exception to the two-column hard lock. No closed four-sided boxes: MUST is a solid left bar, CONFUSING a dashed left bar, ○/× contrast and 심화 use top/bottom rules. Body 13px (9.75pt) to meet the V2.4 print floor. Reference HTML: `templates/core/samples/ARC_CORE_CONCEPT_PAGE_V6_REFERENCE.html`.
+- CORE writing rules: `engine/core/ARC_CORE_CONTENT_ENGINE_V1.4.md` (V1.3 + override section). Concept unit elements and lengths, four allowed 심화 types replacing the removed 개념 CHECK, rail-note rules, 기출 포인트 / ★ badge only with school-exam evidence.
+- Not yet done: `tooling/typeset/core_renderer.py` still implements the V1.0 open-editorial layout and `core_html_master` is still v0.4; the renderer must be updated before the V2.0 layout is used for production PDFs.
+
 ## 1.9.5 — 2026-11-13
 - Typesetting rule (user directive): English passage workbooks print the passage in full and tune page use with body size/line height. The renderer now reads a per-bundle `layout: {body_pt, line_height_ratio}` (default for ENG passage workbooks 9.4pt / 1.38) and no longer depends on environment variables; KOR/SOC/SCI keep 9.8pt / 1.62.
 - Passage source label (user directive): every question in a passage workbook shows its source passage beside the number, e.g. `05 [3-4-1] …` (item field `source_label`). `exam_type_gate.py` fails PASSAGE_LAYOUT_MISSING / PASSAGE_SOURCE_LABEL_MISSING.
