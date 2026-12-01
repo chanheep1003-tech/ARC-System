@@ -107,7 +107,7 @@ exams:
         worksheet_status:
           A: REGISTERED   # 학습지 3호~7호
           B: REGISTERED   # 5-2·5-3 빈칸학습지 + 보충 학습지
-          C: PARTIAL      # 학습지 9쪽만 확보 (2026-12-01)
+          C: REGISTERED   # 학습지 사진 11장 (2026-12-01). 금융 83쪽 경계 HUMAN_CHECK
         unit_ids:
         - SOC-A
         - SOC-B

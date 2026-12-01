@@ -174,9 +174,11 @@ COVERAGE:
 |SOC-F-B-CLIMATE|R|동일|기후변화 문제, 협약 3개, 탄소중립, 적응력·기후정의, RE100·ESG·배출권 거래제|UNMEASURED|
 |SOC-F-B-SUSTAIN|R|동일|지속가능한 발전 의미·필요성·제도·개인 노력|UNMEASURED|
 |SOC-F-B-FUTURE|S|B: p142~151 + 5-3 학습지 + 보충|미래 사회 협력·갈등, 과학기술 긍정·부정, 생태환경, 세계시민|UNMEASURED|
-|SOC-F-C-ECON-AGENTS|R|C: p64~83 + C 학습지 9쪽|정부·기업·노동자·소비자의 역할과 책임|UNMEASURED|
-|SOC-F-C-P25_26|S|C: 천재 p25~26|학습지 미확보 — 교과서 본문 근거만|SOURCE_PENDING|
-|SOC-F-C-REST|R|C 학습지 9쪽 외|미확보|SOURCE_PENDING|
+|SOC-F-C-CAPITALISM|R|C: p64~71 + C 학습지 1~4쪽|자본주의 4단계(스미스·케인스·하이에크), 경제 체제 비교, 헌법 제119조, 시장-정부 보완|UNMEASURED|
+|SOC-F-C-CHOICE|R|C: p72~79 + C 학습지 7~8쪽 + 기회비용 보충|기회비용·매몰 비용·순편익 계산, 시장 실패(독과점·공공재·외부 효과), 지속가능발전·SDGs|UNMEASURED|
+|SOC-F-C-ECON-AGENTS|R|C: p72~79 + C 학습지 9쪽|정부·기업·노동자·소비자의 역할과 책임|UNMEASURED|
+|SOC-F-C-FINANCE|S|C: p80~83 + C 학습지 14~15쪽|금융 자산 종류, 수익성·유동성·안전성, 포트폴리오 — 83쪽 경계 HUMAN_CHECK|UNMEASURED|
+|SOC-F-C-P25_26|S|C: 천재 p25~26|학습지 없음 — 교과서 본문 근거만|UNMEASURED|
 |SOC-FX-MIDTERM|X|천재 p8~23, p36~43, p98~107, p124~133, 『생각의 지도』 p156~233|기말 범위 밖(OLD_SCOPE_LEAK)|BLOCKED|
 
 추가 규칙:
