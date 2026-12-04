@@ -53,6 +53,7 @@ python tooling/arc.py plan --subject KOR --scope "탄궁가" --version V3 --coun
 - 모든 ARC N°: 핵심 70~80% / 심화 20~30%.
 - 영어·사회·과학 ARC N°의 수준: BASIC(기본) / STANDARD(표준, 기본값) / TOP(최상위). 한 난도가 60%를 넘는 세트는 막힌다. 규칙: `quality/ARC_N_BALANCE_GATE_V1.1.md`, 검사: `python tooling/n/n_balance_gate.py <프로필>`
 - ARC N° 선지·<보기> 설계의 근거는 평가원·학평 실측(`quality/evidence/ARC_N_PYUNGGA_OPTION_STUDY_20261204.md`, 규칙 §20): 보기형은 진술 2개로 답이 정해지되 그 최단 경로마다 어려운 진술이 있어야 하고, 정체 숨기기·근거는 맞고 연결이 틀린 오답·오답에 지문 단어 심기를 쓴다.
+- ARC N° 내신 쪽 근거는 어려운 학교 기출 실측(`quality/evidence/ARC_N_SCHOOL_EXAM_STUDY_20261204.md`, 규칙 §21): 최고 배점 3문항은 D4 이상, D5는 과목별 재료(국어 외부 자료 적용·계산, 과학·사회 단원 통합, 한국사 시기 사이)를 하나 이상 쓰고, 영어 세트에는 학교 전용 형식을 하나 이상 둔다.
 - ARC FINAL은 학교 공지의 문항 수·배점·파트, 서술형 채점 요소, 시험 시간 예산, 회차 간 균형까지 검사한다. 규칙: `quality/ARC_FINAL_QUALITY_GATE_V1.2.md`, 여러 회차: `python tooling/final/final_quality_gate.py 1회.yaml --rounds 2회.yaml`
 
 ## 3-1. 현재 시험 범위 (2026학년도 2학기 기말, 학교 공지 2026-11-13)

@@ -565,7 +565,7 @@ def main() -> int:
     require_markers(
         errors,
         tooling["n_balance_gate_exec"],
-        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "COMBO_DECIDED_TOO_EARLY", "HARD_STATEMENT_AVOIDABLE", "KEY_IS_MAX_ECHO", "ARC_N_RELEASE"],
+        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "COMBO_DECIDED_TOO_EARLY", "HARD_STATEMENT_AVOIDABLE", "KEY_IS_MAX_ECHO", "SCHOOL_TOP_ITEM_PLAIN", "POINT_WEIGHT_MISMATCH", "ARC_N_RELEASE"],
     )
     require_markers(
         errors,
@@ -651,6 +651,7 @@ def main() -> int:
             "선지 사이 고민 설계",
             "평가원·학평 기출 근거 재보정",
             "진술 사다리",
+            "어려운 학교 내신 기출 근거",
         ],
     )
 

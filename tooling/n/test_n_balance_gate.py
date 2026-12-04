@@ -19,7 +19,7 @@ DIFFS = ["D2", "D1", "D2", "D3", "D2", "D3", "D3", "D2", "D4", "D3",
          "D3", "D2", "D4", "D3", "D2", "D3", "D4", "D3", "D5", "D4"]
 ADV_SLOTS = {8, 12, 16, 18, 19}
 FEATS = {"D1": [], "D2": ["IDENTIFY_THEN_APPLY"], "D3": ["IDENTIFY_THEN_APPLY", "UNSEEN_CASE"],
-         "D4": ["MULTI_SOURCE", "HIDDEN_KNOWLEDGE"], "D5": ["MULTI_SOURCE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE"]}
+         "D4": ["MULTI_SOURCE", "HIDDEN_KNOWLEDGE"], "D5": ["MULTI_SOURCE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE", "DATA_COMPUTE"]}
 DISTRACTORS = [
     {"option": 1, "error_axis": "HALF_TRUE", "attractiveness": "HIGH", "needs_scope_knowledge": True, "contradicts_stimulus_text": False},
     {"option": 2, "error_axis": "SUBJECT_SWAP", "attractiveness": "HIGH", "needs_scope_knowledge": True, "contradicts_stimulus_text": False},
@@ -269,4 +269,34 @@ korneg = copy.deepcopy(kor)
 for it in korneg["items"][:20]:
     it["stem_polarity"] = "POSITIVE"
 assert "KOR_NEG_STEM_OUT_OF_BAND" in codes(korneg)
-print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (31 fault injections blocked, 평가원-shaped <보기> item passes)")
+
+# ---- §21 (2026-12-04): hard-school 내신 calibration
+korwide = copy.deepcopy(kor)  # 12/20 = 60% negative stems: hard-school 국어 level, inside the widened band
+for idx in (1, 3, 9, 11):
+    korwide["items"][idx]["stem_polarity"] = "NEGATIVE"
+assert "KOR_NEG_STEM_OUT_OF_BAND" not in codes(korwide), codes(korwide)
+
+plaintop = copy.deepcopy(good)  # HIS D5 without a period-between / multi-source step
+plaintop["subject"] = "HIS"
+plaintop["items"][18]["complexity_features"] = ["HIDDEN_KNOWLEDGE", "CONDITION_CHANGE", "UNSEEN_CASE"]
+assert "SCHOOL_TOP_ITEM_PLAIN" in codes(plaintop)
+histop = copy.deepcopy(plaintop)
+histop["items"][18]["complexity_features"] = ["HIDDEN_KNOWLEDGE", "PERIOD_BETWEEN", "UNSEEN_CASE"]
+assert "SCHOOL_TOP_ITEM_PLAIN" not in codes(histop)
+
+pts = copy.deepcopy(good)  # decimal school weighting: D4+ items carry the top points
+for it in pts["items"][:20]:
+    it["points"] = {"D1": 2.1, "D2": 2.6, "D3": 3.3, "D4": 4.2, "D5": 4.9}[it["actual_difficulty"]]
+assert "POINT_WEIGHT_MISMATCH" not in codes(pts), codes(pts)
+badpts = copy.deepcopy(pts)
+badpts["items"][1]["points"] = 5.0  # a D1 item is the highest-scoring item
+assert "POINT_WEIGHT_MISMATCH" in codes(badpts)
+
+eng = copy.deepcopy(good)
+eng["subject"] = "ENG"
+eng_codes = {f["code"]: f["severity"] for f in mod.analyze(eng)["findings"]}
+assert eng_codes.get("ENG_SCHOOL_FORMAT_SHORT") == "WARN", eng_codes
+eng["items"][16]["school_format"] = "GRAMMAR_CONTEXT_MIX"
+assert "ENG_SCHOOL_FORMAT_SHORT" not in codes(eng)
+print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (34 fault injections blocked, 평가원-shaped <보기> item passes, "
+      "school-calibrated weighting passes)")

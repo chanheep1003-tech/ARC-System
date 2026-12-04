@@ -34,8 +34,11 @@ ERROR_AXES = {"SCOPE_SHIFT", "CONDITION_SWAP", "CAUSE_EFFECT_SWAP", "SUBJECT_SWA
               # §20 (평가원·학평 study 2026-12-04): direction flip, numeric slip, documented misconception
               "DIRECTION_FLIP", "NUMERIC_SLIP", "MISCONCEPTION"}
 FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE", "DATA_COMPUTE",
-            "IDENTIFY_THEN_APPLY", "CROSS_COMPARE", "NEAR_MISS_COMBO"}
-D4_CORE_FEATURES = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "CONDITION_CHANGE", "DATA_COMPUTE"}
+            "IDENTIFY_THEN_APPLY", "CROSS_COMPARE", "NEAR_MISS_COMBO",
+            # §21 (school-exam study 2026-12-04): what the top-weighted items of hard schools are made of
+            "CROSS_UNIT", "EXTERNAL_SOURCE", "PERIOD_BETWEEN"}
+D4_CORE_FEATURES = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "CONDITION_CHANGE", "DATA_COMPUTE",
+                    "CROSS_UNIT", "EXTERNAL_SOURCE", "PERIOD_BETWEEN"}
 ADV_SET_FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE"}
 KEY_TRANSFORMS = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "LINKED_CONCLUSION", "DATA_RESULT"}
 ECHO_THRESHOLD = 0.45
@@ -44,13 +47,23 @@ SIMPLE_ITEM_MAX_SHARE = 0.30
 STATEMENT_LEVELS = {"EASY", "MID", "HARD"}
 HIDDEN_MAPPING_MIN_SHARE = 0.25      # SCI 32%, SOC (A~C 중 하나 + 익명 갑·을) in real papers
 NOT_STATED_MAX_SHARE = 0.15          # 해설 says "알 수 없다/언급 없음" for <5% of wrong options
-KOR_NEG_STEM_BAND = (0.30, 0.55)     # 평가원 국어 36-48%
+KOR_NEG_STEM_BAND = (0.30, 0.65)     # 평가원 국어 36-48%; hard-school 내신 국어 42-75% (§21-4)
 ANSWER_POSITION_BAND = (0.12, 0.28)  # 평가원 국어 15.5-20.2% per position
 KEY_LONGEST_MAX_SHARE = 0.35         # 평가원 국어: key is the longest option in 29% of items
 COMBO_TRUE_SHARE_BAND = (0.40, 0.75)  # 통합과학 62%, 통합사회 52% of <보기> statements are true
 COMBO_TEMPLATE_MAX_SHARE = 0.80      # 학평 통합사회 uses ㄱㄴ/ㄱㄷ/ㄴㄷ/ㄴㄹ/ㄷㄹ in 78%
 REFUTE_TYPES = {"CONTRADICTED", "OVERREACH", "NOT_STATED"}
 ERROR_LOCI = {"PREMISE", "LINK"}
+# §21 calibration from hard-school 내신 papers (see quality/evidence/ARC_N_SCHOOL_EXAM_STUDY_20261204.md)
+SCHOOL_TOP_FEATURES = {
+    "KOR": {"EXTERNAL_SOURCE", "DATA_COMPUTE", "CROSS_COMPARE"},
+    "SCI": {"CROSS_UNIT", "DATA_COMPUTE", "CONDITION_CHANGE"},
+    "SOC": {"CROSS_UNIT", "DATA_COMPUTE", "MULTI_SOURCE"},
+    "HIS": {"PERIOD_BETWEEN", "MULTI_SOURCE"},
+    "ENG": {"EXTERNAL_SOURCE", "MULTI_SOURCE", "CONDITION_CHANGE"},
+}
+ENG_SCHOOL_FORMATS = {"TWO_ANSWER", "NOWHERE_FIT", "EN_EN_DEFINITION", "GRAMMAR_CONTEXT_MIX", "REFERENT_ODD"}
+TOP_POINT_ITEMS = 3                  # the 3 highest-point MCQ items must be D4+ (보인고 국어 4.1-4.9 vs 2.x)
 
 GATE_CODES = {
     "ARC_N_BALANCE_GATE": {"CORE_RATE_OUT_OF_RANGE", "ADVANCED_RATE_OUT_OF_RANGE", "CORE_AXIS_MISSING",
@@ -64,10 +77,11 @@ GATE_CODES = {
                                      "DISTRACTOR_ATTRACTIVENESS_SHORT", "SCOPE_KNOWLEDGE_DISTRACTOR_SHORT",
                                      "SECOND_BEST_MISSING", "KEY_IS_MAX_ECHO", "LINK_ERROR_SHORT",
                                      "DISTRACTOR_UNREFUTABLE", "ANSWER_POSITION_SKEW", "KEY_LONGEST_BIAS",
-                                     "KOR_NEG_STEM_OUT_OF_BAND"},
+                                     "KOR_NEG_STEM_OUT_OF_BAND", "ENG_SCHOOL_FORMAT_SHORT"},
     "ARC_N_ITEM_COMPLEXITY": {"COMPLEXITY_MISSING", "FAKE_D3_COMPLEXITY", "FAKE_D4_COMPLEXITY", "FAKE_D5_COMPLEXITY",
                               "IDENTIFY_ONLY_OVERRATED", "SIMPLE_ITEM_OVERUSE", "ADVANCED_TOO_SIMPLE",
-                              "ADVANCED_SET_TOO_SIMPLE", "HIDDEN_MAPPING_SHORT"},
+                              "ADVANCED_SET_TOO_SIMPLE", "HIDDEN_MAPPING_SHORT", "SCHOOL_TOP_ITEM_PLAIN",
+                              "POINT_WEIGHT_MISMATCH"},
     "ARC_N_COMBO_DESIGN": {"COMBO_DECIDED_TOO_EARLY", "COMBO_STATEMENT_DEAD", "SINGLE_STATEMENT_COLLAPSE",
                            "COMBO_TEMPLATE_MONOTONE", "COMBO_KEY_SIZE_MONOTONE", "COMBO_TRUE_TOO_OBVIOUS",
                            "COMBO_KEY_MISMATCH", "COMBO_INVALID", "HARD_STATEMENT_AVOIDABLE",
@@ -345,6 +359,45 @@ def check_pyungga_patterns(mcq: list[dict[str, Any]], findings: list[dict[str, A
     return out
 
 
+def check_school_patterns(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], subject: str) -> dict[str, Any]:
+    """§21 patterns calibrated on hard-school 내신 papers (top-weighted items, point weighting, ENG formats)."""
+    n = len(mcq)
+    top = SCHOOL_TOP_FEATURES.get(subject, set())
+    for it in mcq:
+        if str(it.get("actual_difficulty", "")).upper() != "D5" or not top:
+            continue
+        feats = {str(f).upper() for f in it.get("complexity_features") or []}
+        if not feats & top:
+            findings.append(finding("SCHOOL_TOP_ITEM_PLAIN",
+                                    f"D5 item uses none of the {subject} top-item features {sorted(top)}", str(it.get("item_id", ""))))
+    pointed = []
+    for it in mcq:
+        try:
+            pointed.append((float(it["points"]), str(it.get("actual_difficulty", "")).upper(), str(it.get("item_id", ""))))
+        except (KeyError, TypeError, ValueError):
+            pass
+    out: dict[str, Any] = {}
+    if n >= 10 and len(pointed) == n and len({p for p, _, _ in pointed}) > 1:
+        ranked = sorted(pointed, key=lambda x: -x[0])
+        cut = ranked[TOP_POINT_ITEMS - 1][0]
+        low = [iid for p, d, iid in ranked if p >= cut and d not in {"D4", "D5"}]
+        easy = [p for p, d, _ in pointed if d in {"D1", "D2"}]
+        hard = [p for p, d, _ in pointed if d in {"D4", "D5"}]
+        if low:
+            findings.append(finding("POINT_WEIGHT_MISMATCH", f"top-point items {low} are below D4"))
+        if easy and hard and sum(hard) / len(hard) <= sum(easy) / len(easy):
+            findings.append(finding("POINT_WEIGHT_MISMATCH", "D4+ items do not carry more points on average than D1-D2"))
+        out["TOP_POINTS"] = [iid for _, _, iid in ranked[:TOP_POINT_ITEMS]]
+    if subject == "ENG" and n >= 10:
+        fmts = Counter(str(it.get("school_format", "")).upper() for it in mcq)
+        used = sorted(f for f in fmts if f in ENG_SCHOOL_FORMATS)
+        out["ENG_SCHOOL_FORMATS"] = used
+        if not used:
+            findings.append(finding("ENG_SCHOOL_FORMAT_SHORT",
+                                    f"no school-only format among {sorted(ENG_SCHOOL_FORMATS)}", severity="WARN"))
+    return out
+
+
 def check_constructed(items: list[dict[str, Any]], findings: list[dict[str, Any]], prefix: str = "CR") -> None:
     for it in items:
         iid = str(it.get("item_id", "CR"))
@@ -488,6 +541,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
     check_complexity(mcq, findings, str(data.get("set_intent", "")).upper())
     combo_report = check_combos(mcq, findings)
     pattern_report = check_pyungga_patterns(mcq, findings, subject)
+    school_report = check_school_patterns(mcq, findings, subject)
 
     # --- §14 constructed response
     check_constructed(cr, findings, "CR")
@@ -516,6 +570,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
             "BALANCE_OVERRIDE_REASON": override or None,
             "COMBO_DESIGN": combo_report,
             "PYUNGGA_PATTERNS": pattern_report,
+            "SCHOOL_PATTERNS": school_report,
         },
         **gates,
         "ARC_N_RELEASE": "PASS" if status == "PASS" else "BLOCKED",
