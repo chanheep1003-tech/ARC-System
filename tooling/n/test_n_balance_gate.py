@@ -18,6 +18,14 @@ AXES = ["axis-A", "axis-B", "axis-C", "axis-D", "axis-E"]
 DIFFS = ["D2", "D1", "D2", "D3", "D2", "D3", "D3", "D2", "D4", "D3",
          "D3", "D2", "D4", "D3", "D2", "D3", "D4", "D3", "D5", "D4"]
 ADV_SLOTS = {8, 12, 16, 18, 19}
+FEATS = {"D1": [], "D2": ["IDENTIFY_THEN_APPLY"], "D3": ["IDENTIFY_THEN_APPLY", "UNSEEN_CASE"],
+         "D4": ["MULTI_SOURCE", "HIDDEN_KNOWLEDGE"], "D5": ["MULTI_SOURCE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE"]}
+DISTRACTORS = [
+    {"option": 1, "error_axis": "HALF_TRUE", "attractiveness": "HIGH", "needs_scope_knowledge": True, "contradicts_stimulus_text": False},
+    {"option": 2, "error_axis": "SUBJECT_SWAP", "attractiveness": "HIGH", "needs_scope_knowledge": True, "contradicts_stimulus_text": False},
+    {"option": 3, "error_axis": "CONDITION_SWAP", "attractiveness": "MID", "needs_scope_knowledge": False, "contradicts_stimulus_text": False},
+    {"option": 4, "error_axis": "RELATION_SWAP", "attractiveness": "MID", "needs_scope_knowledge": False, "contradicts_stimulus_text": True},
+]
 
 
 def mcq(i: int) -> dict:
@@ -29,6 +37,9 @@ def mcq(i: int) -> dict:
         "advanced_reasoning_mechanism": "복수 조건 통합" if layer.startswith("ADV") else "",
         "advanced_base_axis": axis if layer.startswith("ADV") else "",
         "question_task_form": FORMS[(i // 5 + i) % 5], "actual_difficulty": DIFFS[i],
+        "complexity_features": FEATS[DIFFS[i]], "reasoning_steps": 3 if DIFFS[i] == "D5" else 2,
+        "key_transform": "HIDDEN_KNOWLEDGE", "second_best_option": 3, "second_best_refutation": "조건 하나에서 틀림",
+        "distractors": [dict(x) for x in DISTRACTORS],
     }
 
 
@@ -99,4 +110,51 @@ kor["subject"] = "KOR"
 kor["n_level"] = "NOT_A_LEVEL"
 assert mod.analyze(kor)["status"] == "PASS"
 
-print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (8 fault injections blocked)")
+
+# ---- §16-§17 (2026-12-04): option competitiveness + item complexity
+RAWLS_PSG = ("사회 정의의 원칙은 누구도 자신의 사회적 지위, 타고난 재능, 심리적 특성, 자신이 추구하는 가치관을 알지 못하는 "
+             "상태에서 선택된 것이어야 한다. 자신이 누가 될지 모르는 사람은 특정 집단에만 유리한 규칙을 고를 이유가 없다. "
+             "이러한 공정한 조건에서 합의된 원칙에 따라 사회 제도가 운영된다면, 그 결과로 나타나는 분배 역시 정의롭다고 할 수 있다.")
+echo = copy.deepcopy(good)  # real defect: 롤스·노직 심화30 v2, item 1 option 5
+echo["items"][5].update(stimulus_text=RAWLS_PSG, key_text="공정한 조건에서 합의된 원칙에 따라 제도가 운영된다면 그 결과로 나타난 분배도 정의롭다.")
+assert "KEY_ECHOES_STIMULUS" in codes(echo)
+ok_key = copy.deepcopy(good)  # transformed key (item 3 option 2 style) passes
+ok_key["items"][5].update(stimulus_text="모든 사람은 동등한 기본적 자유를 최대한 누려야 한다. 불평등의 계기가 되는 직책과 지위는 모든 사람에게 개방되어야 한다.",
+                          key_text="직책과 지위의 개방은 최소 수혜자에게 최대 이익을 보장하는 것보다 먼저 충족되어야 한다.")
+assert "KEY_ECHOES_STIMULUS" not in codes(ok_key)
+
+clone = copy.deepcopy(good)  # real defect: item 7, four distractors on one misconception
+for x in clone["items"][9]["distractors"]:
+    x["error_axis"] = "DEFINITION_DRIFT"
+c = codes(clone)
+assert "DISTRACTOR_AXIS_CLONE" in c and "DISTRACTOR_AXIS_NARROW" in c
+
+weak = copy.deepcopy(good)
+for x in weak["items"][8]["distractors"]:  # D4 item
+    x.update(attractiveness="LOW", needs_scope_knowledge=False, contradicts_stimulus_text=True)
+c = codes(weak)
+assert {"DISTRACTOR_ATTRACTIVENESS_SHORT", "SCOPE_KNOWLEDGE_DISTRACTOR_SHORT", "STIMULUS_CONTRADICTION_GIVEAWAY"} <= c
+
+ident = copy.deepcopy(good)  # "누구인지 알아보고 그 사람 말 고르기" labelled D4
+ident["items"][8]["complexity_features"] = ["IDENTIFY_THEN_APPLY"]
+assert "IDENTIFY_ONLY_OVERRATED" in codes(ident)
+fake4 = copy.deepcopy(good)
+fake4["items"][8]["complexity_features"] = ["MULTI_SOURCE", "CROSS_COMPARE"]
+assert "FAKE_D4_COMPLEXITY" in codes(fake4)
+
+simple = copy.deepcopy(good)
+for it in simple["items"][:20]:
+    it["question_task_form"] = "SINGLE_BEST_STATEMENT"
+assert "SIMPLE_ITEM_OVERUSE" in codes(simple)
+
+killer = copy.deepcopy(good)
+killer["set_intent"] = "ADVANCED"
+for it in killer["items"][:20]:
+    if it["actual_difficulty"] in {"D4", "D5"}:
+        it["complexity_features"] = ["HIDDEN_KNOWLEDGE", "DATA_COMPUTE", "CROSS_COMPARE"]
+assert "ADVANCED_SET_TOO_SIMPLE" in codes(killer)
+
+notrans = copy.deepcopy(good)
+notrans["items"][3]["key_transform"] = ""
+assert "KEY_TRANSFORM_MISSING" in codes(notrans)
+print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (17 fault injections blocked)")

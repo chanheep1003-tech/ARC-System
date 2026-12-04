@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,16 @@ LEVEL_BAND_SLACK_ITEMS = 1
 MONOCULTURE_MAX_SHARE = 0.60
 OBSERVABILITY_BLOCKLIST = ("이해했는가", "이해하는가", "적절히", "잘 썼", "충분히")
 
+ERROR_AXES = {"SCOPE_SHIFT", "CONDITION_SWAP", "CAUSE_EFFECT_SWAP", "SUBJECT_SWAP", "TIME_ORDER", "RELATION_SWAP",
+              "DEFINITION_DRIFT", "HALF_TRUE", "FOCUS_SHIFT"}
+FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE", "DATA_COMPUTE",
+            "IDENTIFY_THEN_APPLY", "CROSS_COMPARE", "NEAR_MISS_COMBO"}
+D4_CORE_FEATURES = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "CONDITION_CHANGE", "DATA_COMPUTE"}
+ADV_SET_FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE"}
+KEY_TRANSFORMS = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "LINKED_CONCLUSION", "DATA_RESULT"}
+ECHO_THRESHOLD = 0.45
+SIMPLE_ITEM_MAX_SHARE = 0.30
+
 GATE_CODES = {
     "ARC_N_BALANCE_GATE": {"CORE_RATE_OUT_OF_RANGE", "ADVANCED_RATE_OUT_OF_RANGE", "CORE_AXIS_MISSING",
                            "CORE_EVIDENCE_MISSING", "ADVANCED_MECHANISM_MISSING", "LAYER_INVALID"},
@@ -34,6 +45,13 @@ GATE_CODES = {
                          "DIFFICULTY_RANGE_NARROW", "DIFFICULTY_INVALID"},
     "ARC_N_SET_FLOW": {"SET_OPENS_WITH_ADVANCED", "ADVANCED_FRONT_LOADED", "ADVANCED_TAIL_ONLY", "HARD_RUN"},
     "ARC_N_AXIS_VARIATION": {"AXIS_ANGLE_REPEAT", "AXIS_SINGLE_ANGLE", "ADVANCED_ORPHAN", "TASK_FORM_MISSING"},
+    "ARC_N_OPTION_COMPETITIVENESS": {"OPTION_AUDIT_MISSING", "KEY_ECHOES_STIMULUS", "KEY_TRANSFORM_MISSING",
+                                     "STIMULUS_CONTRADICTION_GIVEAWAY", "DISTRACTOR_AXIS_CLONE", "DISTRACTOR_AXIS_NARROW",
+                                     "DISTRACTOR_ATTRACTIVENESS_SHORT", "SCOPE_KNOWLEDGE_DISTRACTOR_SHORT",
+                                     "SECOND_BEST_MISSING", "COMBO_NEAR_MISS_SHORT"},
+    "ARC_N_ITEM_COMPLEXITY": {"COMPLEXITY_MISSING", "FAKE_D3_COMPLEXITY", "FAKE_D4_COMPLEXITY", "FAKE_D5_COMPLEXITY",
+                              "IDENTIFY_ONLY_OVERRATED", "SIMPLE_ITEM_OVERUSE", "ADVANCED_TOO_SIMPLE",
+                              "ADVANCED_SET_TOO_SIMPLE"},
     "ARC_N_CONSTRUCTED_RESPONSE": {"CR_FIELD_MISSING", "CR_ELEMENT_POINTS_MISMATCH", "CR_SCORING_ELEMENTS_SHORT",
                                    "CR_ELEMENT_UNOBSERVABLE"},
 }
@@ -56,6 +74,105 @@ def finding(code: str, message: str, item_id: str | None = None, severity: str =
 
 def _within(count: int, n: int, lo: float, hi: float, slack: int = 0) -> bool:
     return lo * n - slack - 1e-9 <= count <= hi * n + slack + 1e-9
+
+
+def _bigrams(text: str) -> set[str]:
+    s = re.sub(r"[^0-9A-Za-z가-힣]", "", text)
+    return {s[i:i + 2] for i in range(len(s) - 1)}
+
+
+def echo_score(key: str, stimulus: str) -> float:
+    """Max character-bigram Jaccard between the key and any stimulus sentence (§16-1)."""
+    k = _bigrams(key)
+    best = 0.0
+    for sent in re.split(r"(?<=[.?!다])\s+", stimulus):
+        s = _bigrams(sent)
+        if k and s:
+            best = max(best, len(k & s) / len(k | s))
+    return best
+
+
+def check_options(mcq: list[dict[str, Any]], findings: list[dict[str, Any]]) -> None:
+    """§16 option competitiveness."""
+    for it in mcq:
+        iid = str(it.get("item_id", ""))
+        d = str(it.get("actual_difficulty", "")).upper()
+        level = int(d[1]) if d in DIFFICULTIES else 0
+        dist = it.get("distractors")
+        if not isinstance(dist, list) or not dist or not all(isinstance(x, dict) for x in dist):
+            findings.append(finding("OPTION_AUDIT_MISSING", "distractors[] audit (error_axis/attractiveness/...) required", iid))
+            continue
+        stim, key = str(it.get("stimulus_text", "")), str(it.get("key_text", ""))
+        if stim and key:
+            score = echo_score(key, stim)
+            if score >= ECHO_THRESHOLD:
+                findings.append(finding("KEY_ECHOES_STIMULUS", f"key repeats a stimulus sentence (bigram Jaccard {score:.2f})", iid))
+        axes = Counter(str(x.get("error_axis", "")).upper() for x in dist)
+        attract = Counter(str(x.get("attractiveness", "")).upper() for x in dist)
+        giveaways = sum(1 for x in dist if x.get("contradicts_stimulus_text") is True)
+        scope_needed = sum(1 for x in dist if x.get("needs_scope_knowledge") is True)
+        if any(a not in ERROR_AXES for a in axes):
+            findings.append(finding("OPTION_AUDIT_MISSING", f"unknown error_axis {sorted(a for a in axes if a not in ERROR_AXES)}", iid))
+        if level >= 3:
+            if str(it.get("key_transform", "")).upper() not in KEY_TRANSFORMS:
+                findings.append(finding("KEY_TRANSFORM_MISSING", f"key_transform must be one of {sorted(KEY_TRANSFORMS)}", iid))
+            if giveaways > 1:
+                findings.append(finding("STIMULUS_CONTRADICTION_GIVEAWAY", f"{giveaways} distractors just negate the stimulus", iid))
+            if axes and max(axes.values()) > 2:
+                findings.append(finding("DISTRACTOR_AXIS_CLONE", f"one error axis used {max(axes.values())}x", iid))
+            if len(dist) >= 4 and len(axes) < 3:
+                findings.append(finding("DISTRACTOR_AXIS_NARROW", f"only {len(axes)} distinct error axes", iid))
+            if not str(it.get("second_best_refutation", "")).strip() or not it.get("second_best_option"):
+                findings.append(finding("SECOND_BEST_MISSING", "second_best_option + refutation required for D3+", iid))
+        if level == 3 and (attract["HIGH"] < 1 or attract["LOW"] > 1):
+            findings.append(finding("DISTRACTOR_ATTRACTIVENESS_SHORT", f"D3 needs HIGH>=1, LOW<=1 (got {dict(attract)})", iid))
+        if level >= 4 and (attract["HIGH"] < 2 or attract["LOW"] > 0):
+            findings.append(finding("DISTRACTOR_ATTRACTIVENESS_SHORT", f"D4+ needs HIGH>=2, LOW=0 (got {dict(attract)})", iid))
+        need = 2 if level >= 4 else (1 if level == 3 else 0)
+        if scope_needed < need:
+            findings.append(finding("SCOPE_KNOWLEDGE_DISTRACTOR_SHORT", f"{scope_needed} distractors need scope knowledge < {need}", iid))
+        if it.get("combo_near_miss_count") is not None and int(it["combo_near_miss_count"]) < 2:
+            findings.append(finding("COMBO_NEAR_MISS_SHORT", "combination item needs >=2 near-miss combos", iid))
+
+
+def check_complexity(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], set_intent: str) -> None:
+    """§17 item complexity."""
+    simple = 0
+    adv_rich = adv_total = 0
+    hard_total = hard_rich = 0
+    for it in mcq:
+        iid = str(it.get("item_id", ""))
+        d = str(it.get("actual_difficulty", "")).upper()
+        feats = it.get("complexity_features")
+        if not isinstance(feats, list):
+            findings.append(finding("COMPLEXITY_MISSING", "complexity_features list required", iid))
+            continue
+        fs = {str(f).upper() for f in feats} & FEATURES
+        steps = int(it.get("reasoning_steps", 1) or 1)
+        if fs <= {"IDENTIFY_THEN_APPLY"} and d in {"D3", "D4", "D5"}:
+            findings.append(finding("IDENTIFY_ONLY_OVERRATED", f"identify-then-apply only item labelled {d} (max D2)", iid))
+        elif d == "D3" and len(fs) < 1:
+            findings.append(finding("FAKE_D3_COMPLEXITY", "D3 needs >=1 complexity feature", iid))
+        elif d == "D4" and (len(fs) < 2 or not fs & D4_CORE_FEATURES):
+            findings.append(finding("FAKE_D4_COMPLEXITY", f"D4 needs >=2 features incl. one of {sorted(D4_CORE_FEATURES)}", iid))
+        elif d == "D5" and (len(fs) < 3 or steps < 3):
+            findings.append(finding("FAKE_D5_COMPLEXITY", "D5 needs >=3 features and >=3 reasoning steps", iid))
+        if len(fs - {"IDENTIFY_THEN_APPLY"}) <= 1 and str(it.get("question_task_form", "")).upper() == "SINGLE_BEST_STATEMENT" \
+                and "MULTI_SOURCE" not in fs:
+            simple += 1
+        if str(it.get("arc_n_layer", "")).upper() == ADVANCED:
+            adv_total += 1
+            adv_rich += len(fs) >= 2
+        if d in {"D4", "D5"}:
+            hard_total += 1
+            hard_rich += bool(fs & ADV_SET_FEATURES)
+    n = len(mcq)
+    if n >= 10 and simple / n > SIMPLE_ITEM_MAX_SHARE:
+        findings.append(finding("SIMPLE_ITEM_OVERUSE", f"{simple}/{n} single-stimulus best-statement items with <=1 feature"))
+    if adv_total and adv_rich / adv_total < 0.60:
+        findings.append(finding("ADVANCED_TOO_SIMPLE", f"only {adv_rich}/{adv_total} advanced items carry >=2 features"))
+    if set_intent == "ADVANCED" and hard_total and hard_rich / hard_total < 0.70:
+        findings.append(finding("ADVANCED_SET_TOO_SIMPLE", f"only {hard_rich}/{hard_total} D4+ items use MULTI_SOURCE/UNSEEN_CASE/CONDITION_CHANGE"))
 
 
 def check_constructed(items: list[dict[str, Any]], findings: list[dict[str, Any]], prefix: str = "CR") -> None:
@@ -195,6 +312,10 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
         if not base or base not in core_axes:
             findings.append(finding("ADVANCED_ORPHAN", f"advanced_base_axis {base!r} has no CORE item in the set",
                                     str(it.get("item_id", ""))))
+
+    # --- §16-§17 option competitiveness + item complexity
+    check_options(mcq, findings)
+    check_complexity(mcq, findings, str(data.get("set_intent", "")).upper())
 
     # --- §14 constructed response
     check_constructed(cr, findings, "CR")

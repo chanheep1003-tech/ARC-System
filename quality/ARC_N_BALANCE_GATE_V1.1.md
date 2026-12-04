@@ -2,7 +2,7 @@
 VERSION: 1.1
 DATE: 2026-11-29
 STATUS: ACTIVE
-BASE: ARC_N_BALANCE_GATE_V1.0 (§0~§8 유지, §9~§15 추가)
+BASE: ARC_N_BALANCE_GATE_V1.0 (§0~§8 유지, §9~§18 추가)
 EXEC: tooling/n/n_balance_gate.py
 ROLE: 모든 과목 ARC_N의 핵심문제 70~80% / 심화문제 20~30% 균형 게이트
 
@@ -364,5 +364,91 @@ items:
 하나라도 FAIL이면 `ARC_N_RELEASE = BLOCKED`.
 
 학생 PDF에는 노출하지 않는다.
+
+## 16. OPTION COMPETITIVENESS — 선지 경쟁력 세부 규칙 (2026-12-04 사용자 지시: "선지 경쟁력이 부족하고 문제가 단순하다")
+
+### 16-0. 진단 근거
+2026-11-29 롤스·노직 심화 30제(v2)에서 확인한 약점:
+- 정답이 제시문 마지막 문장을 거의 그대로 옮긴 문장이었다(1번 ⑤). 제시문과 선지를 대조만 해도 답이 나온다.
+- 오답 하나가 제시문 문장을 정면으로 뒤집었다(1번 ④ "가치관은 알지만" ↔ 제시문 "가치관을 알지 못하는"). 읽자마자 지워진다.
+- 보기의 참 진술이 제시문 문장의 복사였다(2번 ㄷ "빈부 격차는 문제가 되지 않는다").
+- 한 문항의 오답 4개가 같은 오류축이었다(7번: 평등·총합·격차·격차 = 모두 "롤스의 기준이 최하층이 아니라는 착각"). 이 착각 하나만 깨면 4개가 동시에 지워진다.
+- D4로 표시했지만 사상가 판별 1단계 + 진술 대조 1단계로 끝나는 문항이 많았다.
+
+### 16-1. 정답 선지 규칙
+- **KEY_ECHOES_STIMULUS 금지:** 정답 선지(보기형은 참 진술)가 제시문·자료의 한 문장을 단어만 바꿔 옮긴 것이면 안 된다. 정답은 제시문에서 한 단계 이상 **변환**되어야 한다: (a) 제시문에 없지만 범위 교과서에 있는 그 사상가의 다른 주장, (b) 제시문 주장을 낯선 사례에 적용한 결과, (c) 두 주장을 연결한 결론, (d) 자료 수치를 계산·비교한 결과.
+  - 실행 기준 1: 정답 선지와 제시문 각 문장의 글자 2-gram 겹침(Jaccard)이 0.45 이상이면 FAIL. (롤스·노직 1번 ⑤ = 0.58로 걸림, 3번 ② = 0.23으로 통과)
+  - 실행 기준 2: 글자는 달라도 뜻이 같은 복사(2번 ㄷ처럼)는 겹침 계산으로 못 잡는다. 그래서 D3 이상 문항은 `key_transform`에 (a)~(d) 중 무엇인지 적어야 하고, 비어 있으면 FAIL(`KEY_TRANSFORM_MISSING`). 독립 검수자는 이 기록이 실제와 맞는지 확인한다.
+- 정답이 오답보다 "교과서 문장다운" 완결 문장이면 안 된다(FINAL §4와 같은 기준을 N°에도 적용).
+
+### 16-2. 오답 선지 규칙
+- **STIMULUS_CONTRADICTION_GIVEAWAY 금지:** 제시문에 적힌 문장을 정면으로 부정해 만든 오답은 "즉시 제거" 선지로 센다. D3 이상 문항에서 이런 선지는 최대 1개.
+- **오류축 분산:** 오답 4개(보기형은 거짓 진술 전부)에 각각 `error_axis`를 붙인다(distractor engine의 축: SCOPE_SHIFT, CONDITION_SWAP, CAUSE_EFFECT_SWAP, SUBJECT_SWAP, TIME_ORDER, RELATION_SWAP, DEFINITION_DRIFT, HALF_TRUE, FOCUS_SHIFT). 한 문항 안에서
+  - 같은 축은 최대 2개 (`DISTRACTOR_AXIS_CLONE`)
+  - 서로 다른 축은 최소 3개 (`DISTRACTOR_AXIS_NARROW`)
+- **매력도 등급:** 오답마다 `attractiveness`를 HIGH / MID / LOW로 적는다.
+  - HIGH: 앞부분이 사실이고(TRUE_KERNEL) 결정적 조건 하나만 틀림, 또는 다른 사상가·개념의 맞는 주장을 옮겨 붙임. 학생이 근거로 돌아가야 지울 수 있음.
+  - MID: 범위 지식 한 개를 떠올리면 지워짐.
+  - LOW: 제시문만 읽어도 지워짐, 극단어로 지워짐, 범위와 무관.
+  - D3: HIGH ≥ 1, LOW ≤ 1 / D4·D5: HIGH ≥ 2, LOW = 0 (`DISTRACTOR_ATTRACTIVENESS_SHORT`)
+- **제시문 밖 근거:** D3 이상 문항은 오답 중 최소 1개가, D4 이상은 최소 2개가 "제시문에 없는 범위 지식"으로만 지워져야 한다(`needs_scope_knowledge: true`). 제시문 대조만으로 모든 오답이 지워지면 실제로는 독해 문제다.
+- **SECOND_BEST 기록:** 모든 D3+ 문항에 가장 매력적인 오답 번호와 한 줄 반박을 적는다(FINAL §5와 같은 방식).
+
+### 16-3. 조합형(ㄱㄴㄷㄹ) 추가 규칙
+- 참 진술도 16-1의 복사 금지를 지킨다.
+- 선지 5개 중 "정답 조합과 진술 1개만 다른 조합"이 2개 이상이어야 한다(`COMBO_NEAR_MISS_SHORT`).
+- 가장 쉬운 진술 1개의 참/거짓만으로 선지가 2개 이하로 줄면 안 된다(`SINGLE_STATEMENT_COLLAPSE`).
+
+## 17. ITEM COMPLEXITY — 문항 복잡도 세부 규칙
+
+### 17-1. 복잡도 요소
+문항마다 `complexity_features`에 아래 중 해당하는 것을 적는다.
+
+| 코드 | 내용 |
+|---|---|
+| MULTI_SOURCE | 사상가·자료·제시문 2개 이상을 함께 판단 |
+| UNSEEN_CASE | 교과서에 없는 사례·상황에 개념 적용 |
+| CONDITION_CHANGE | 조건을 바꿨을 때 결과가 어떻게 달라지는지 판단 |
+| HIDDEN_KNOWLEDGE | 제시문에 없는 범위 지식이 정답 결정에 필요 |
+| DATA_COMPUTE | 표·그래프 수치를 계산·비교해야 함 |
+| IDENTIFY_THEN_APPLY | 제시문 주체(사상가·사건·작품)를 먼저 판별해야 하고, 판별 후 추가 판단이 있음 |
+| CROSS_COMPARE | 두 대상의 공통점·차이점을 동시에 판정 (질문 표, 벤다이어그램 등) |
+| NEAR_MISS_COMBO | 조합형에서 근접 조합 2개 이상 |
+
+### 17-2. 난도별 최소 요구
+- D3: 요소 1개 이상
+- D4: 요소 2개 이상, 그중 1개는 HIDDEN_KNOWLEDGE · UNSEEN_CASE · CONDITION_CHANGE · DATA_COMPUTE 중 하나 (`FAKE_D4_COMPLEXITY`)
+- D5: 요소 3개 이상, `reasoning_steps` ≥ 3
+- 요소가 IDENTIFY_THEN_APPLY 하나뿐인 문항은 최대 D2로 재분류한다. "누구인지 알아보고 그 사람 말을 고르는" 문항은 판별 1단계다.
+
+### 17-3. 세트 단위 요구
+- ADVANCED 문항의 60% 이상은 요소 2개 이상.
+- "단일 제시문 + 옳은 것 고르기 + 요소 1개 이하" 문항은 세트의 30% 이하 (`SIMPLE_ITEM_OVERUSE`).
+- 심화·킬러·TOP 세트(사용자가 "심화", "킬러", "최상위", "1등급"을 말한 세트)는 D4+ 문항의 70% 이상이 MULTI_SOURCE·UNSEEN_CASE·CONDITION_CHANGE 중 하나를 포함한다 (`ADVANCED_SET_TOO_SIMPLE`).
+
+### 17-4. 단순한 문항을 고치는 방법 (우선순위)
+1. 정답을 제시문 밖 범위 지식으로 바꾼다(HIDDEN_KNOWLEDGE).
+2. 제시문 하나를 두 사상가·두 자료 비교로 바꾼다(MULTI_SOURCE / CROSS_COMPARE).
+3. 교과서 사례를 낯선 사례로 바꾼다(UNSEEN_CASE).
+4. "만약 ~라면" 조건을 하나 더한다(CONDITION_CHANGE).
+금지: 제시문을 길게 늘리기, 범위 밖 사상가 추가, 말장난, 극단어 함정.
+
+## 18. GATE EXEC 필드 추가 (16~17절)
+```yaml
+  - item_id: N-007
+    stimulus_text: "제시문 원문"      # 16-1 겹침 계산용 (자료형이면 텍스트 부분)
+    key_text: "정답 선지(또는 참 진술들) 원문"
+    key_transform: HIDDEN_KNOWLEDGE   # (a) HIDDEN_KNOWLEDGE | (b) UNSEEN_CASE | (c) LINKED_CONCLUSION | (d) DATA_RESULT
+    complexity_features: [MULTI_SOURCE, HIDDEN_KNOWLEDGE]
+    reasoning_steps: 2
+    second_best_option: 3
+    second_best_refutation: "..."
+    combo_near_miss_count: 2          # 조합형일 때만
+    distractors:
+      - {option: 1, error_axis: HALF_TRUE, attractiveness: HIGH, needs_scope_knowledge: true, contradicts_stimulus_text: false}
+      - ...
+```
+`set_intent: ADVANCED`(심화·킬러·최상위 세트)를 프로필 최상단에 적으면 17-3 마지막 규칙이 켜진다.
+판정 키 추가: `ARC_N_OPTION_COMPETITIVENESS`, `ARC_N_ITEM_COMPLEXITY`.
 
 END ARC N BALANCE GATE V1.1
