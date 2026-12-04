@@ -445,6 +445,7 @@ def main() -> int:
         "final_quality_gate_smoke_test",
         "n_balance_gate_exec",
         "n_balance_gate_smoke_test",
+        "n_exam_combo_study",
         "handoff_serializer",
         "handoff_serializer_smoke_test",
         "nightly_canary",
@@ -564,7 +565,7 @@ def main() -> int:
     require_markers(
         errors,
         tooling["n_balance_gate_exec"],
-        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "COMBO_DECIDED_TOO_EARLY", "ARC_N_RELEASE"],
+        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "COMBO_DECIDED_TOO_EARLY", "HARD_STATEMENT_AVOIDABLE", "KEY_IS_MAX_ECHO", "ARC_N_RELEASE"],
     )
     require_markers(
         errors,
@@ -648,6 +649,8 @@ def main() -> int:
             "OPTION COMPETITIVENESS",
             "ITEM COMPLEXITY",
             "선지 사이 고민 설계",
+            "평가원·학평 기출 근거 재보정",
+            "진술 사다리",
         ],
     )
 

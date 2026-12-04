@@ -384,6 +384,7 @@ active:
     error_database: quality/ARC_ERROR_DATABASE_V1.0.md
     difficulty_engine: quality/ARC_DIFFICULTY_ENGINE_V1.5.md
     n_balance_gate: quality/ARC_N_BALANCE_GATE_V1.1.md
+    n_option_evidence_study: quality/evidence/ARC_N_PYUNGGA_OPTION_STUDY_20261204.md
     difficulty_anchors: quality/ARC_DIFFICULTY_ANCHORS_V1.0.md
     school_reference_profile: quality/ARC_SCHOOL_REFERENCE_PROFILE_V1.0.md
     school_difficulty_bench:
@@ -548,6 +549,7 @@ tooling:
   final_quality_gate_smoke_test: tooling/final/test_final_quality_gate.py
   n_balance_gate_exec: tooling/n/n_balance_gate.py
   n_balance_gate_smoke_test: tooling/n/test_n_balance_gate.py
+  n_exam_combo_study: tooling/n/exam_combo_study.py
   content_qa_gate_smoke_test: tooling/content_qa/test_content_qa_gate.py
   korean_exam_realism_gate_exec: tooling/korean/korean_exam_realism_gate.py
   korean_exam_realism_gate_smoke_test: tooling/korean/test_korean_exam_realism_gate.py

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Behavioral smoke + fault injection for ARC N balance gate V1.1."""
+"""Behavioral smoke + fault injection for ARC N balance gate V1.1 (incl. §20 평가원/학평 calibration)."""
 from __future__ import annotations
 
 import copy
@@ -40,6 +40,7 @@ def mcq(i: int) -> dict:
         "complexity_features": FEATS[DIFFS[i]], "reasoning_steps": 3 if DIFFS[i] == "D5" else 2,
         "key_transform": "HIDDEN_KNOWLEDGE", "second_best_option": 3, "second_best_refutation": "조건 하나에서 틀림",
         "distractors": [dict(x) for x in DISTRACTORS],
+        "hidden_mapping": i % 3 == 0,
     }
 
 
@@ -108,7 +109,11 @@ assert "CORE_EVIDENCE_MISSING" in codes(noev)
 kor = copy.deepcopy(good)
 kor["subject"] = "KOR"
 kor["n_level"] = "NOT_A_LEVEL"
-assert mod.analyze(kor)["status"] == "PASS"
+for idx in range(0, 20, 5):
+    kor["items"][idx]["stem_polarity"] = "NEGATIVE"
+for idx in (2, 7, 12, 17):
+    kor["items"][idx]["stem_polarity"] = "NEGATIVE"
+assert mod.analyze(kor)["status"] == "PASS", mod.analyze(kor)["findings"]
 
 
 # ---- §16-§17 (2026-12-04): option competitiveness + item complexity
@@ -158,10 +163,11 @@ notrans = copy.deepcopy(good)
 notrans["items"][3]["key_transform"] = ""
 assert "KEY_TRANSFORM_MISSING" in codes(notrans)
 
-# ---- §19 (2026-12-04): <보기> combination design
-def combo_item(base, combos, truth=(True, False, True, True), answer=3, easiest="ㄴ", doubt=None):
+# ---- §19 + §20 (2026-12-04): <보기> combination design, calibrated on 평가원/학평 papers
+def combo_item(base, combos, truth=(True, False, True, True), answer=3, easiest="ㄱ", doubt=None, levels=None):
     base.update(box_truth=list(truth), option_combos=combos, correct_option=answer, easiest_statement=easiest,
-                true_doubt=doubt if doubt is not None else {"ㄱ": "LOW", "ㄷ": "HIGH", "ㄹ": "MID"})
+                true_doubt=doubt if doubt is not None else {"ㄱ": "LOW", "ㄷ": "HIGH", "ㄹ": "MID"},
+                statement_level=levels if levels is not None else {"ㄱ": "EASY", "ㄴ": "HARD", "ㄷ": "MID", "ㄹ": "MID"})
 
 GOOD_COMBOS = ["ㄱ, ㄷ", "ㄷ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ"]
 combo_ok = copy.deepcopy(good)
@@ -171,18 +177,30 @@ assert r["status"] == "PASS", r["findings"]
 assert r["ARC_N_COMBO_DESIGN"] == "PASS" and r["report"]["COMBO_DESIGN"]["PER_ITEM"]["N-009"]["decisive"] == 3
 assert mod.analyze(good)["ARC_N_COMBO_DESIGN"] == "NOT_APPLICABLE"
 
+TEMPLATE_24 = ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄴ, ㄹ", "ㄷ, ㄹ"]  # 학평 통합사회 uses this in 78% of <보기> items
+real_like = copy.deepcopy(good)  # 평가원/학평 shape: decisive 2, but both shortest paths run through a HARD statement
+combo_item(real_like["items"][8], TEMPLATE_24, truth=(False, True, True, False), answer=3,
+           doubt={"ㄴ": "MID", "ㄷ": "HIGH"}, levels={"ㄱ": "EASY", "ㄴ": "MID", "ㄷ": "HARD", "ㄹ": "HARD"})
+r = mod.analyze(real_like)
+assert r["status"] == "PASS", r["findings"]
+
 real8 = copy.deepcopy(good)  # real defect: 롤스·노직 심화30 v2 item 8 — one statement fixes the answer
 combo_item(real8["items"][8], ["ㄱ, ㄴ", "ㄴ, ㄷ", "ㄴ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ"], answer=4)
 c = codes(real8)
-assert {"COMBO_DECIDED_TOO_EARLY", "COMBO_NEAR_MISS_SHORT", "SINGLE_STATEMENT_COLLAPSE"} <= c, c
+assert {"COMBO_DECIDED_TOO_EARLY", "SINGLE_STATEMENT_COLLAPSE"} <= c, c
 
-fixed = copy.deepcopy(good)  # real defect: fixed two-letter template used in 9 of 14 items
-combo_item(fixed["items"][8], ["ㄱ, ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄴ, ㄹ", "ㄷ, ㄹ"], truth=(True, False, True, False), answer=2)
-c = codes(fixed)
-assert {"COMBO_FIXED_TEMPLATE", "COMBO_DECIDED_TOO_EARLY"} <= c, c
+easy_path = copy.deepcopy(good)  # real defect: 롤스·노직 v2 — two easy recall statements settle the answer
+combo_item(easy_path["items"][8], TEMPLATE_24, truth=(False, True, True, False), answer=3,
+           levels={"ㄱ": "EASY", "ㄴ": "EASY", "ㄷ": "HARD", "ㄹ": "MID"})
+c = codes(easy_path)
+assert "HARD_STATEMENT_AVOIDABLE" in c and "COMBO_DECIDED_TOO_EARLY" not in c, c
+
+nolevel = copy.deepcopy(good)
+combo_item(nolevel["items"][8], GOOD_COMBOS, levels={})
+assert "STATEMENT_LEVEL_MISSING" in codes(nolevel)
 
 dead = copy.deepcopy(good)
-combo_item(dead["items"][8], ["ㄱ, ㄷ", "ㄷ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄷ, ㄹ", "ㄴ, ㄷ, ㄹ"])
+combo_item(dead["items"][8], ["ㄱ, ㄷ", "ㄱ, ㄹ", "ㄱ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄷ, ㄹ", "ㄱ, ㄴ, ㄹ"])
 assert "COMBO_STATEMENT_DEAD" in codes(dead)
 
 obvious = copy.deepcopy(good)
@@ -193,8 +211,62 @@ wrongkey = copy.deepcopy(good)
 combo_item(wrongkey["items"][8], GOOD_COMBOS, answer=1)
 assert "COMBO_KEY_MISMATCH" in codes(wrongkey)
 
-mono = copy.deepcopy(good)  # every combo key has the same size
-for idx in (3, 5, 9, 13, 15):
+mono = copy.deepcopy(good)  # every combo item uses one template with one key size
+for idx in (3, 5, 9, 13, 15, 17):
     combo_item(mono["items"][idx], GOOD_COMBOS)
-assert "COMBO_KEY_SIZE_MONOTONE" in codes(mono)
-print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (24 fault injections blocked)")
+c = codes(mono)
+assert {"COMBO_KEY_SIZE_MONOTONE", "COMBO_TEMPLATE_MONOTONE"} <= c, c
+
+skew = copy.deepcopy(good)  # every statement true -> students learn "all true" pays
+ALL_TRUE = ["ㄱ", "ㄴ", "ㄱ, ㄷ", "ㄴ, ㄷ", "ㄱ, ㄴ, ㄷ"]
+for idx in (3, 5, 9, 13, 15):
+    combo_item(skew["items"][idx], ALL_TRUE, truth=(True, True, True), answer=5,
+               doubt={"ㄷ": "HIGH"}, levels={"ㄱ": "EASY", "ㄴ": "MID", "ㄷ": "HARD"})
+assert "COMBO_TRUTH_SKEW" in codes(skew)
+
+# ---- §20 (2026-12-04): option-surface patterns from 평가원/학평 papers
+lure = copy.deepcopy(good)  # key repeats the passage more than every distractor (영어 학평: distractors carry the echo)
+lure["items"][5].update(stimulus_text=RAWLS_PSG, correct_option=2, option_texts=[
+    "직책은 개방되어야 한다.", "공정한 조건에서 합의된 원칙에 따른 분배는 정의롭다.", "재능은 사회의 공동 자산이다.",
+    "최소 수혜자의 처지가 기준이다.", "자유는 평등보다 우선한다."])
+assert "KEY_IS_MAX_ECHO" in codes(lure)
+
+link = copy.deepcopy(good)  # 평가원 국어 3점형: premise quoted correctly, error in the inference step
+link["items"][8].update(option_form="PREMISE_INFERENCE")
+for x in link["items"][8]["distractors"]:
+    x["error_locus"] = "PREMISE"
+assert "LINK_ERROR_SHORT" in codes(link)
+link_ok = copy.deepcopy(link)
+for x in link_ok["items"][8]["distractors"][:2]:
+    x["error_locus"] = "LINK"
+assert "LINK_ERROR_SHORT" not in codes(link_ok)
+
+unref = copy.deepcopy(good)  # 해설 says "알 수 없다" for <5% of wrong options; ours leans on it
+for it in unref["items"][:20]:
+    for x in it["distractors"]:
+        x["refute_type"] = "NOT_STATED" if x["option"] <= 2 else "CONTRADICTED"
+assert "DISTRACTOR_UNREFUTABLE" in codes(unref)
+
+pos = copy.deepcopy(good)
+for i, it in enumerate(pos["items"][:20]):
+    it["correct_option"] = 3 if i < 12 else (i % 5) + 1
+assert "ANSWER_POSITION_SKEW" in codes(pos)
+
+longkey = copy.deepcopy(good)
+for i, it in enumerate(longkey["items"][:20]):
+    it["correct_option"] = i % 5 + 1
+    texts = ["짧은 선지"] * 5
+    texts[i % 5] = "정답 선지만 조건을 모두 갖춘 긴 문장이다"
+    it["option_texts"] = texts
+assert "KEY_LONGEST_BIAS" in codes(longkey)
+
+nohide = copy.deepcopy(good)  # SCI/SOC: identity of A~C / (가) / 갑·을 always given away
+for it in nohide["items"][:20]:
+    it["hidden_mapping"] = False
+assert "HIDDEN_MAPPING_SHORT" in codes(nohide)
+
+korneg = copy.deepcopy(kor)
+for it in korneg["items"][:20]:
+    it["stem_polarity"] = "POSITIVE"
+assert "KOR_NEG_STEM_OUT_OF_BAND" in codes(korneg)
+print("ARC_N_BALANCE_GATE_V1.1 smoke: PASS (31 fault injections blocked, 평가원-shaped <보기> item passes)")

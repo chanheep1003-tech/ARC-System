@@ -30,7 +30,9 @@ MONOCULTURE_MAX_SHARE = 0.60
 OBSERVABILITY_BLOCKLIST = ("이해했는가", "이해하는가", "적절히", "잘 썼", "충분히")
 
 ERROR_AXES = {"SCOPE_SHIFT", "CONDITION_SWAP", "CAUSE_EFFECT_SWAP", "SUBJECT_SWAP", "TIME_ORDER", "RELATION_SWAP",
-              "DEFINITION_DRIFT", "HALF_TRUE", "FOCUS_SHIFT"}
+              "DEFINITION_DRIFT", "HALF_TRUE", "FOCUS_SHIFT",
+              # §20 (평가원·학평 study 2026-12-04): direction flip, numeric slip, documented misconception
+              "DIRECTION_FLIP", "NUMERIC_SLIP", "MISCONCEPTION"}
 FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE", "HIDDEN_KNOWLEDGE", "DATA_COMPUTE",
             "IDENTIFY_THEN_APPLY", "CROSS_COMPARE", "NEAR_MISS_COMBO"}
 D4_CORE_FEATURES = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "CONDITION_CHANGE", "DATA_COMPUTE"}
@@ -38,6 +40,17 @@ ADV_SET_FEATURES = {"MULTI_SOURCE", "UNSEEN_CASE", "CONDITION_CHANGE"}
 KEY_TRANSFORMS = {"HIDDEN_KNOWLEDGE", "UNSEEN_CASE", "LINKED_CONCLUSION", "DATA_RESULT"}
 ECHO_THRESHOLD = 0.45
 SIMPLE_ITEM_MAX_SHARE = 0.30
+# §20 calibration from 평가원/학평 papers (see quality/evidence/ARC_N_PYUNGGA_OPTION_STUDY_20261204.md)
+STATEMENT_LEVELS = {"EASY", "MID", "HARD"}
+HIDDEN_MAPPING_MIN_SHARE = 0.25      # SCI 32%, SOC (A~C 중 하나 + 익명 갑·을) in real papers
+NOT_STATED_MAX_SHARE = 0.15          # 해설 says "알 수 없다/언급 없음" for <5% of wrong options
+KOR_NEG_STEM_BAND = (0.30, 0.55)     # 평가원 국어 36-48%
+ANSWER_POSITION_BAND = (0.12, 0.28)  # 평가원 국어 15.5-20.2% per position
+KEY_LONGEST_MAX_SHARE = 0.35         # 평가원 국어: key is the longest option in 29% of items
+COMBO_TRUE_SHARE_BAND = (0.40, 0.75)  # 통합과학 62%, 통합사회 52% of <보기> statements are true
+COMBO_TEMPLATE_MAX_SHARE = 0.80      # 학평 통합사회 uses ㄱㄴ/ㄱㄷ/ㄴㄷ/ㄴㄹ/ㄷㄹ in 78%
+REFUTE_TYPES = {"CONTRADICTED", "OVERREACH", "NOT_STATED"}
+ERROR_LOCI = {"PREMISE", "LINK"}
 
 GATE_CODES = {
     "ARC_N_BALANCE_GATE": {"CORE_RATE_OUT_OF_RANGE", "ADVANCED_RATE_OUT_OF_RANGE", "CORE_AXIS_MISSING",
@@ -49,13 +62,16 @@ GATE_CODES = {
     "ARC_N_OPTION_COMPETITIVENESS": {"OPTION_AUDIT_MISSING", "KEY_ECHOES_STIMULUS", "KEY_TRANSFORM_MISSING",
                                      "STIMULUS_CONTRADICTION_GIVEAWAY", "DISTRACTOR_AXIS_CLONE", "DISTRACTOR_AXIS_NARROW",
                                      "DISTRACTOR_ATTRACTIVENESS_SHORT", "SCOPE_KNOWLEDGE_DISTRACTOR_SHORT",
-                                     "SECOND_BEST_MISSING"},
+                                     "SECOND_BEST_MISSING", "KEY_IS_MAX_ECHO", "LINK_ERROR_SHORT",
+                                     "DISTRACTOR_UNREFUTABLE", "ANSWER_POSITION_SKEW", "KEY_LONGEST_BIAS",
+                                     "KOR_NEG_STEM_OUT_OF_BAND"},
     "ARC_N_ITEM_COMPLEXITY": {"COMPLEXITY_MISSING", "FAKE_D3_COMPLEXITY", "FAKE_D4_COMPLEXITY", "FAKE_D5_COMPLEXITY",
                               "IDENTIFY_ONLY_OVERRATED", "SIMPLE_ITEM_OVERUSE", "ADVANCED_TOO_SIMPLE",
-                              "ADVANCED_SET_TOO_SIMPLE"},
-    "ARC_N_COMBO_DESIGN": {"COMBO_DECIDED_TOO_EARLY", "COMBO_NEAR_MISS_SHORT", "COMBO_STATEMENT_DEAD",
-                           "SINGLE_STATEMENT_COLLAPSE", "COMBO_FIXED_TEMPLATE", "COMBO_KEY_SIZE_MONOTONE",
-                           "COMBO_TRUE_TOO_OBVIOUS", "COMBO_KEY_MISMATCH", "COMBO_INVALID"},
+                              "ADVANCED_SET_TOO_SIMPLE", "HIDDEN_MAPPING_SHORT"},
+    "ARC_N_COMBO_DESIGN": {"COMBO_DECIDED_TOO_EARLY", "COMBO_STATEMENT_DEAD", "SINGLE_STATEMENT_COLLAPSE",
+                           "COMBO_TEMPLATE_MONOTONE", "COMBO_KEY_SIZE_MONOTONE", "COMBO_TRUE_TOO_OBVIOUS",
+                           "COMBO_KEY_MISMATCH", "COMBO_INVALID", "HARD_STATEMENT_AVOIDABLE",
+                           "STATEMENT_LEVEL_MISSING", "COMBO_TRUTH_SKEW"},
     "ARC_N_CONSTRUCTED_RESPONSE": {"CR_FIELD_MISSING", "CR_ELEMENT_POINTS_MISMATCH", "CR_SCORING_ELEMENTS_SHORT",
                                    "CR_ELEMENT_UNOBSERVABLE"},
 }
@@ -178,28 +194,30 @@ def check_complexity(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], 
 
 
 LETTERS = "ㄱㄴㄷㄹㅁ"
-FIXED_PAIR_TEMPLATE = {frozenset("ㄱㄴ"), frozenset("ㄱㄷ"), frozenset("ㄴㄷ"), frozenset("ㄴㄹ"), frozenset("ㄷㄹ")}
 
 
 def combo_metrics(truth: list[bool], combos: list[set[str]]) -> dict[str, Any]:
-    """§19: how many statements must be judged before one option remains, plus near-miss/dead-statement stats."""
+    """§19/§20: fewest statements a lucky student must judge, every such minimal subset, near-miss/appearance stats."""
     stm = LETTERS[:len(truth)]
     key = {s for s, v in zip(stm, truth) if v}
     decisive = None
+    minimal: list[tuple[str, ...]] = []
     for r in range(len(stm) + 1):
         for sub in itertools.combinations(stm, r):
             if sum(1 for c in combos if all((s in c) == (s in key) for s in sub)) == 1:
                 decisive = r
-                break
+                minimal.append(sub)
         if decisive is not None:
             break
     near = sum(1 for c in combos if c != key and len(c ^ key) == 1)
     appear = {s: sum(1 for c in combos if s in c) for s in stm}
-    return {"key": key, "decisive": decisive, "near_miss": near, "appear": appear}
+    return {"key": key, "decisive": decisive, "minimal_sets": minimal, "near_miss": near, "appear": appear}
 
 
 def check_combos(mcq: list[dict[str, Any]], findings: list[dict[str, Any]]) -> dict[str, Any]:
     sizes = Counter()
+    templates = Counter()
+    true_count = stm_count = 0
     report = {}
     for it in mcq:
         if "box_truth" not in it and "option_combos" not in it:
@@ -218,34 +236,113 @@ def check_combos(mcq: list[dict[str, Any]], findings: list[dict[str, Any]]) -> d
             findings.append(finding("COMBO_KEY_MISMATCH", "box_truth key combo must appear exactly once, at the answer position", iid))
             continue
         sizes[len(key)] += 1
+        templates[frozenset(frozenset(c) for c in combos)] += 1
+        true_count += len(key)
+        stm_count += len(truth)
         d = str(it.get("actual_difficulty", "")).upper()
         level = int(d[1]) if d in DIFFICULTIES else 0
         k = len(truth)
-        need = k if k == 3 else (4 if k == 5 and level >= 4 else 3)
-        if level >= 3 and (m["decisive"] or 0) < need:
+        # §20-2: 평가원/학평 baseline is 2 decisive statements (178/178 real items); D5 with 4+ statements asks 3.
+        need = 3 if (level >= 5 and k >= 4) else 2
+        if (m["decisive"] or 0) < need:
             findings.append(finding("COMBO_DECIDED_TOO_EARLY", f"answer fixed after judging {m['decisive']} of {k} statements (< {need})", iid))
-        if level >= 3 and m["near_miss"] < 2:
-            findings.append(finding("COMBO_NEAR_MISS_SHORT", f"{m['near_miss']} options differ from the key by one statement (< 2)", iid))
-        dead = [s for s, n in m["appear"].items() if n < 2 or n > 4]
+        if level >= 3 and m["near_miss"] < 1:
+            findings.append(finding("COMBO_NEAR_MISS_SHORT", f"no option differs from the key by one statement", iid, "WARN"))
+        dead = [s for s, n in m["appear"].items() if n < 1 or n > 4]
         if dead:
-            findings.append(finding("COMBO_STATEMENT_DEAD", f"statements in <2 or >4 options: {dead}", iid))
-        easiest = str(it.get("easiest_statement", "")).strip()
+            findings.append(finding("COMBO_STATEMENT_DEAD", f"statements in no option or in all five: {dead}", iid))
+        # §20-2: any single statement judged alone must leave >= 2 options (real papers: 100%).
+        for s in LETTERS[:k]:
+            left = sum(1 for c in combos if (s in c) == (s in key))
+            if left < 2:
+                findings.append(finding("SINGLE_STATEMENT_COLLAPSE", f"judging {s} alone leaves {left} option", iid))
+                break
+        # §20-3: statement ladder — the hard statement must sit in every shortest decisive path.
+        levels = it.get("statement_level") or {}
         if level >= 3:
-            if easiest not in LETTERS[:k] or not easiest:
-                findings.append(finding("SINGLE_STATEMENT_COLLAPSE", "easiest_statement must be recorded", iid))
+            lv = {s: str(levels.get(s, "")).upper() for s in LETTERS[:k]}
+            if not isinstance(levels, dict) or any(v not in STATEMENT_LEVELS for v in lv.values()):
+                findings.append(finding("STATEMENT_LEVEL_MISSING", "statement_level {ㄱ: EASY|MID|HARD, ...} required for D3+", iid))
             else:
-                left = sum(1 for c in combos if (easiest in c) == (easiest in key))
-                if left < 3:
-                    findings.append(finding("SINGLE_STATEMENT_COLLAPSE", f"judging {easiest} alone leaves {left} options", iid))
-        if {frozenset(c) for c in combos} == FIXED_PAIR_TEMPLATE:
-            findings.append(finding("COMBO_FIXED_TEMPLATE", "fixed ㄱㄴ/ㄱㄷ/ㄴㄷ/ㄴㄹ/ㄷㄹ template", iid))
-        doubt = it.get("true_doubt") or {}
-        if level >= 3 and not any(str(doubt.get(s, "")).upper() == "HIGH" for s in key):
-            findings.append(finding("COMBO_TRUE_TOO_OBVIOUS", "at least one true statement needs true_doubt: HIGH", iid))
+                hard = {s for s, v in lv.items() if v == "HARD"}
+                easy = [s for s, v in lv.items() if v == "EASY"]
+                skip = [sub for sub in m["minimal_sets"] if not set(sub) & hard]
+                if not hard or skip:
+                    findings.append(finding("HARD_STATEMENT_AVOIDABLE",
+                                            f"answer reachable without a HARD statement via {[''.join(x) for x in skip] or 'no HARD statement'}", iid))
+                if level >= 4 and len(easy) > 1:
+                    findings.append(finding("HARD_STATEMENT_AVOIDABLE", f"D4+ allows at most one EASY statement (got {easy})", iid))
+            doubt = it.get("true_doubt") or {}
+            if key and not any(str(doubt.get(s, "")).upper() == "HIGH" for s in key):
+                findings.append(finding("COMBO_TRUE_TOO_OBVIOUS", "at least one true statement needs true_doubt: HIGH", iid))
     total = sum(sizes.values())
-    if total >= 5 and max(sizes.values()) / total > 0.70:
+    if total >= 5 and max(sizes.values()) / total > COMBO_TEMPLATE_MAX_SHARE:
         findings.append(finding("COMBO_KEY_SIZE_MONOTONE", f"key sizes {dict(sizes)} concentrate on one size"))
-    return {"COMBO_ITEMS": total, "KEY_SIZES": dict(sizes), "PER_ITEM": report}
+    if total >= 5 and max(templates.values()) / total > COMBO_TEMPLATE_MAX_SHARE:
+        findings.append(finding("COMBO_TEMPLATE_MONOTONE", f"one option template used in {max(templates.values())}/{total} combo items"))
+    if total >= 5 and stm_count:
+        share = true_count / stm_count
+        lo, hi = COMBO_TRUE_SHARE_BAND
+        if not lo <= share <= hi:
+            findings.append(finding("COMBO_TRUTH_SKEW", f"true statements {true_count}/{stm_count} = {share:.0%} outside {lo:.0%}-{hi:.0%}"))
+    return {"COMBO_ITEMS": total, "KEY_SIZES": dict(sizes), "TRUE_SHARE": round(true_count / stm_count, 3) if stm_count else None,
+            "PER_ITEM": report}
+
+
+def check_pyungga_patterns(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], subject: str) -> dict[str, Any]:
+    """§20 option-surface and set-level patterns calibrated on 평가원/학평 papers."""
+    n = len(mcq)
+    hidden = neg = longest = positioned = 0
+    positions = Counter()
+    refute = Counter()
+    for it in mcq:
+        iid = str(it.get("item_id", ""))
+        d = str(it.get("actual_difficulty", "")).upper()
+        level = int(d[1]) if d in DIFFICULTIES else 0
+        hidden += bool(it.get("hidden_mapping"))
+        neg += str(it.get("stem_polarity", "")).upper() == "NEGATIVE"
+        ans = int(it.get("correct_option", it.get("answer", 0)) or 0)
+        if ans in range(1, 6):
+            positions[ans] += 1
+            positioned += 1
+        dist = it.get("distractors") if isinstance(it.get("distractors"), list) else []
+        for x in dist:
+            if isinstance(x, dict) and str(x.get("refute_type", "")).upper() in REFUTE_TYPES:
+                refute[str(x["refute_type"]).upper()] += 1
+        # §20-6 lexical lure: the key must not be the option that repeats the stimulus most.
+        opts, stim = it.get("option_texts"), str(it.get("stimulus_text", ""))
+        if isinstance(opts, list) and len(opts) == 5 and ans in range(1, 6):
+            lengths = [len(re.sub(r"\s", "", str(o))) for o in opts]
+            longest += lengths[ans - 1] == max(lengths) and lengths.count(max(lengths)) == 1
+            if stim and level >= 3:
+                echoes = [echo_score(str(o), stim) for o in opts]
+                if echoes[ans - 1] > 0 and echoes[ans - 1] >= max(echoes):
+                    findings.append(finding("KEY_IS_MAX_ECHO", f"key repeats the stimulus more than every distractor ({echoes[ans - 1]:.2f})", iid))
+        # §20-5 premise-true / link-false distractors for D4+ inference items.
+        if level >= 4 and str(it.get("option_form", "")).upper() == "PREMISE_INFERENCE":
+            links = sum(1 for x in dist if isinstance(x, dict) and str(x.get("error_locus", "")).upper() == "LINK")
+            if links < 2:
+                findings.append(finding("LINK_ERROR_SHORT", f"{links} distractors keep an accurate premise and break the inference (< 2)", iid))
+    out: dict[str, Any] = {"HIDDEN_MAPPING_SHARE": round(hidden / n, 3) if n else None}
+    if n >= 10 and subject in {"SCI", "SOC"} and hidden / n < HIDDEN_MAPPING_MIN_SHARE:
+        findings.append(finding("HIDDEN_MAPPING_SHORT", f"only {hidden}/{n} items hide the identity of A~C/(가)/갑·을 (< {HIDDEN_MAPPING_MIN_SHARE:.0%})"))
+    if n >= 10 and subject == "KOR":
+        lo, hi = KOR_NEG_STEM_BAND
+        if not _within(neg, n, lo, hi, 1):
+            findings.append(finding("KOR_NEG_STEM_OUT_OF_BAND", f"negative stems {neg}/{n} outside {lo:.0%}-{hi:.0%}"))
+    if positioned >= 10:
+        lo, hi = ANSWER_POSITION_BAND
+        bad = {p: positions.get(p, 0) for p in range(1, 6) if not _within(positions.get(p, 0), positioned, lo, hi, 1)}
+        if bad:
+            findings.append(finding("ANSWER_POSITION_SKEW", f"answer positions {dict(sorted(positions.items()))} outside {lo:.0%}-{hi:.0%}"))
+        if longest / positioned > KEY_LONGEST_MAX_SHARE:
+            findings.append(finding("KEY_LONGEST_BIAS", f"key is the longest option in {longest}/{positioned} items"))
+    total_ref = sum(refute.values())
+    if total_ref >= 10 and refute["NOT_STATED"] / total_ref > NOT_STATED_MAX_SHARE:
+        findings.append(finding("DISTRACTOR_UNREFUTABLE", f"{refute['NOT_STATED']}/{total_ref} distractors are only 'not stated' (> {NOT_STATED_MAX_SHARE:.0%})"))
+    out["REFUTE_TYPES"] = dict(refute)
+    out["ANSWER_POSITIONS"] = dict(sorted(positions.items()))
+    return out
 
 
 def check_constructed(items: list[dict[str, Any]], findings: list[dict[str, Any]], prefix: str = "CR") -> None:
@@ -390,6 +487,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
     check_options(mcq, findings)
     check_complexity(mcq, findings, str(data.get("set_intent", "")).upper())
     combo_report = check_combos(mcq, findings)
+    pattern_report = check_pyungga_patterns(mcq, findings, subject)
 
     # --- §14 constructed response
     check_constructed(cr, findings, "CR")
@@ -417,6 +515,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
             "CORE_AXIS_DISTRIBUTION": dict(axis_count),
             "BALANCE_OVERRIDE_REASON": override or None,
             "COMBO_DESIGN": combo_report,
+            "PYUNGGA_PATTERNS": pattern_report,
         },
         **gates,
         "ARC_N_RELEASE": "PASS" if status == "PASS" else "BLOCKED",
