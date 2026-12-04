@@ -1,3 +1,6 @@
+## Unreleased (dev) — 2026-12-05
+- ARC N° layout V2.1 (user directive, sample approved 2026-12-05): body font NanumSquare_ac Bold / ExtraBold (square, heavier gothic), passages as open left-rule blocks vs. <보기> as closed boxes with a centred tab, heavier item separators, and a new cover (top rule line, subject + large title, short bar, school line, range/composition table, logo bottom-right). Old Hangul words fall back to Noto Sans CJK KR Bold as whole words. Rules only: `templates/n/ARC_N_BW_LAYOUT_V1.0.md` §0, samples `templates/gold/samples/n_v2.1/`. The reference renderer (`tooling/typeset/build_arc_n_master_sample.py`) and existing N sets are not yet re-typeset.
+
 ## 1.9.5 — 2026-11-13
 - Typesetting rule (user directive): English passage workbooks print the passage in full and tune page use with body size/line height. The renderer now reads a per-bundle `layout: {body_pt, line_height_ratio}` (default for ENG passage workbooks 9.4pt / 1.38) and no longer depends on environment variables; KOR/SOC/SCI keep 9.8pt / 1.62.
 - Passage source label (user directive): every question in a passage workbook shows its source passage beside the number, e.g. `05 [3-4-1] …` (item field `source_label`). `exam_type_gate.py` fails PASSAGE_LAYOUT_MISSING / PASSAGE_SOURCE_LABEL_MISSING.

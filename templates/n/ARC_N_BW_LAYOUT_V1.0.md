@@ -1,9 +1,39 @@
-# ARC N° Fixed Master Layout Specification V2.0 (Canva Editorial Pure B&W Gothic Standard)
+# ARC N° Fixed Master Layout Specification V2.1 (Pure B&W Square Gothic Standard)
+> V2.1 (2026-12-05): §0 개정이 서체·지문/<보기> 구분·표지 규정을 대체한다. 파일 경로는 매니페스트 호환을 위해 유지한다.
+
 Date: 2026-11-14. Approved user master (`Canva DAHaz5b2kK0` + reduced item numbering) supersedes all prior Serif/tag-bar/9.1pt specs for `ARC_N`.
 Visual & binary ground truth:
 - Master All-in-One Sample: `templates/gold/samples/ARC_N_ALL_IN_ONE_MASTER_SAMPLE_V1.0.pdf` (`master_sample_p1_cover.png`, `master_sample_p2_body_passage.png`, `master_sample_p3_body_data_cr.png`, `master_sample_p4_answer_key.png`)
 - Canonical Subject Samples: `templates/gold/samples/subjects/ARC_N_SAMPLE_{KOR,SOC,SCI,ENG}_V1.0.pdf`
 - Deterministic Reference Renderer: `tooling/typeset/build_arc_n_master_sample.py` (`CanvaFontKit`, specs in `tooling/typeset/subject_sample_specs.py`)
+
+## 0. V2.1 개정 (2026-12-05, 사용자 확정) — 아래 §3 서체, §4 표지, §5 지문·<보기> 상자 규정보다 우선
+시안: `templates/gold/samples/n_v2.1/` (`cover_v2.1.png`, `body_v2.1.png`). 사용자가 2026-12-05 시안 본문 B안과 표지 2차 시안을 확정했다.
+
+### 0.1 서체: 각진 굵은 고딕
+- 본문(발문 외 지문·<보기>·선지·표): **나눔스퀘어_ac Bold** (`NanumSquare_acB.ttf`, CSS `font-weight:700`). Regular는 문제지 본문에 쓰지 않는다.
+- 문항 번호·발문·러닝 헤더·`< 보 기 >` 탭·지문 소제목: **나눔스퀘어_ac ExtraBold** (`NanumSquare_acEB.ttf`, `800`).
+- 배점 `[n점]`과 푸터만 Regular(`400`).
+- 글자 크기: 문항 번호 `14pt`, 발문 `8.9pt`(줄간 `12.8pt`), 지문 `8.2pt`(줄간 `12.4pt`), <보기> `8.2pt`(줄간 `12.2pt`), 선지 `8.2pt`(줄간 `12pt`). 본문 글자색은 `#000`.
+- 설치: Ubuntu `apt-get install fonts-nanum fonts-nanum-extra`. 네이버·jsDelivr 글꼴 CDN은 샌드박스에서 403. 렌더러는 `@font-face`로 파일을 직접 지정해 굵기별 파일을 고정한다. 시스템 글꼴 이름만으로 부르면 Bold가 ExtraBold로 등록돼 굵기가 섞인다.
+- 옛한글(중세국어: 첫가끝 자모 U+1100–11FF·U+A960–A97F·U+D7B0–D7FF, 방점 U+302E/302F, ㆍㅿㆁㆆ, PUA): 나눔스퀘어에 글자가 없으므로 **옛한글이 든 어절 전체**를 `Noto Sans CJK KR` Bold로 바꿔 짠다. 음절 단위로 서체가 섞이면 안 된다. 기존 §3의 국어 함초롬돋움 단일 서체 규정은 옛한글 어절에만 남는다.
+- `NotoSansKR-VF` 금지 규정은 그대로 유지한다.
+
+### 0.2 지문형과 <보기>형 단락 구분
+- **지문(제시문, 자료)**: 닫힌 상자를 쓰지 않는다. 왼쪽 `2.2pt` 검은 세로줄 + 안쪽 여백 `3.2mm`의 열린 형태. 지문 안 문단 사이 `2mm`. 지문 속 인용 상자만 `0.5pt` 테두리.
+- **<보기>**: `0.9pt` 검은 닫힌 사각 상자 + 위 테두리 가운데 `< 보 기 >` 탭(배경 흰색, ExtraBold `8.4pt`, 자간 `1pt`). ㄱ·ㄴ·ㄷ·ㄹ 진술은 한 줄씩 내어쓰기(`4.2mm`)하고 진술 사이 `1.6mm`.
+- 간격 위계: 발문→지문 `3mm`, 지문→<보기> `4.4mm`, <보기>→선지 `3.6mm`. 지문과 <보기>를 같은 모양의 상자로 짜지 않는다.
+- 문항 사이: 위 `0.8pt` 검은 가로선 + 위 여백 `5mm`, 아래 여백 `6.5mm`.
+- 기존 §5의 Pill-tab / Knockout / Full-bar 세 가지 <보기> 상자는 위의 한 가지로 통일한다. `<조 건>` 상자도 같은 모양에 탭 글자만 `< 조 건 >`으로 바꾼다.
+
+### 0.3 표지
+§4의 표지(히어로 세로 막대, 검은 알약 라벨, 일러두기 카드, 4칸 하단 그리드)를 폐지하고 다음 요소만 둔다. 모두 순수 흑백이다.
+1. 맨 위: 좌 `ARC N°`(ExtraBold 9pt), 우 `연도 · 학기 시험 대비`(Regular 9pt), 아래 `0.8pt` 검은 선. 좌우 여백 `18mm`, 위 `16mm`.
+2. 가운데 위(위에서 `78mm`): 과목명(15pt) → 큰 제목 2줄(ExtraBold `46pt`, 줄간 `56pt`) → 굵은 짧은 선(`28mm × 3pt`) → 학교·부제 한 줄(Bold 11pt).
+3. 아래(위에서 `200mm`): 2~3줄 정보 표. `범위`, `구성`(예: `객관식 30문항 · 정답과 해설 별책`), 필요하면 `내용`. 위 `0.55pt` 검은 선, 줄 사이 `0.55pt #B8B8B8` 선, 항목명 ExtraBold.
+4. 오른쪽 아래: 흑백 `ARC_N_LOCKUP_MASTER_BW.png` 높이 `22mm`, 여백 `18mm`.
+- 표지에 문항 범위 숫자(01–30), A4/PORTRAIT, VERSION 표기는 넣지 않는다. 학년은 확인된 경우에만 쓴다.
+- 표지 다음 백지, 정답표 앞 백지 등 §2의 쪽 순서는 그대로 유지한다.
 
 ## 1. Color System — 100% Pure B&W Monochrome
 - Zero chromatic fills, strokes, badges, shadows, or accents anywhere on `ARC_N` pages.
