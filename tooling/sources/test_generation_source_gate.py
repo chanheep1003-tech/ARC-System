@@ -103,6 +103,43 @@ class Tests(unittest.TestCase):
         b=bundle();b['item_count']=19;b['items'][1]['item_id']='Q1'
         self.assertTrue({'SOURCE_ITEM_COUNT_MISMATCH','SOURCE_ITEM_ID_INVALID'} <= self.codes(b))
 
+    # §10 foundation (2026-12-04): textbook/worksheet base, Drive material for advanced items
+    def foundation(self):
+        b=bundle();b['source_composition']['foundation_version']=gate.FOUNDATION_VERSION
+        for k,it in enumerate(b['items']):
+            it['provenance']['scope_base_refs']=['교과서 p.120','보충 학습지 B p.4']
+            if k%4==3:
+                it['actual_difficulty']='D4'
+                it['provenance']['drive_refs']=[{'drive_id':f'DRIVE-{k%8}','kind':'OTHER_SCHOOL_EXAM','scope_check':'IN_SCOPE'}]
+        return b
+
+    def test_foundation_passes(self):
+        self.assertEqual(gate.analyze(self.foundation())['status'],'PASS')
+
+    def test_undeclared_foundation_warns(self):
+        r=gate.analyze(bundle())
+        self.assertEqual(r['status'],'PASS')
+        self.assertIn('SOURCE_FOUNDATION_UNDECLARED',{w['code'] for w in r['warnings']})
+
+    def test_base_ref_required(self):
+        b=self.foundation();b['items'][0]['provenance'].pop('scope_base_refs')
+        self.assertIn('SCOPE_BASE_MISSING',self.codes(b))
+
+    def test_advanced_needs_drive(self):
+        b=self.foundation();b['items'][3]['provenance'].pop('drive_refs')
+        self.assertIn('DRIVE_EXTENSION_MISSING',self.codes(b))
+
+    def test_drive_scope_check(self):
+        b=self.foundation();b['items'][3]['provenance']['drive_refs'][0]['scope_check']='UNKNOWN'
+        self.assertIn('DRIVE_SCOPE_UNCHECKED',self.codes(b))
+
+    def test_drive_narrow(self):
+        b=self.foundation()
+        for it in b['items']:
+            for r in it['provenance'].get('drive_refs',[]):
+                r['drive_id']='ONE'
+        self.assertIn('DRIVE_SOURCE_NARROW',self.codes(b))
+
 
 if __name__=='__main__':
     unittest.main()

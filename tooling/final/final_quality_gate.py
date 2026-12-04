@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import math
 import statistics
@@ -25,6 +26,90 @@ V12_CODES = {
     "CONSTRUCTED_RESPONSE": {"CRQ_FIELD_MISSING", "CRQ_ELEMENT_POINTS_MISMATCH", "CRQ_SCORING_ELEMENTS_SHORT", "CRQ_ELEMENT_UNOBSERVABLE"},
     "JUDGMENT_AXIS": {"JUDGMENT_AXIS_REPEAT", "JUDGMENT_AXIS_MISSING", "ANSWER_POSITION_ZERO_SLOT", "ANSWER_POSITION_RUN"},
 }
+# §20 (2026-12-04): hard-school 내신 calibration, shared with ARC N gate §21
+# (evidence: quality/evidence/ARC_N_SCHOOL_EXAM_STUDY_20261204.md)
+SCHOOL_CODES = {"POINTS_TOP_NOT_HARD", "SCHOOL_TOP_ITEM_PLAIN", "COMBO_DECIDED_TOO_EARLY", "SINGLE_STATEMENT_COLLAPSE",
+                "COMBO_KEY_MISMATCH", "KOR_NEG_STEM_OUT_OF_BAND", "HIDDEN_MAPPING_SHORT"}
+_N_SPEC = importlib.util.spec_from_file_location("n_balance_gate", Path(__file__).resolve().parents[1] / "n" / "n_balance_gate.py")
+N_GATE = importlib.util.module_from_spec(_N_SPEC)
+assert _N_SPEC and _N_SPEC.loader
+_N_SPEC.loader.exec_module(N_GATE)
+
+
+def check_school(data: dict[str, Any], items: list[Any], findings: list[dict[str, Any]], warnings: list[dict[str, Any]]) -> str:
+    """§20 school-exam patterns. Each check runs only when its fields are recorded, so older profiles keep passing."""
+    rows = [it for it in items if isinstance(it, dict)]
+    subject = str(data.get("subject", "")).upper()
+    before = len(findings)
+    checked = False
+    # 20-2 top-point items are D4+ (hard schools put their killers on the highest decimal points)
+    pts = []
+    for it in rows:
+        try:
+            pts.append((float(it["points"]), str(it.get("actual_difficulty", "")).upper(), str(it.get("item_id", ""))))
+        except (KeyError, TypeError, ValueError):
+            pass
+    if len(rows) >= 10 and len(pts) == len(rows) and len({p for p, _, _ in pts}) > 1:
+        checked = True
+        ranked = sorted(pts, key=lambda x: -x[0])
+        cut = ranked[N_GATE.TOP_POINT_ITEMS - 1][0]
+        low = [iid for p, d, iid in ranked if p >= cut and d not in {"D4", "D5"}]
+        if low:
+            findings.append(fail("POINTS_TOP_NOT_HARD", f"highest-point items {low} are below D4"))
+    # 20-3 D5 material by subject
+    top = N_GATE.SCHOOL_TOP_FEATURES.get(subject, set())
+    for it in rows:
+        if str(it.get("actual_difficulty", "")).upper() != "D5" or not top:
+            continue
+        feats = it.get("complexity_features")
+        if not isinstance(feats, list):
+            continue
+        checked = True
+        if not {str(f).upper() for f in feats} & top:
+            findings.append(fail("SCHOOL_TOP_ITEM_PLAIN", f"D5 item uses none of {sorted(top)}", str(it.get("item_id", ""))))
+    # 20-4 <보기> combos: 2 decisive statements, no single-statement collapse
+    for it in rows:
+        truth, raw = it.get("box_truth"), it.get("option_combos")
+        if not isinstance(truth, list) or not isinstance(raw, list) or len(raw) != 5 or not 3 <= len(truth) <= 5:
+            continue
+        checked = True
+        iid = str(it.get("item_id", ""))
+        combos = [set(N_GATE.re.findall("[ㄱㄴㄷㄹㅁ]", str(c))) for c in raw]
+        m = N_GATE.combo_metrics([bool(v) for v in truth], combos)
+        key = m["key"]
+        ans = int(it.get("correct_option", 0) or 0)
+        if combos.count(key) != 1 or ans not in range(1, 6) or combos[ans - 1] != key:
+            findings.append(fail("COMBO_KEY_MISMATCH", "box_truth key combo must appear once, at correct_option", iid))
+            continue
+        if (m["decisive"] or 0) < 2:
+            findings.append(fail("COMBO_DECIDED_TOO_EARLY", f"answer fixed after judging {m['decisive']} statement", iid))
+        for s in N_GATE.LETTERS[:len(truth)]:
+            left = sum(1 for c in combos if (s in c) == (s in key))
+            if left < 2:
+                findings.append(fail("SINGLE_STATEMENT_COLLAPSE", f"judging {s} alone leaves {left} option", iid))
+                break
+    # 20-5 KOR negative stems
+    pol = [str(it.get("stem_polarity", "")).upper() for it in rows if it.get("stem_polarity")]
+    if subject == "KOR" and len(pol) >= 10:
+        checked = True
+        lo, hi = N_GATE.KOR_NEG_STEM_BAND
+        neg = pol.count("NEGATIVE")
+        if not lo * len(pol) - 1 <= neg <= hi * len(pol) + 1:
+            findings.append(fail("KOR_NEG_STEM_OUT_OF_BAND", f"negative stems {neg}/{len(pol)} outside {lo:.0%}-{hi:.0%}"))
+    # 20-6 hidden identity
+    hid = [bool(it.get("hidden_mapping")) for it in rows if "hidden_mapping" in it]
+    if subject in {"SCI", "SOC", "HIS"} and len(hid) >= 10:
+        checked = True
+        if sum(hid) / len(hid) < N_GATE.HIDDEN_MAPPING_MIN_SHARE:
+            findings.append(fail("HIDDEN_MAPPING_SHORT", f"only {sum(hid)}/{len(hid)} items hide the identity"))
+    # 20-7 ENG school-only formats (warning)
+    if subject == "ENG" and len(rows) >= 10:
+        checked = True
+        if not any(str(it.get("school_format", "")).upper() in N_GATE.ENG_SCHOOL_FORMATS for it in rows):
+            warnings.append(warn("ENG_SCHOOL_FORMAT_SHORT", f"no school-only format among {sorted(N_GATE.ENG_SCHOOL_FORMATS)}"))
+    if not checked:
+        return "NOT_CHECKED"
+    return "FAIL" if any(f["code"] in SCHOOL_CODES for f in findings[before:]) else "PASS"
 
 
 def load_payload(path: Path) -> dict[str, Any]:
@@ -385,6 +470,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
 
     warnings: list[dict[str, Any]] = []
     v12_status = check_v12(data, items, findings, warnings)
+    school_status = check_school(data, items, findings, warnings)
 
     status = "FAIL" if findings else "PASS"
     return {
@@ -407,6 +493,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
         "FINAL_DIFFICULTY": "PASS" if not any(f["code"] in {"FINAL_SCHOOL_ANCHOR_EASIER", "FINAL_SCHOOL_ANCHOR_HARDER", "FINAL_SCHOOL_ANCHOR_SHARE_OFF", "FINAL_SCHOOL_ANCHOR_MISSING", "FINAL_ANCHOR_PROVENANCE_INVALID", "FINAL_TOO_EASY_DISTRIBUTION", "FINAL_HIGH_DIFFICULTY_FLOOR_MISSED", "LATE_SECTION_DISCRIMINATION_SHORT", "FAKE_D4", "FAKE_D5", "D5_EVIDENCE_SHORT"} for f in findings) else "FAIL",
         "FINAL_ITEM_QUALITY": "PASS" if not any(f["code"] in {"WEAK_DISTRACTOR_HARD_FAIL", "OBVIOUS_KEY_HARD_FAIL", "EFFECTIVE_CHOICE_COUNT_LOW", "CORRECT_OPTION_LENGTH_BIAS", "CORRECT_DETAIL_OUTLIER", "LONGEST_OPTION_IS_KEY_RATE", "SECOND_BEST_INVALID", "SECOND_BEST_REFUTATION_MISSING"} for f in findings) else "FAIL",
         **v12_status,
+        "SCHOOL_PATTERNS": school_status,
         "FINAL_RELEASE": "PASS" if status == "PASS" else "BLOCKED",
         "findings": findings,
         "warnings": warnings,

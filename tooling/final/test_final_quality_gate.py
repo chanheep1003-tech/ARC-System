@@ -134,4 +134,25 @@ harder = copy.deepcopy(r2)
 for k in (1, 2, 3):
     harder["items"][k].update(actual_difficulty="D4", points=3.5, reasoning_steps=2, effective_choice_count=5)
 assert "ROUND_D45_GAP" in {f["code"] for f in mod.analyze_rounds([v12, harder])["findings"]}
+
+# §20 (2026-12-04) hard-school 내신 patterns
+assert r["SCHOOL_PATTERNS"] == "PASS", r["SCHOOL_PATTERNS"]  # v12 fixture has decimal points; top items are D4+
+assert mod.analyze(good)["SCHOOL_PATTERNS"] == "NOT_CHECKED"
+top_easy = copy.deepcopy(v12)
+low_id = next(k for k, row in enumerate(top_easy["items"]) if row["actual_difficulty"] in {"D1", "D2"})
+top_easy["items"][low_id]["points"] = 9.9
+assert "POINTS_TOP_NOT_HARD" in {f["code"] for f in mod.analyze(top_easy)["findings"]}
+box = copy.deepcopy(v12)
+box["items"][0].update(box_truth=[True, False, True], option_combos=["ㄱ", "ㄷ", "ㄱ,ㄴ", "ㄴ,ㄷ", "ㄱ,ㄴ,ㄷ"],
+                       correct_option=1)
+assert "SINGLE_STATEMENT_COLLAPSE" not in {f["code"] for f in mod.analyze(box)["findings"]}
+box["items"][0].update(option_combos=["ㄱ,ㄷ", "ㄱ,ㄹ", "ㄴ,ㄹ", "ㄱ,ㄷ,ㄹ", "ㄴ,ㄷ,ㄹ"], box_truth=[True, False, True, False])
+assert "SINGLE_STATEMENT_COLLAPSE" in {f["code"] for f in mod.analyze(box)["findings"]}  # 은광여고 2021 13번 shape
+his = copy.deepcopy(v12); his["subject"] = "HIS"
+for row in his["items"]:
+    row["hidden_mapping"] = False
+    if row["actual_difficulty"] == "D5":
+        row["complexity_features"] = ["HIDDEN_KNOWLEDGE", "UNSEEN_CASE"]
+his_codes = {f["code"] for f in mod.analyze(his)["findings"]}
+assert {"HIDDEN_MAPPING_SHORT", "SCHOOL_TOP_ITEM_PLAIN"} <= his_codes, his_codes
 print("ARC FINAL QUALITY GATE SMOKE: PASS")

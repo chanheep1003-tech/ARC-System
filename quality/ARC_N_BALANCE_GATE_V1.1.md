@@ -608,6 +608,9 @@ D5 문항이 이 중 하나도 없으면 `SCHOOL_TOP_ITEM_PLAIN`. `CROSS_UNIT`·
     complexity_features: [EXTERNAL_SOURCE, DATA_COMPUTE, CROSS_COMPARE]   # 21-4
     school_format: GRAMMAR_CONTEXT_MIX       # 21-7 (ENG)
 ```
+### 21-10. 출제 토대 (2026-12-04 사용자 지시)
+기본은 교과서·보충 학습지(`core_exam_evidence`, `provenance.scope_base_refs`)이고, ADVANCED_DISCRIMINATION·D4+ 문항은 드라이브 자료(다른 학교 기출, 평가원·학평, 상위 과목 개념서, 교과서 밖 지문)를 적극 써서 만든다. 규칙과 판정은 `quality/ARC_GENERATION_SOURCE_POLICY_V1.0.md` §10 (`DRIVE_EXTENSION_MISSING`, `DRIVE_SCOPE_UNCHECKED`, `DRIVE_SOURCE_NARROW`).
+
 판정 키는 기존 `ARC_N_ITEM_COMPLEXITY`(SCHOOL_TOP_ITEM_PLAIN, POINT_WEIGHT_MISMATCH)와 `ARC_N_OPTION_COMPETITIVENESS`(ENG_SCHOOL_FORMAT_SHORT)에 합쳐진다. 보고서 키는 `SCHOOL_PATTERNS`.
 
 END ARC N BALANCE GATE V1.1

@@ -682,8 +682,13 @@ def final_profile(bundle, blind) -> dict[str, Any]:
             "expected_time_class": it.get("expected_time_class", "LONG" if steps >= 3 else ("SHORT" if d in {"D1", "D2"} else "STANDARD")),
             # FINAL gate V1.2 §13-§18 inputs (optional per bundle)
             **{k: it[k] for k in ("points", "judgment_axis", "part", "passage_id", "question_task_form") if it.get(k) is not None},
+            # FINAL gate §20 school-exam inputs (optional per bundle)
+            **{k: it[k] for k in ("box_truth", "option_combos", "stem_polarity", "hidden_mapping", "complexity_features",
+                                  "school_format") if it.get(k) is not None},
         })
     profile = {"product_mode": "ARC_FINAL", "item_count": len(rows), "items": rows}
+    if bundle.get("subject"):
+        profile["subject"] = str(bundle["subject"]).upper()
     if bundle.get("exam_blueprint"):
         profile["exam_blueprint"] = bundle["exam_blueprint"]
         profile["constructed"] = [

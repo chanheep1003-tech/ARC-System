@@ -125,3 +125,23 @@ source_composition.policy_version = ARC-SOURCE-MIX-V1.0
 과거 중간의 명시적 archived_replay 진단은 새 비율 적용 대상에서 제외하되 배포 승인으로 간주하지 않는다. 창작 30%도 모든 선지 근거·범위·난도·기존 출제 중복 검사를 통과해야 한다. 독립 재풀이 회수 등 별도 사용자 정책은 그대로 유지한다.
 
 GitHub 기말 준비/개발 브랜치와 Drive에서 이 패치를 사용한다. main RELEASE 승격은 기존 QA Bench의 실제 문항 비교 검증 후 별도 수행한다. 이번 구성 변경만으로 실제 문항 품질 비교나 PDF E2E가 완료됐다고 표시하지 않는다.
+
+
+## 10. 출제 토대 — 교과서·보충 학습지 기본, 심화는 드라이브 자료 (2026-12-04 사용자 지시)
+
+사용자 지시: "전체적인 출제 토대는 교과서나 보충 학습지 기준으로 만들되, 심화·변별·응용문제 등 다양한 문제를 만들기 위해 구글 드라이브에 있는 자료를 적극 사용하여 만들도록."
+
+ARC N°와 ARC FINAL 전 과목에 적용한다. 70/30(§1)은 출처의 축이고, 이 절은 토대와 확장의 축이다.
+
+1. **토대**: 모든 문항은 교과서 또는 보충 학습지의 위치에 근거한다. `provenance.scope_base_refs`에 "교과서 p.○", "보충 학습지 B p.○"처럼 적는다(AI 창작의 `school_scope_refs`도 인정). 없으면 `SCOPE_BASE_MISSING`.
+2. **확장**: 심화·변별·응용 문항(D4·D5, N의 ADVANCED_DISCRIMINATION, `application_item: true`)은 드라이브 자료를 적극 써서 만든다. `provenance.drive_refs`에 쓴 자료를 하나 이상 적는다. 없으면 `DRIVE_EXTENSION_MISSING`.
+   - 쓸 수 있는 자료(`kind`): `OTHER_SCHOOL_EXAM`(다른 학교 내신 기출), `KICE_MOCK`(평가원 모평·수능), `NATIONAL_MOCK`(교육청 학평), `UPPER_SUBJECT_BOOK`(상위 과목 개념서: 생윤·윤사·사문·한지·세지·정법·경제·물리·화학·생명·지구 등), `WORKBOOK`(시중 문제집), `EXTERNAL_TEXT`(교과서 밖 작품·지문·사료·통계).
+   - 형식: `{drive_id: <드라이브 파일 ID>, title: <파일 이름>, kind: OTHER_SCHOOL_EXAM, use: "오답 축·자료 구조 참고", scope_check: IN_SCOPE}`.
+3. **범위 확인**: 드라이브 자료를 써도 정답·오답 판정은 현재 범위 지식만으로 가능해야 한다(§5). 확인했으면 `scope_check: IN_SCOPE`, 아니면 `DRIVE_SCOPE_UNCHECKED`. 상위 과목 개념은 교과서 개념을 깊게 하는 데만 쓰고, 상위 과목 지식이 있어야 풀리는 문항은 만들지 않는다.
+4. **다양성**: 확장 문항이 4개 이상이면 서로 다른 드라이브 자료를 2개 이상 쓴다 (`DRIVE_SOURCE_NARROW`). 한 자료만 베끼지 않는다.
+5. **드라이브 자료를 어디에 쓰나** (근거: `quality/evidence/ARC_N_PYUNGGA_OPTION_STUDY_20261204.md`, `quality/evidence/ARC_N_SCHOOL_EXAM_STUDY_20261204.md`):
+   - 어려운 학교 기출: 최고 배점 문항의 재료(단원 통합, 외부 자료 적용, 시기 사이), 학교 전용 형식(영어 어색한 것 2개 등).
+   - 평가원·학평: <보기> 진술 사다리, 정체 숨기기, 근거는 맞고 연결이 틀린 오답.
+   - 상위 과목 개념서·문제집: 심화 개념과 오개념 오답 축.
+   - 교과서 밖 작품·지문·통계: 국어 <보기> 적용, 사회 자료 계산, 영어 외부 지문.
+6. **실행**: 번들의 `source_composition.foundation_version: ARC-SOURCE-FOUNDATION-V1.0`을 적으면 `tooling/sources/generation_source_gate.py`가 1~4를 검사한다. 새 N°·FINAL 번들은 반드시 적는다. 적지 않은 번들(이전 번들)은 `SOURCE_FOUNDATION_UNDECLARED` 경고만 낸다.

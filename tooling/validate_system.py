@@ -541,6 +541,8 @@ def main() -> int:
             "FINAL_ANCHOR_PROVENANCE_INVALID",
             "SCHOOL_MULTI_EXAM_ANCHOR",
             "FINAL_RELEASE",
+            "POINTS_TOP_NOT_HARD",
+            "SCHOOL_PATTERNS",
         ],
     )
 
@@ -560,6 +562,7 @@ def main() -> int:
             "EXAM BLUEPRINT FIDELITY",
             "CONSTRUCTED RESPONSE",
             "MULTI-ROUND PARITY",
+            "어려운 학교 내신 기출 반영",
         ],
     )
     require_markers(

@@ -338,8 +338,65 @@ TIME_BUDGET=PASS (또는 시험 시간 미제공으로 UNCHECKED 경고)
 CONSTRUCTED_RESPONSE=PASS
 JUDGMENT_AXIS=PASS
 ROUND_PARITY=PASS (회차 2개 이상일 때)
+SCHOOL_PATTERNS=PASS (§20, 필드가 없으면 NOT_CHECKED)
 
 하나라도 FAIL이면 FINAL_RELEASE=BLOCKED.
 프로필에 `exam_blueprint`가 없으면 BLUEPRINT/POINTS/CONSTRUCTED_RESPONSE는 `NOT_CHECKED`로 보고하고 `V12_PROFILE_INCOMPLETE` 경고를 남긴다. 이 경고가 있는 FINAL은 사용자 검수 전 반드시 보고한다.
+
+## 20. 어려운 학교 내신 기출 반영 (2026-12-04 사용자 지시: "학교 내신 기출 분석을 바탕으로 출제 규칙 바꿔줘")
+
+근거: `quality/evidence/ARC_N_SCHOOL_EXAM_STUDY_20261204.md` (드라이브 학교 기출 국어 10, 통합과학 10, 통합사회 10, 영어 11, 한국사 9회). ARC N 게이트 §21과 같은 기준을 쓴다. FINAL은 학교 시험을 본뜨므로 이 절이 FINAL 문항 설계의 기본이다. 각 판정은 필요한 필드가 프로필에 있을 때만 돌고, 하나도 없으면 `SCHOOL_PATTERNS=NOT_CHECKED`다. 새 FINAL은 아래 필드를 모두 기록한다.
+
+### 20-1. 무엇이 학교 시험을 어렵게 만드나
+- <보기> 구조가 아니다. 정답을 확인한 통합과학 87문항 중 86%가 진술 2개 판단으로 답이 정해졌고, [상] 문항도 같았다.
+- 최고 배점 문항의 재료다. 국어는 교과서 밖 자료 적용과 계산, 통합과학·통합사회는 두 단원 통합과 다단계 계산, 한국사는 "(가), (나) 시기 사이"와 연표, 영어는 학교 전용 형식이다.
+- 정체 숨기기가 기본이다. 지도 A~E, (가)~(다), 갑·을, 밑줄 친 '정부'·'헌법'.
+
+### 20-2. 배점 — 최고 배점 3문항은 D4 이상
+§14의 역전 금지에 더해, 배점이 가장 높은 선택형 3문항은 D4 또는 D5다 (`POINTS_TOP_NOT_HARD`). 어려운 학교는 소수 배점을 넓게 쓴다(보인고 국어 2.0~4.9점 20단계, 잠신고 한국사 최고 4.4점은 모두 시기 사이·연표형). 배점 단계는 학교 공지와 앵커 시험을 따른다.
+
+### 20-3. D5 문항의 재료 (`complexity_features`)
+| 과목 | 하나 이상 |
+|---|---|
+| 국어 | `EXTERNAL_SOURCE`(교과서 밖 작품·이론을 <보기>로 적용), `DATA_COMPUTE`(지문 원리로 계산), `CROSS_COMPARE` |
+| 통합과학 | `CROSS_UNIT`(두 단원 한 문항), `DATA_COMPUTE`, `CONDITION_CHANGE`("같은 시기이거나 다른 시기" 같은 조건 단서) |
+| 통합사회 | `CROSS_UNIT`, `DATA_COMPUTE`(인구 피라미드·부양비·에너지 비중), `MULTI_SOURCE` |
+| 한국사 | `PERIOD_BETWEEN`(시기 사이·연표 구간), `MULTI_SOURCE` |
+| 영어 | `EXTERNAL_SOURCE`(교과서 밖 지문), `MULTI_SOURCE`([Article]+[Comment]), `CONDITION_CHANGE` |
+어기면 `SCHOOL_TOP_ITEM_PLAIN`.
+
+### 20-4. <보기> 조합형
+`box_truth`(진술별 참·거짓)와 `option_combos`(선지 5개)를 기록한다.
+- 진술 1개만 판단해서 답이 정해지면 안 된다 (`COMBO_DECIDED_TOO_EARLY`).
+- 진술 1개를 판단했을 때 선지가 1개만 남으면 안 된다 (`SINGLE_STATEMENT_COLLAPSE`). 학교 기출에도 이런 실수가 5% 있지만(은광여고 2021 13번 ㄱㄷ/ㄱㄹ/ㄴㄹ/ㄱㄷㄹ/ㄴㄷㄹ) FINAL은 따라 하지 않는다.
+- 선지 틀은 다양하게 쓴다. 학교는 평가원 표준 틀을 33%만 쓴다. 한 시험지 전체를 한 틀로 채우지 않는다.
+- 어려움은 마지막 진술에 둔다: 정체를 밝힌 뒤 한 단계 더 판단하거나, 다른 단원의 지식으로 지우는 진술(버섯은 종속 영양).
+
+### 20-5. 국어
+- 부정 발문("적절하지 않은 것은?") 30~65% (`stem_polarity`, `KOR_NEG_STEM_OUT_OF_BAND`). 어려운 학교 국어는 38~72%(중앙값 54%).
+- 고배점 선지 틀: "㉠은 ~라는 점에서 [의미]를 드러낸다"(근거는 맞고 의미만 틀림), 학생 대화형(갈래 지식 한 곳만 틀림), <보기> 설명과 "관련이 없는" 교과서 밖 작품 고르기.
+
+### 20-6. 통합과학·통합사회·한국사 — 정체 숨기기 25% 이상
+문항에 `hidden_mapping: true|false`. 10문항 이상 기록했는데 숨긴 문항이 25% 미만이면 `HIDDEN_MAPPING_SHORT`. 한국사 오답은 바로 앞·뒤 시기의 맞는 사실로 쓴다.
+
+### 20-7. 영어 — 학교 전용 형식 (경고)
+`school_format: TWO_ANSWER|NOWHERE_FIT|EN_EN_DEFINITION|GRAMMAR_CONTEXT_MIX|REFERENT_ODD`. 영어 FINAL(10문항 이상)에 하나도 없으면 `ENG_SCHOOL_FORMAT_SHORT` 경고. 앵커 학교 시험에 있는 형식을 먼저 쓴다. 서·논술형 비중이 큰 학교(이화여고 7문항 45점)는 §16 서술형 규칙으로 맞춘다.
+
+### 20-8. 판정과 EXEC 필드
+```yaml
+subject: KOR                                # 프로필 최상위
+items:
+  - points: 4.6
+    complexity_features: [EXTERNAL_SOURCE, DATA_COMPUTE]
+    box_truth: [true, false, true]
+    option_combos: ["ㄱ", "ㄷ", "ㄱ,ㄴ", "ㄴ,ㄷ", "ㄱ,ㄴ,ㄷ"]
+    stem_polarity: NEGATIVE
+    hidden_mapping: true
+    school_format: GRAMMAR_CONTEXT_MIX       # ENG
+```
+### 20-9. 출제 토대 (2026-12-04 사용자 지시)
+FINAL도 기본은 교과서·보충 학습지이고, D4·D5와 응용 문항은 드라이브 자료(다른 학교 기출, 평가원·학평, 상위 과목 개념서, 교과서 밖 지문)를 적극 써서 만든다. 판정은 `quality/ARC_GENERATION_SOURCE_POLICY_V1.0.md` §10.
+
+`production_pipeline.py`는 번들의 이 필드들과 `subject`를 FINAL 프로필로 넘긴다. 보고 키 `SCHOOL_PATTERNS`가 FAIL이면 FINAL_RELEASE=BLOCKED.
 
 END ARC FINAL QUALITY GATE V1.2
