@@ -1,7 +1,7 @@
 # ARC N° Fixed Master Style Reference V2.0 (Canva Editorial Pure B&W Gothic)
 Date: 2026-11-14. Supersedes the 2026-11-07 Serif/tag-bar V1.3 reference; locks the approved Canva `DAHaz5b2kK0` Editorial Modern Gothic Pure B&W design with reduced item numbering.
 Canonical Ground Truth:
-- Layout Specification Rule: `templates/n/ARC_N_BW_LAYOUT_V1.0.md` (V2.0)
+- Layout Specification Rule: `templates/n/ARC_N_BW_LAYOUT_V1.0.md` (V2.1)
 - All-in-One Master Sample: `templates/gold/samples/ARC_N_ALL_IN_ONE_MASTER_SAMPLE_V1.0.pdf` (`master_sample_p1_cover.png` .. `master_sample_p4_answer_key.png`)
 - Master 2-Column Solutions Sample: `templates/gold/samples/ARC_N_ALL_IN_ONE_SOLUTIONS_SAMPLE_V1.0.pdf` (`master_sample_p5_solutions.png`)
 - Subject Samples: `templates/gold/samples/subjects/ARC_N_SAMPLE_{KOR,SOC,SCI,ENG}_V1.0.pdf`
