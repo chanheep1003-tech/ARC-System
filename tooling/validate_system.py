@@ -564,7 +564,7 @@ def main() -> int:
     require_markers(
         errors,
         tooling["n_balance_gate_exec"],
-        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "ARC_N_RELEASE"],
+        ["DIFFICULTY_MONOCULTURE", "AXIS_ANGLE_REPEAT", "ADVANCED_ORPHAN", "KEY_ECHOES_STIMULUS", "FAKE_D4_COMPLEXITY", "COMBO_DECIDED_TOO_EARLY", "ARC_N_RELEASE"],
     )
     require_markers(
         errors,
@@ -647,6 +647,7 @@ def main() -> int:
             "CORE AXIS ANGLE VARIATION",
             "OPTION COMPETITIVENESS",
             "ITEM COMPLEXITY",
+            "선지 사이 고민 설계",
         ],
     )
 

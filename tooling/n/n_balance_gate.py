@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import re
 from collections import Counter
@@ -48,10 +49,13 @@ GATE_CODES = {
     "ARC_N_OPTION_COMPETITIVENESS": {"OPTION_AUDIT_MISSING", "KEY_ECHOES_STIMULUS", "KEY_TRANSFORM_MISSING",
                                      "STIMULUS_CONTRADICTION_GIVEAWAY", "DISTRACTOR_AXIS_CLONE", "DISTRACTOR_AXIS_NARROW",
                                      "DISTRACTOR_ATTRACTIVENESS_SHORT", "SCOPE_KNOWLEDGE_DISTRACTOR_SHORT",
-                                     "SECOND_BEST_MISSING", "COMBO_NEAR_MISS_SHORT"},
+                                     "SECOND_BEST_MISSING"},
     "ARC_N_ITEM_COMPLEXITY": {"COMPLEXITY_MISSING", "FAKE_D3_COMPLEXITY", "FAKE_D4_COMPLEXITY", "FAKE_D5_COMPLEXITY",
                               "IDENTIFY_ONLY_OVERRATED", "SIMPLE_ITEM_OVERUSE", "ADVANCED_TOO_SIMPLE",
                               "ADVANCED_SET_TOO_SIMPLE"},
+    "ARC_N_COMBO_DESIGN": {"COMBO_DECIDED_TOO_EARLY", "COMBO_NEAR_MISS_SHORT", "COMBO_STATEMENT_DEAD",
+                           "SINGLE_STATEMENT_COLLAPSE", "COMBO_FIXED_TEMPLATE", "COMBO_KEY_SIZE_MONOTONE",
+                           "COMBO_TRUE_TOO_OBVIOUS", "COMBO_KEY_MISMATCH", "COMBO_INVALID"},
     "ARC_N_CONSTRUCTED_RESPONSE": {"CR_FIELD_MISSING", "CR_ELEMENT_POINTS_MISMATCH", "CR_SCORING_ELEMENTS_SHORT",
                                    "CR_ELEMENT_UNOBSERVABLE"},
 }
@@ -131,8 +135,6 @@ def check_options(mcq: list[dict[str, Any]], findings: list[dict[str, Any]]) -> 
         need = 2 if level >= 4 else (1 if level == 3 else 0)
         if scope_needed < need:
             findings.append(finding("SCOPE_KNOWLEDGE_DISTRACTOR_SHORT", f"{scope_needed} distractors need scope knowledge < {need}", iid))
-        if it.get("combo_near_miss_count") is not None and int(it["combo_near_miss_count"]) < 2:
-            findings.append(finding("COMBO_NEAR_MISS_SHORT", "combination item needs >=2 near-miss combos", iid))
 
 
 def check_complexity(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], set_intent: str) -> None:
@@ -173,6 +175,77 @@ def check_complexity(mcq: list[dict[str, Any]], findings: list[dict[str, Any]], 
         findings.append(finding("ADVANCED_TOO_SIMPLE", f"only {adv_rich}/{adv_total} advanced items carry >=2 features"))
     if set_intent == "ADVANCED" and hard_total and hard_rich / hard_total < 0.70:
         findings.append(finding("ADVANCED_SET_TOO_SIMPLE", f"only {hard_rich}/{hard_total} D4+ items use MULTI_SOURCE/UNSEEN_CASE/CONDITION_CHANGE"))
+
+
+LETTERS = "ㄱㄴㄷㄹㅁ"
+FIXED_PAIR_TEMPLATE = {frozenset("ㄱㄴ"), frozenset("ㄱㄷ"), frozenset("ㄴㄷ"), frozenset("ㄴㄹ"), frozenset("ㄷㄹ")}
+
+
+def combo_metrics(truth: list[bool], combos: list[set[str]]) -> dict[str, Any]:
+    """§19: how many statements must be judged before one option remains, plus near-miss/dead-statement stats."""
+    stm = LETTERS[:len(truth)]
+    key = {s for s, v in zip(stm, truth) if v}
+    decisive = None
+    for r in range(len(stm) + 1):
+        for sub in itertools.combinations(stm, r):
+            if sum(1 for c in combos if all((s in c) == (s in key) for s in sub)) == 1:
+                decisive = r
+                break
+        if decisive is not None:
+            break
+    near = sum(1 for c in combos if c != key and len(c ^ key) == 1)
+    appear = {s: sum(1 for c in combos if s in c) for s in stm}
+    return {"key": key, "decisive": decisive, "near_miss": near, "appear": appear}
+
+
+def check_combos(mcq: list[dict[str, Any]], findings: list[dict[str, Any]]) -> dict[str, Any]:
+    sizes = Counter()
+    report = {}
+    for it in mcq:
+        if "box_truth" not in it and "option_combos" not in it:
+            continue
+        iid = str(it.get("item_id", ""))
+        truth, raw = it.get("box_truth"), it.get("option_combos")
+        if not isinstance(truth, list) or not isinstance(raw, list) or len(raw) != 5 or not 3 <= len(truth) <= 5:
+            findings.append(finding("COMBO_INVALID", "box_truth (3-5 bools) and five option_combos required", iid))
+            continue
+        combos = [set(re.findall("[ㄱㄴㄷㄹㅁ]", str(c))) for c in raw]
+        m = combo_metrics([bool(v) for v in truth], combos)
+        report[iid] = {"decisive": m["decisive"], "near_miss": m["near_miss"]}
+        key = m["key"]
+        answer = int(it.get("correct_option", it.get("answer", 0)) or 0)
+        if combos.count(key) != 1 or answer not in range(1, 6) or combos[answer - 1] != key:
+            findings.append(finding("COMBO_KEY_MISMATCH", "box_truth key combo must appear exactly once, at the answer position", iid))
+            continue
+        sizes[len(key)] += 1
+        d = str(it.get("actual_difficulty", "")).upper()
+        level = int(d[1]) if d in DIFFICULTIES else 0
+        k = len(truth)
+        need = k if k == 3 else (4 if k == 5 and level >= 4 else 3)
+        if level >= 3 and (m["decisive"] or 0) < need:
+            findings.append(finding("COMBO_DECIDED_TOO_EARLY", f"answer fixed after judging {m['decisive']} of {k} statements (< {need})", iid))
+        if level >= 3 and m["near_miss"] < 2:
+            findings.append(finding("COMBO_NEAR_MISS_SHORT", f"{m['near_miss']} options differ from the key by one statement (< 2)", iid))
+        dead = [s for s, n in m["appear"].items() if n < 2 or n > 4]
+        if dead:
+            findings.append(finding("COMBO_STATEMENT_DEAD", f"statements in <2 or >4 options: {dead}", iid))
+        easiest = str(it.get("easiest_statement", "")).strip()
+        if level >= 3:
+            if easiest not in LETTERS[:k] or not easiest:
+                findings.append(finding("SINGLE_STATEMENT_COLLAPSE", "easiest_statement must be recorded", iid))
+            else:
+                left = sum(1 for c in combos if (easiest in c) == (easiest in key))
+                if left < 3:
+                    findings.append(finding("SINGLE_STATEMENT_COLLAPSE", f"judging {easiest} alone leaves {left} options", iid))
+        if {frozenset(c) for c in combos} == FIXED_PAIR_TEMPLATE:
+            findings.append(finding("COMBO_FIXED_TEMPLATE", "fixed ㄱㄴ/ㄱㄷ/ㄴㄷ/ㄴㄹ/ㄷㄹ template", iid))
+        doubt = it.get("true_doubt") or {}
+        if level >= 3 and not any(str(doubt.get(s, "")).upper() == "HIGH" for s in key):
+            findings.append(finding("COMBO_TRUE_TOO_OBVIOUS", "at least one true statement needs true_doubt: HIGH", iid))
+    total = sum(sizes.values())
+    if total >= 5 and max(sizes.values()) / total > 0.70:
+        findings.append(finding("COMBO_KEY_SIZE_MONOTONE", f"key sizes {dict(sizes)} concentrate on one size"))
+    return {"COMBO_ITEMS": total, "KEY_SIZES": dict(sizes), "PER_ITEM": report}
 
 
 def check_constructed(items: list[dict[str, Any]], findings: list[dict[str, Any]], prefix: str = "CR") -> None:
@@ -316,6 +389,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
     # --- §16-§17 option competitiveness + item complexity
     check_options(mcq, findings)
     check_complexity(mcq, findings, str(data.get("set_intent", "")).upper())
+    combo_report = check_combos(mcq, findings)
 
     # --- §14 constructed response
     check_constructed(cr, findings, "CR")
@@ -324,6 +398,8 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
     gates = {name: ("FAIL" if any(f["code"] in codes for f in hard) else "PASS") for name, codes in GATE_CODES.items()}
     if not cr:
         gates["ARC_N_CONSTRUCTED_RESPONSE"] = "NOT_APPLICABLE"
+    if not combo_report["COMBO_ITEMS"] and gates["ARC_N_COMBO_DESIGN"] == "PASS":
+        gates["ARC_N_COMBO_DESIGN"] = "NOT_APPLICABLE"
     status = "FAIL" if hard else "PASS"
     return {
         "tool": "ARC_N_BALANCE_GATE_V1.1_EXEC",
@@ -340,6 +416,7 @@ def analyze(data: dict[str, Any]) -> dict[str, Any]:
             "DIFFICULTY_DISTRIBUTION": {d: counts.get(d, 0) for d in DIFFICULTIES},
             "CORE_AXIS_DISTRIBUTION": dict(axis_count),
             "BALANCE_OVERRIDE_REASON": override or None,
+            "COMBO_DESIGN": combo_report,
         },
         **gates,
         "ARC_N_RELEASE": "PASS" if status == "PASS" else "BLOCKED",
